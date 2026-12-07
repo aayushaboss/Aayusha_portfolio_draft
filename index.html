@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html><head><script>window.__resources = {"./Case%20Thumbnail.dc.html":"assets/208ead5b928cf0af.html","https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/aa77ae4c49f525bc.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/feb8ddc9d0566a4f.js"};</script><style>x-dc{display:none}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="assets/2e38395c4a4ac9dd.js"></script>
+<style>::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#D9452B}@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#D0D0D0 transparent}}html:has(#__koiCover:not([style*="opacity: 0"])),html:has([data-loader]){overflow:hidden!important}</style><script id="touch-copy">
+addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("footer a[href^='mailto:']");
+  if (!a) return;
+  var email = a.getAttribute("href").slice(7);
+  function say(text) {
+    var old = document.getElementById("touch-note");
+    if (old) old.remove();
+    var n = document.createElement("div");
+    n.id = "touch-note";
+    n.setAttribute("role", "status");
+    n.textContent = text;
+    n.style.cssText = "position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:200;background:#3C3C3C;color:#fff;font:400 14px/1.4 'Outfit',system-ui,sans-serif;padding:10px 16px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .35s ease";
+    document.body.appendChild(n);
+    requestAnimationFrame(function () { n.style.opacity = "1"; });
+    setTimeout(function () { n.style.opacity = "0"; setTimeout(function () { n.remove(); }, 400); }, 3200);
+  }
+  if (!navigator.clipboard) return say(email);
+  navigator.clipboard.writeText(email).then(function () { say("Email copied: " + email); }, function () { say(email); });
+});
+</script></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/feae572128550f62.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/9d8db2e8ccd97233.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/bcedb9e2e5283c1b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/326a88b4ddbbf132.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/06ad36000cd89dec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/4f27206c4b1caf8b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/feae572128550f62.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/9d8db2e8ccd97233.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/bcedb9e2e5283c1b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/326a88b4ddbbf132.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/06ad36000cd89dec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/4f27206c4b1caf8b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;font-family:'Outfit',system-ui,sans-serif;color:#3C3C3C;-webkit-font-smoothing:antialiased}
+a{color:#3C3C3C;text-decoration:none}
+a:hover{color:#141414}
+::selection{background:#3C3C3C;color:#FFFFFF}
+</style>
+</helmet>
+
+<canvas ref="{{ pondRef }}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
+<main style="position:relative;z-index:1;max-width:640px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-direction:column;gap:96px">
+
+<nav style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px">
+<a href="#top" style="font-weight:500">Portfolio</a>
+<div style="display:flex;gap:20px;color:#5E5E5E">
+<a href="#work" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Work</a>
+<a href="#experience" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Experience</a>
+<a href="mailto:aayusha71102@gmail.com" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Email</a>
+</div>
+</nav>
+
+<header id="top" data-screen-label="01 Intro" style="display:flex;flex-direction:column;gap:20px">
+<img data-reveal="" src="assets/0dbd9b55dc694fad.webp" alt="Aayusha" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#F4F4F4">
+<h1 data-reveal="" style="margin:0;font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1">Hi, I'm Aayusha</h1>
+<p data-reveal="" style="margin:0;font-size:15px;color:#5E5E5E">Product Designer</p>
+<p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#444746;text-wrap:pretty">I started out in 2D animation and pre-production for film, working on the IPL opening titles two years running. Now I design products, and build them in code so I can prototype fast, test early and hand off work that's ready to build.</p>
+<div data-reveal="" style="display:flex;gap:8px;font-size:15px;flex-wrap:wrap">
+<a href="mailto:aayusha71102@gmail.com" style="border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a>
+</div>
+</header>
+
+
+<section id="work" data-screen-label="02 Work" style="display:flex;flex-direction:column;gap:32px;scroll-margin-top:32px">
+<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Selected work</h2>
+<div style="display:flex;flex-direction:column;gap:48px">
+<sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
+<a href="{{ c.href }}" sc-camel-on-click="{{ c.open }}" data-reveal="" style="display:flex;flex-direction:column;gap:14px;color:#3C3C3C">
+<div style="border-radius:16px;overflow:hidden;background:#F4F4F4;transform:translateZ(0)">
+<div style="transition:transform 1.2s cubic-bezier(.33,.0,.15,1)" style-hover="transform:scale(1.02)">
+<dc-import name="Case Thumbnail" study="{{ c.study }}" hint-size="100%,370px"></dc-import>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="experience" data-screen-label="03 Experience" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:32px">
+<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Experience</h2>
+<ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
+<sc-for list="{{ exp }}" as="e" hint-placeholder-count="4"><li sc-camel-on-mouse-enter="{{ e.enter }}" sc-camel-on-mouse-leave="{{ e.leave }}" sc-camel-on-click="{{ e.toggle }}" style="display:flex;flex-direction:column;padding:14px 0;border-top:1px solid #EDEDED;cursor:default">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px"><span>{{ e.role }}</span><span style="font-size:14px;color:#9E9E9E">{{ e.org }}</span></span><span style="display:flex;align-items:center;gap:6px;color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px;height:22px">{{ e.date }}<svg sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true" style="display:block;width:12px;height:12px;flex:none;transition:transform .6s cubic-bezier(.33,.0,.15,1);transform:{{ e.chev }}"><path d="M3.5 6 8 10.5 12.5 6" stroke="#9E9E9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+<div style="display:grid;grid-template-rows:{{ e.rows }};transition:grid-template-rows .7s cubic-bezier(.33,.0,.15,1)"><div style="overflow:hidden;min-height:0">
+<ul style="margin:0;padding:12px 0 4px;list-style:none;display:flex;flex-direction:column;gap:6px;max-width:90%;opacity:{{ e.op }};transform:translateY({{ e.dy }});transition:opacity .55s cubic-bezier(.33,.0,.15,1) .08s,transform .7s cubic-bezier(.33,.0,.15,1)">
+<sc-for list="{{ e.points }}" as="p" hint-placeholder-count="2"><li style="display:grid;grid-template-columns:14px minmax(0,1fr);align-items:baseline;font-size:14px;line-height:1.5;color:#5E5E5E;text-wrap:pretty"><span style="width:4px;height:4px;border-radius:50%;background:#C4C4C4;transform:translateY(-3px)"></span><span>{{ p }}</span></li></sc-for>
+</ul>
+</div></div>
+</li></sc-for>
+</ol>
+</section>
+
+<section data-screen-label="04 Education" style="display:flex;flex-direction:column;gap:20px">
+<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Education</h2>
+<ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
+<li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>B.Des, Animation and Filmmaking</span><span style="font-size:14px;color:#9E9E9E">Faculty of Fine Arts, MSU Baroda</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">2021 – 2025</span></li>
+</ol>
+</section>
+
+<section data-screen-label="05 Certifications" style="display:flex;flex-direction:column;gap:20px">
+<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Certifications</h2>
+<ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
+<li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>UI/UX Design</span><span style="font-size:14px;color:#9E9E9E">IIT Roorkee × Intellipaat</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">Dec 2025 – Aug 2026</span></li>
+<li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>2D Character Animation</span><span style="font-size:14px;color:#9E9E9E">Your Workshop, mentored by Alejandra Guevara</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">Jun 2025 – Jul 2025</span></li>
+</ol>
+</section>
+
+<footer data-screen-label="05 Footer" style="display:flex;flex-direction:column;gap:32px;padding-top:24px">
+<p data-reveal="" style="margin:0;font-size:clamp(22px,3.4vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.25;text-wrap:balance">Open to product design roles and collaborations. <a href="mailto:aayusha71102@gmail.com" style="color:#9E9E9E;border-bottom:2px solid #D9DBDE;transition:color .35s ease,border-color .35s ease" style-hover="color:#141414;border-color:#3C3C3C">Get in touch</a></p>
+</footer>
+
+</main>
+<sc-if value="{{ leaving }}" hint-placeholder-val="{{ false }}">
+<div data-loader="1" ref="{{ overlayRef }}" style="position:fixed;inset:0;z-index:100;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><canvas ref="{{ ringRef }}" style="width:150px;height:150px"></canvas><span style="font:400 13px/1 'Outfit',system-ui,sans-serif;color:#9E9E9E;letter-spacing:.01em">Loading case study…</span></div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;revealOnScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { leaving: null, clock: '', openExp: -1 };
+  pondRef = React.createRef();
+  overlayRef = React.createRef();
+  ringRef = React.createRef();
+
+  componentDidMount() {
+    const tickClock = () => this.setState({ clock: new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false }) });
+    tickClock(); this.clockT = setInterval(tickClock, 1000);
+    this.onShow = () => this.state.leaving && this.setState({ leaving: null });
+    window.addEventListener('pageshow', this.onShow);
+    this.initPond();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && (this.props.revealOnScroll ?? true) && 'IntersectionObserver' in window) {
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => this.reveal())));
+    }
+    this.failsafe = setTimeout(() => document.querySelectorAll('[data-reveal]').forEach(el => { if (el.style.opacity === '0' && el.getBoundingClientRect().top < window.innerHeight) el.style.opacity = ''; }), 1500);
+  }
+  componentWillUnmount() {
+    clearInterval(this.clockT); clearTimeout(this.failsafe);
+    window.removeEventListener('pageshow', this.onShow);
+    this.onScrollReveal && window.removeEventListener('scroll', this.onScrollReveal);
+    this.io && this.io.disconnect();
+    this.offPond && this.offPond();
+    document.querySelectorAll('[data-reveal]').forEach(el => { el.style.opacity = ''; });
+  }
+
+  initPond() {
+    const cv = this.pondRef.current; if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const TAU = Math.PI * 2, N = 15, G = 12, PAD = 32, NEED = 34;
+    const hr = new Date().getHours(), calm = (hr < 6 || hr >= 20) ? 0.68 : 1;
+    let W = 0, H = 0, ST = 6, BASE = .4, narrow = false;
+    const fit = () => {
+      const d = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); this.dpr = d;
+      narrow = coarse || W < 900; ST = narrow ? 4.2 : 6; BASE = (narrow ? .3 : .4) * calm;
+    };
+    fit();
+
+    // ---- no-swim field (page coords) ----
+    let cols = 0, rows = 0, D = new Float32Array(0), docH = 0;
+    const SEL = 'nav a, nav, h1, h2, h3, p, li, img, button, a, [data-reveal], footer > div';
+    const build = () => {
+      docH = Math.max(document.documentElement.scrollHeight, H); cols = Math.ceil(W / G); rows = Math.ceil(docH / G);
+      const blk = new Uint8Array(cols * rows), sy = window.scrollY;
+      for (let c = 0; c < cols; c++) { blk[c] = 1; blk[(rows - 1) * cols + c] = 1; }
+      for (let r = 0; r < rows; r++) { blk[r * cols] = 1; blk[r * cols + cols - 1] = 1; }
+      document.querySelectorAll(SEL).forEach(el => {
+        if (el === cv || el.closest('[data-pond-ignore]')) return;
+        const b = el.getBoundingClientRect(); if (!b.width || !b.height) return;
+        const c0 = Math.max(0, Math.floor((b.left - PAD) / G)), c1 = Math.min(cols - 1, Math.floor((b.right + PAD) / G));
+        const r0 = Math.max(0, Math.floor((b.top + sy - PAD) / G)), r1 = Math.min(rows - 1, Math.floor((b.bottom + sy + PAD) / G));
+        for (let r = r0; r <= r1; r++) blk.fill(1, r * cols + c0, r * cols + c1 + 1);
+      });
+      D = new Float32Array(cols * rows); const INF = 1e9, dg = G * 1.4142;
+      for (let i = 0; i < D.length; i++) D[i] = blk[i] ? 0 : INF;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c; if (!D[i]) continue; let v = D[i];
+        if (c > 0) v = Math.min(v, D[i - 1] + G); if (r > 0) { v = Math.min(v, D[i - cols] + G); if (c > 0) v = Math.min(v, D[i - cols - 1] + dg); if (c < cols - 1) v = Math.min(v, D[i - cols + 1] + dg); } D[i] = v; }
+      for (let r = rows - 1; r >= 0; r--) for (let c = cols - 1; c >= 0; c--) { const i = r * cols + c; if (!D[i]) continue; let v = D[i];
+        if (c < cols - 1) v = Math.min(v, D[i + 1] + G); if (r < rows - 1) { v = Math.min(v, D[i + cols] + G); if (c < cols - 1) v = Math.min(v, D[i + cols + 1] + dg); if (c > 0) v = Math.min(v, D[i + cols - 1] + dg); } D[i] = v; }
+    };
+    const Dat = (x, y) => { const c = Math.floor(x / G), r = Math.floor(y / G); if (c < 0 || r < 0 || c >= cols || r >= rows) return 0; return D[r * cols + c]; };
+    const lineScore = (x, y, a) => { let m = 1e9; for (let t = -ST * (N + 4); t <= 40; t += G) m = Math.min(m, Dat(x + Math.cos(a) * t, y + Math.sin(a) * t)); return m; };
+    const bestHeading = (x, y) => { let ba = 0, bs = -1; for (let k = 0; k < 16; k++) { const a = k / 16 * TAU, s = lineScore(x, y, a) + Math.random(); if (s > bs) { bs = s; ba = a; } } return [ba, bs]; };
+    const freeSpot = (nx, ny, y0, y1, avoid) => {
+      let best = null, bd = 1e18;
+      const r0 = Math.max(0, Math.floor(y0 / G)), r1 = Math.min(rows - 1, Math.floor(y1 / G));
+      for (let r = r0; r <= r1; r++) for (let c = 0; c < cols; c++) {
+        if (D[r * cols + c] < NEED) continue;
+        const x = c * G + G / 2, y = r * G + G / 2;
+        if (avoid && avoid.some(f => Math.hypot(f.x - x, f.y - y) < 130)) continue;
+        const d = nx == null ? Math.random() : Math.hypot(x - nx, y - ny);
+        if (d >= bd) continue;
+        const [, s] = bestHeading(x, y); if (s < NEED * .6) continue;
+        bd = d; best = [x, y];
+        if (nx == null && best && Math.random() < .02) return best;
+      }
+      return best;
+    };
+    const roomInView = () => { const sy = window.scrollY, r0 = Math.floor(sy / G), r1 = Math.min(rows - 1, Math.floor((sy + H) / G)); let n = 0; for (let r = r0; r <= r1; r++) for (let c = 0; c < cols; c++) if (D[r * cols + c] >= NEED) n++; return n; };
+
+    // ---- koi ----
+    const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+    const vn = (x, y, s) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), q = (a, b) => hash(a + s * 17.3, b + s * 5.1);
+      return (q(xi, yi) * (1 - u) + q(xi + 1, yi) * u) * (1 - v) + (q(xi, yi + 1) * (1 - u) + q(xi + 1, yi + 1) * u) * v; };
+    const C = { red: ['#D9452B', '#CC3A22', '#E2583D'], gold: ['#E2A928', '#D6981C', '#ECB944'], white: ['#EAE3D8', '#E1D8CA', '#EFE9E0'] };
+    const pick = (arr, i, j, s) => C.red[Math.floor(hash(i * 3.1 + s, j * 7.7 + s) * C.red.length)];
+    const KINDS = [
+      (i, j, s) => pick((vn(i * .3, j * .42, s) > .55 || (i >= 1 && i <= 3 && Math.abs(j) <= 1)) && i < N ? C.red : C.white, i, j, s),
+      (i, j, s) => pick(vn(i * .26, j * .5, s) > .42 && i < N ? C.red : C.white, i, j, s),
+      (i, j, s) => pick(vn(i * .34, j * .4, s) > .62 && i < N ? C.red : C.white, i, j, s),
+    ];
+    const hw = i => { const t = i / (N - 1); return t < .2 ? .75 + t / .2 * 1.25 : 2 * (1 - (t - .2) / .8 * .78); };
+    const fish = [];
+    const place = (f, x, y) => {
+      const [a] = bestHeading(x, y);
+      f.x = x; f.y = y; f.a = a; f.sp = BASE * .6; f.mode = 'wander'; f.target = null; f.bad = 0; f.off = 0;
+      f.pts = Array.from({ length: N }, (_, i) => [x - Math.cos(a) * i * ST, y - Math.sin(a) * i * ST]);
+    };
+    const makeFish = k => {
+      const seed = 3 + k * 11.7, cache = {};
+      return { k, seed, phase: Math.random() * TAU, wt: Math.random() * 50, flick: 0, lastFlick: 0, fullUntil: 0, al: 0, fade: 1, ate: 0,
+        col: (i, j) => cache[i + ',' + j] || (cache[i + ',' + j] = KINDS[k](i, j, seed)) };
+    };
+    const sync = () => {
+      for (let i = fish.length - 1; i >= 0; i--) if (fish[i].hidden) fish.splice(i, 1);
+      const room = roomInView();
+      const want = room < 6 ? 0 : narrow ? 1 : room < 120 ? 2 : 3;
+      while (fish.length > want) fish.pop();
+      const sy = window.scrollY;
+      while (fish.length < want) {
+        const s = freeSpot(null, null, sy, sy + H, fish); if (!s) break;
+        const f = makeFish([0, 1, 2][fish.length]); place(f, s[0], s[1]); fish.push(f);
+      }
+    };
+    const relocate = f => {
+      const sy = window.scrollY;
+      const s = freeSpot(f.x, f.y, sy - 40, sy + H + 40, fish.filter(o => o !== f)) || freeSpot(f.x, f.y, sy, sy + H, null);
+      if (s) { place(f, s[0], s[1]); f.fade = 1; } else { f.fade = -1; f.hidden = true; }
+    };
+
+    const pellets = [], ripples = [];
+    const mouse = { x: -999, y: -999, inside: false, last: performance.now(), idleX: 0, idleY: 0 };
+    const mp = () => [mouse.x, mouse.y + window.scrollY];
+    const angD = (a, b) => { let d = b - a; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d; };
+    const nearestPellet = f => { let best = null, bd = 1e9; pellets.forEach(p => { if (p.dead) return; const d = Math.hypot(p.x - f.x, p.y - f.y); if (d < bd) { bd = d; best = p; } }); return best; };
+
+    const feed = (x, y) => {
+      if (Dat(x, y) < 16) { const s = freeSpot(x, y, y - 400, y + 400, null); if (!s) return; x = s[0]; y = s[1]; }
+      const now = performance.now(), n = 2 + (Math.random() < .5 ? 1 : 0);
+      for (let i = 0; i < n; i++) { let px = x + (Math.random() - .5) * 18, py = y + (Math.random() - .5) * 18; if (Dat(px, py) < 8) { px = x; py = y; } pellets.push({ x: px, y: py, born: now + i * 90, dead: false }); }
+      ripples.push({ x, y, born: now, max: 34 }, { x, y, born: now + 260, max: 22 });
+      let best = null, bd = 1e9;
+      fish.forEach(f => { if (now < f.fullUntil || f.mode === 'dart' || f.fade < 0) return; const d = Math.hypot(f.x - x, f.y - y); if (d < bd) { bd = d; best = f; } });
+      if (best) { best.mode = 'eat'; best.ate = 0; best.target = nearestPellet(best); }
+    };
+
+    const onClick = e => {
+      if (reduce || e.defaultPrevented || !fish.length) return;
+      if (e.target.closest && e.target.closest('a,button,input,textarea,select,label,[data-reveal],nav,img,p,h1,h2,h3,li')) return;
+      const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
+      feed(e.clientX, e.clientY + window.scrollY);
+    };
+    const onMove = e => {
+      const now = performance.now(), dtm = Math.max(1, now - mouse.last), v = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) / dtm;
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.inside = true; mouse.last = now;
+      const [px, py] = mp();
+      fish.forEach(f => {
+        if (f.mode === 'curious') {
+          if (v > .7) { f.mode = 'dart'; f.dartUntil = now + 1100; }
+          else if (Math.hypot(px - mouse.idleX, py - mouse.idleY) > 18) f.mode = 'wander';
+        }
+        if (now - f.lastFlick > 1600 && f.al > .5) for (let i = 0; i < N; i += 2) { const p = f.pts[i]; if (Math.hypot(p[0] - px, p[1] - py) < ST * 2.6) { f.flick = 1; f.lastFlick = now; f.sp += BASE * .5; break; } }
+      });
+    };
+    const onLeave = () => { mouse.inside = false; fish.forEach(f => { if (f.mode === 'curious') f.mode = 'wander'; }); };
+    let bt = 0; const rebuild = () => { clearTimeout(bt); bt = setTimeout(() => { fit(); build(); sync(); }, 150); };
+    document.addEventListener('click', onClick);
+    if (!coarse && !reduce) { window.addEventListener('mousemove', onMove, { passive: true }); document.addEventListener('mouseleave', onLeave); }
+    window.addEventListener('resize', rebuild);
+    window.addEventListener('load', rebuild);
+    const ro = new ResizeObserver(rebuild); ro.observe(document.body);
+    document.fonts && document.fonts.ready.then(rebuild);
+    let st = 0; const onScroll = () => { clearTimeout(st); st = setTimeout(sync, 400); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    build(); sync();
+
+    const chip = (x, y, ang, s, color) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = color; ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(-s / 2, -s / 2, s, s, s * .3) : ctx.rect(-s / 2, -s / 2, s, s);
+      ctx.fill(); ctx.restore();
+    };
+
+    const update = (f, dt, now) => {
+      f.phase += (reduce ? .025 : .05 + f.sp * .06 + f.flick * .12) * dt;
+      f.flick *= Math.pow(.965, dt);
+      f.al = Math.max(0, Math.min(1, f.al + f.fade * .025 * dt));
+      if (f.fade < 0 && f.al === 0 && !f.hidden) { relocate(f); return; }
+      if (reduce || f.hidden) return;
+      const sy = window.scrollY;
+      // inside a no-swim zone → fade out & reappear nearby
+      if (f.fade > 0 && (Dat(f.x, f.y) === 0 || Dat(f.pts[7][0], f.pts[7][1]) === 0)) { if (++f.bad > 8) f.fade = -1; } else f.bad = 0;
+      // drifted far off-screen → reappear in view
+      if (f.y < sy - H * .6 || f.y > sy + H * 1.6) { if (++f.off > 180) { f.al = 0; relocate(f); } } else f.off = 0;
+
+      let want = BASE, turn = .016;
+      let sx = Math.cos(f.a), sy2 = Math.sin(f.a);
+      f.wt += .004 * dt;
+      f.a += (vn(f.wt, 0, f.seed) - .5) * .028 * dt;
+      const [mx, my] = mp();
+      if (f.mode === 'eat') {
+        if (!f.target || f.target.dead) f.target = f.ate < 3 ? nearestPellet(f) : null;
+        if (!f.target) { f.mode = 'wander'; f.fullUntil = now + 15000; }
+        else {
+          const p = f.target, dx = p.x - f.x, dy = p.y - f.y, d = Math.hypot(dx, dy) || 1;
+          sx += dx / d * 3; sy2 += dy / d * 3;
+          want = d < 40 ? BASE * .8 : BASE * 1.7; turn = d < 50 ? .05 : .03;
+          if (d < ST * 1.3 && now > p.born) { p.dead = true; f.ate++; ripples.push({ x: p.x, y: p.y, born: now, max: 12 }); }
+        }
+      } else if (f.mode === 'curious') {
+        f.orbit += .006 * dt * calm;
+        const tx = mx + Math.cos(f.orbit) * 46, ty = my + Math.sin(f.orbit) * 46, dx = tx - f.x, dy = ty - f.y, d = Math.hypot(dx, dy) || 1;
+        sx += dx / d * 2.4; sy2 += dy / d * 2.4; want = d > 60 ? BASE * 1.1 : BASE * .55; turn = .03;
+      } else if (f.mode === 'dart') {
+        const dx = f.x - mx, dy = f.y - my, d = Math.hypot(dx, dy) || 1;
+        sx += dx / d * 3.5; sy2 += dy / d * 3.5;
+        const k = Math.max(0, (f.dartUntil - now) / 1100); want = BASE * (1 + 3 * k); turn = .045;
+        if (now > f.dartUntil) f.mode = 'wander';
+      } else {
+        const top = sy + 40, bot = sy + H - 40;
+        if (f.y < top) sy2 += Math.min(1, (top - f.y) / 200) * .8; else if (f.y > bot) sy2 -= Math.min(1, (f.y - bot) / 200) * .8;
+      }
+      // early, smooth avoidance from the clearance field
+      const R = 60, ca = Math.cos(f.a), sa = Math.sin(f.a);
+      const d30 = Dat(f.x + ca * 30, f.y + sa * 30), d60 = Dat(f.x + ca * 60, f.y + sa * 60), dh = Dat(f.x, f.y);
+      const near = Math.min(d30, d60, dh);
+      if (near < R) {
+        const w = Math.pow(1 - near / R, 1.4) * 4;
+        const L = Dat(f.x + Math.cos(f.a - .7) * 50, f.y + Math.sin(f.a - .7) * 50), Rr = Dat(f.x + Math.cos(f.a + .7) * 50, f.y + Math.sin(f.a + .7) * 50);
+        const side = L > Rr ? -1 : 1;
+        sx += Math.cos(f.a + side * 1.3) * w; sy2 += Math.sin(f.a + side * 1.3) * w;
+        const gx = Dat(f.x + G, f.y) - Dat(f.x - G, f.y), gy = Dat(f.x, f.y + G) - Dat(f.x, f.y - G), gl = Math.hypot(gx, gy);
+        if (gl > 0) { sx += gx / gl * w * .6; sy2 += gy / gl * w * .6; }
+        turn = Math.max(turn, .02 + .025 * (1 - near / R));
+        want = Math.min(want, BASE * (.65 + .35 * near / R) * (f.mode === 'eat' ? 1.4 : 1));
+      }
+      const da = angD(f.a, Math.atan2(sy2, sx)), lim = turn * dt;
+      f.a += Math.max(-lim, Math.min(lim, da * .12 * dt));
+      f.sp += (want - f.sp) * .025 * dt;
+      f.x += Math.cos(f.a) * f.sp * dt; f.y += Math.sin(f.a) * f.sp * dt;
+      f.pts[0] = [f.x, f.y];
+      for (let i = 1; i < N; i++) {
+        const p = f.pts[i], q = f.pts[i - 1], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1;
+        f.pts[i] = [q[0] - dx / d * ST, q[1] - dy / d * ST];
+      }
+    };
+
+    const drawFish = f => {
+      if (f.al <= 0) return;
+      const cs = ST * .8, amp = (1.1 + f.flick * 2.6) * (narrow ? .8 : 1), al = f.al;
+      const P = [], A = [];
+      for (let i = 0; i < N; i++) {
+        const p = f.pts[i], q = i ? f.pts[i - 1] : [p[0] + Math.cos(f.a), p[1] + Math.sin(f.a)];
+        const ang = Math.atan2(q[1] - p[1], q[0] - p[0]), nx = -Math.sin(ang), ny = Math.cos(ang);
+        const off = Math.sin(f.phase - i * .45) * amp * Math.pow(i / N, 1.3);
+        P.push([p[0] + nx * off, p[1] + ny * off]); A.push(ang);
+      }
+      ctx.globalAlpha = .36 * al;
+      const fi = 3, fa = A[fi], flap = Math.sin(f.phase * .7) * .3;
+      [-1, 1].forEach(s => {
+        const nx = -Math.sin(fa) * s, ny = Math.cos(fa) * s, ex = P[fi][0] + nx * (hw(fi) + .4) * ST, ey = P[fi][1] + ny * (hw(fi) + .4) * ST;
+        const da = fa + Math.PI + s * (-(Math.PI / 2) + .75 + flap * s);
+        for (let k = 0; k < 3; k++) chip(ex + Math.cos(da) * k * ST * .8, ey + Math.sin(da) * k * ST * .8, fa, cs * (1 - k * .14), f.col(fi + k, s * 6));
+      });
+      const L = P[N - 1], la = A[N - 1], swing = Math.sin(f.phase - N * .45) * (.32 + f.flick * .5);
+      for (let r = 1; r <= 4; r++) {
+        const ta = la + swing * (r / 4), cnt = r + 1, bx = L[0] - Math.cos(ta) * r * ST * .78, by = L[1] - Math.sin(ta) * r * ST * .78;
+        const nx = -Math.sin(ta), ny = Math.cos(ta);
+        ctx.globalAlpha = (.5 - r * .08) * al;
+        for (let k = 0; k < cnt; k++) { const o = (k - (cnt - 1) / 2) * ST * (.62 + r * .1); chip(bx + nx * o, by + ny * o, ta, cs * .9, f.col(N + r, k)); }
+      }
+      ctx.globalAlpha = .96 * al;
+      for (let i = N - 1; i >= 0; i--) {
+        const cnt = Math.max(1, Math.round(hw(i) * 2)), nx = -Math.sin(A[i]), ny = Math.cos(A[i]);
+        for (let k = 0; k < cnt; k++) { const o = k - (cnt - 1) / 2; chip(P[i][0] + nx * o * ST, P[i][1] + ny * o * ST, A[i], cs, f.col(i, Math.round(o * 2))); }
+      }
+      ctx.globalAlpha = .75 * al; ctx.fillStyle = '#3C3C3C';
+      const nx = -Math.sin(A[1]), ny = Math.cos(A[1]);
+      [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(P[1][0] + nx * s * ST * .55, P[1][1] + ny * s * ST * .55, ST * .16, 0, TAU); ctx.fill(); });
+      ctx.globalAlpha = 1;
+    };
+
+    let last = performance.now(), frame = 0;
+    const loop = now => {
+      const dt = Math.min((now - last) / 16.67, 3); last = now; frame++;
+      if (frame % 240 === 0) build();
+      const [mx, my] = mp();
+      if (!coarse && !reduce && mouse.inside && now - mouse.last > 2000 && !fish.some(f => f.mode === 'curious') && Dat(mx, my) >= 54) {
+        let best = null, bd = 1e9;
+        fish.forEach(f => { if (f.mode !== 'wander' || f.fade < 0) return; const d = Math.hypot(f.x - mx, f.y - my); if (d < bd) { bd = d; best = f; } });
+        if (best) { best.mode = 'curious'; best.orbit = Math.atan2(best.y - my, best.x - mx); mouse.idleX = mx; mouse.idleY = my; }
+      }
+      const sy = window.scrollY, d = this.dpr || 1;
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.setTransform(d, 0, 0, d, 0, -sy * d);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i], t = (now - rp.born) / 1600; if (t < 0) continue; if (t >= 1) { ripples.splice(i, 1); continue; }
+        const e = 1 - Math.pow(1 - t, 3);
+        ctx.strokeStyle = 'rgba(60,60,60,' + (.22 * (1 - t)).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, 2 + e * rp.max, 0, TAU); ctx.stroke();
+      }
+      for (let i = pellets.length - 1; i >= 0; i--) {
+        const p = pellets[i], age = now - p.born; if (age < 0) continue;
+        if (p.dead || age > 14000) { p.dead = true; pellets.splice(i, 1); continue; }
+        const fade = Math.min(1, age / 300) * Math.min(1, (14000 - age) / 1200);
+        ctx.globalAlpha = .85 * fade; ctx.fillStyle = '#B5803F';
+        ctx.beginPath(); ctx.arc(p.x, p.y + Math.sin(age * .002 + p.x) * .8, narrow ? 1.8 : 2.2, 0, TAU); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      fish.forEach(f => { update(f, dt, now); const y = f.y - sy; if (y > -160 && y < H + 160) drawFish(f); });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+
+    this.offPond = () => {
+      cancelAnimationFrame(this.raf); clearTimeout(bt); clearTimeout(st); ro.disconnect();
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+      window.removeEventListener('resize', rebuild);
+      window.removeEventListener('load', rebuild);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }
+
+  reveal() {
+    const ease = 'cubic-bezier(.33,.0,.15,1)';
+    const show = el => { el.style.opacity = ''; el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 1300, easing: ease, fill: 'backwards' }); };
+    this.io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { this.io.unobserve(en.target); show(en.target); } }), { threshold: 0.1 });
+    let i = 0;
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, delay: 80 + i++ * 110, easing: ease, fill: 'backwards' });
+        return;
+      }
+      el.style.opacity = '0'; this.io.observe(el);
+    });
+    this.onScrollReveal = () => document.querySelectorAll('[data-reveal]').forEach(el => { if (el.style.opacity === '0' && el.getBoundingClientRect().top < window.innerHeight * 0.95) { this.io.unobserve(el); show(el); } });
+    window.addEventListener('scroll', this.onScrollReveal, { passive: true });
+  }
+
+  componentDidUpdate() {
+    const prev = this._prev || {};
+    this._prev = { leaving: this.state.leaving };
+    if (this.state.leaving && !prev.leaving) {
+      const o = this.overlayRef.current, ease = 'cubic-bezier(.33,.0,.15,1)';
+      o && o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 550, easing: ease, fill: 'backwards' });
+      const rg = this.ringRef.current;
+      if (rg) this.stopKoi = (function(cv){var d=Math.min(window.devicePixelRatio||1,2),S=150;cv.width=S*d;cv.height=S*d;cv.style.width=S+'px';cv.style.height=S+'px';var x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+var C=S/2,R=42,N=15,st=4.6,cs=3.7,TAU=Math.PI*2,reds=['#D9452B','#CC3A22','#E2583D'];
+function h(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)}
+function hw(i){var t=i/(N-1);return t<.2?.75+t/.2*1.25:2*(1-(t-.2)/.8*.78)}
+function chip(px,py,a,s,c,al){x.save();x.globalAlpha=al;x.translate(px,py);x.rotate(a);x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(-s/2,-s/2,s,s,s*.3);else x.rect(-s/2,-s/2,s,s);x.fill();x.restore()}
+var raf;function frame(){var t=(Date.now()%1e8)/1000;x.clearRect(0,0,S,S);
+for(var f=0;f<2;f++){var head=t*1.35+f*Math.PI,ph=t*6.2+f*1.7,rr=R+Math.sin(t*.9+f*2.1)*3.5,P=[],A=[];
+for(var i=0;i<N+5;i++){var th=head-i*st/rr,w=Math.sin(ph-i*.5)*1.6*Math.pow(Math.min(i,N)/N,1.2),r=rr+w;P.push([C+Math.cos(th)*r,C+Math.sin(th)*r]);}
+for(var i=0;i<N+5;i++){var q=i?P[i-1]:[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]];A.push(Math.atan2(q[1]-P[i][1],q[0]-P[i][0]));}
+var fa=A[3],flap=Math.sin(ph*.55)*.35;
+[-1,1].forEach(function(s){var nx=-Math.sin(fa)*s,ny=Math.cos(fa)*s,ex=P[3][0]+nx*(hw(3)+.4)*st,ey=P[3][1]+ny*(hw(3)+.4)*st,da=fa+Math.PI+s*(-(Math.PI/2)+.8+flap*s);for(var k=0;k<3;k++)chip(ex+Math.cos(da)*k*st*.8,ey+Math.sin(da)*k*st*.8,fa,cs*(1-k*.14),reds[(k+f)%3],.36)});
+var L=P[N-1],la=A[N-1],sw=Math.sin(ph-N*.5)*.42;
+for(var r=1;r<=4;r++){var ta=la+sw*(r/4),cnt=r+1,bx=L[0]-Math.cos(ta)*r*st*.78,by=L[1]-Math.sin(ta)*r*st*.78,nx=-Math.sin(ta),ny=Math.cos(ta);for(var k=0;k<cnt;k++){var o=(k-(cnt-1)/2)*st*(.62+r*.1);chip(bx+nx*o,by+ny*o,ta,cs*.9,reds[Math.floor(h(r+f*9,k)*3)],.5-r*.08)}}
+for(var i=N-1;i>=0;i--){var cnt=Math.max(1,Math.round(hw(i)*2)),nx=-Math.sin(A[i]),ny=Math.cos(A[i]);for(var k=0;k<cnt;k++){var o=k-(cnt-1)/2;chip(P[i][0]+nx*o*st,P[i][1]+ny*o*st,A[i],cs,reds[Math.floor(h(i*3.1+f*7,o*7.7+3)*3)],.96)}}
+x.globalAlpha=.75;x.fillStyle='#3C3C3C';var ex=-Math.sin(A[1]),ey=Math.cos(A[1]);[-1,1].forEach(function(s){x.beginPath();x.arc(P[1][0]+ex*s*st*.55,P[1][1]+ey*s*st*.55,st*.16,0,TAU);x.fill()});x.globalAlpha=1;}
+if(cv.isConnected)raf=requestAnimationFrame(frame)}
+frame();return function(){cancelAnimationFrame(raf)}})(rg);
+    }
+  }
+  openCase = c => e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    this.setState({ leaving: c });
+    const R = window.__resources || {}; const url = R['cs-' + c.study] || c.href; setTimeout(() => { window.location.href = url; }, 600);
+  };
+
+  renderVals() {
+    const L = this.state.leaving;
+    return {
+      pondRef: this.pondRef, overlayRef: this.overlayRef, ringRef: this.ringRef,
+      clock: this.state.clock,
+      exp: [
+        ['Freelance Project', 'Sato Ramen', 'Oct 2026', ['Creative strategy, website design and frontend build']],
+        ['Product Designer', 'Aerostar', 'Jun – Oct 2026', ['Designed a placement platform end to end along with 4 internal portals', 'Managed timelines and communication between the founder and tech team', 'Designed and built two sister websites in Next.js']],
+        ['Associate Visualiser', 'Fairycows Animation Studio', 'Aug 2025 – Apr 2026', ['Set the visual direction for the IPL 2026 opening title', 'Led the 3D team on camera framing and look', 'Concepts and animatics for the original IP Moray Kaka']],
+        ['Pre-production Artist (Intern)', 'Fairycows Animation Studio', 'Jan 2025 – May 2025', ['Storyboard artist on the IPL 2025 opening title', 'Storyboards, character design, editing and motion graphics']],
+      ].map(([role, org, date, points], i) => { const on = this.state.openExp === i; return { role, org, date, points, rows: on ? '1fr' : '0fr', op: on ? 1 : 0, dy: on ? '0px' : '-4px', chev: on ? 'rotate(180deg)' : 'rotate(0deg)', enter: () => { if (!window.matchMedia('(hover: hover)').matches) return; clearTimeout(this.expT); this.expT = setTimeout(() => this.setState({ openExp: i }), 140); }, leave: () => { if (!window.matchMedia('(hover: hover)').matches) return; clearTimeout(this.expT); this.expT = setTimeout(() => this.setState(s => s.openExp === i ? { openExp: -1 } : null), 180); }, toggle: () => { if (!window.matchMedia('(hover: hover)').matches) this.setState(s => ({ openExp: s.openExp === i ? -1 : i })); } }; }),
+      cases: [
+        { study: 'gpay', href: 'case-studies/gpay.html', eyebrow: 'GOOGLE PAY · CASE STUDY', accent: '#0B57D0', title: 'Designing budget tracking into Google Pay', meta: 'Solo · 3 weeks · Android' },
+        { study: 'dineout', href: 'case-studies/dineout.html', eyebrow: 'SWIGGY DINEOUT · CASE STUDY', accent: '#E8650F', title: 'Designing group RSVP into Swiggy Dineout', meta: 'Group project · Android' },
+        { study: 'rapido', href: 'case-studies/rapido.html', eyebrow: 'RAPIDO · CASE STUDY', accent: '#F9C933', title: "Improving women's safety on Rapido", meta: 'Solo · 2 weeks · Android' },
+      ].map(c => ({ ...c, open: this.openCase(c) })),
+      leaving: !!L, leaveEyebrow: L ? L.eyebrow : '', leaveTitle: L ? L.title : '', leaveAccent: L ? L.accent : '#3C3C3C',
+    };
+  }
+}
+</script>
+
+
+</body></html>

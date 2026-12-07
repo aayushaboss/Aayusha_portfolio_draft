@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html><head><script>window.__resources = {"./RSVP%20Prototype.dc.html":"../assets/27d97936827fd48b.html","https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Roboto:wght@400;500&display=swap":"../assets/a20e5c3f9727d851.css","https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0":"../assets/034dbde351b6375b.css","https://unpkg.com/react@18.3.1/umd/react.production.min.js":"../assets/aa77ae4c49f525bc.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"../assets/feb8ddc9d0566a4f.js"};</script><style>x-dc{display:none}</style>
+<script>(function(){if(!document.getElementById('__koiCv2')){document.addEventListener('DOMContentLoaded',arguments.callee);return;}var stop=(function(cv){var d=Math.min(window.devicePixelRatio||1,2),S=150;cv.width=S*d;cv.height=S*d;cv.style.width=S+'px';cv.style.height=S+'px';var x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+var C=S/2,R=42,N=15,st=4.6,cs=3.7,TAU=Math.PI*2,reds=['#D9452B','#CC3A22','#E2583D'];
+function h(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)}
+function hw(i){var t=i/(N-1);return t<.2?.75+t/.2*1.25:2*(1-(t-.2)/.8*.78)}
+function chip(px,py,a,s,c,al){x.save();x.globalAlpha=al;x.translate(px,py);x.rotate(a);x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(-s/2,-s/2,s,s,s*.3);else x.rect(-s/2,-s/2,s,s);x.fill();x.restore()}
+var raf;function frame(){var t=(Date.now()%1e8)/1000;x.clearRect(0,0,S,S);
+for(var f=0;f<2;f++){var head=t*1.35+f*Math.PI,ph=t*6.2+f*1.7,rr=R+Math.sin(t*.9+f*2.1)*3.5,P=[],A=[];
+for(var i=0;i<N+5;i++){var th=head-i*st/rr,w=Math.sin(ph-i*.5)*1.6*Math.pow(Math.min(i,N)/N,1.2),r=rr+w;P.push([C+Math.cos(th)*r,C+Math.sin(th)*r]);}
+for(var i=0;i<N+5;i++){var q=i?P[i-1]:[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]];A.push(Math.atan2(q[1]-P[i][1],q[0]-P[i][0]));}
+var fa=A[3],flap=Math.sin(ph*.55)*.35;
+[-1,1].forEach(function(s){var nx=-Math.sin(fa)*s,ny=Math.cos(fa)*s,ex=P[3][0]+nx*(hw(3)+.4)*st,ey=P[3][1]+ny*(hw(3)+.4)*st,da=fa+Math.PI+s*(-(Math.PI/2)+.8+flap*s);for(var k=0;k<3;k++)chip(ex+Math.cos(da)*k*st*.8,ey+Math.sin(da)*k*st*.8,fa,cs*(1-k*.14),reds[(k+f)%3],.36)});
+var L=P[N-1],la=A[N-1],sw=Math.sin(ph-N*.5)*.42;
+for(var r=1;r<=4;r++){var ta=la+sw*(r/4),cnt=r+1,bx=L[0]-Math.cos(ta)*r*st*.78,by=L[1]-Math.sin(ta)*r*st*.78,nx=-Math.sin(ta),ny=Math.cos(ta);for(var k=0;k<cnt;k++){var o=(k-(cnt-1)/2)*st*(.62+r*.1);chip(bx+nx*o,by+ny*o,ta,cs*.9,reds[Math.floor(h(r+f*9,k)*3)],.5-r*.08)}}
+for(var i=N-1;i>=0;i--){var cnt=Math.max(1,Math.round(hw(i)*2)),nx=-Math.sin(A[i]),ny=Math.cos(A[i]);for(var k=0;k<cnt;k++){var o=k-(cnt-1)/2;chip(P[i][0]+nx*o*st,P[i][1]+ny*o*st,A[i],cs,reds[Math.floor(h(i*3.1+f*7,o*7.7+3)*3)],.96)}}
+x.globalAlpha=.75;x.fillStyle='#3C3C3C';var ex=-Math.sin(A[1]),ey=Math.cos(A[1]);[-1,1].forEach(function(s){x.beginPath();x.arc(P[1][0]+ex*s*st*.55,P[1][1]+ey*s*st*.55,st*.16,0,TAU);x.fill()});x.globalAlpha=1;}
+if(cv.isConnected)raf=requestAnimationFrame(frame)}
+frame();return function(){cancelAnimationFrame(raf)}})(document.getElementById('__koiCv2'));var t0=Date.now(),lastH=-1,stableSince=Date.now(),done=false;
+function ready(){if(!document.fonts||document.fonts.status==='loaded'){}else return false;var imgs=document.images;for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();if(r.top<innerHeight*2&&!imgs[i].complete)return false}var h=document.documentElement.scrollHeight;if(h!==lastH){lastH=h;stableSince=Date.now();return false}return Date.now()-stableSince>700&&Date.now()-t0>500}
+function finish(){if(done)return;done=true;var c=document.getElementById('__koiCover');if(!c)return;c.style.opacity='0';c.style.pointerEvents='none';setTimeout(function(){stop&&stop();c.remove()},550)}
+(function poll(){if(done)return;if(ready()||Date.now()-t0>9000)finish();else setTimeout(poll,120)})();})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script defer src="../assets/2e38395c4a4ac9dd.js"></script>
+<style>::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#D0D0D0;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#D9452B}@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#D0D0D0 transparent}}html:has(#__koiCover:not([style*="opacity: 0"])),html:has([data-loader]){overflow:hidden!important}html{scrollbar-width:auto!important}html::-webkit-scrollbar{display:block!important;width:6px!important}@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin!important;scrollbar-color:#D0D0D0 transparent}}html::-webkit-scrollbar:horizontal{display:none!important;height:0!important}html{overflow-x:hidden}</style><script>addEventListener("load",function(){var tries=0,iv=setInterval(function(){for(const s of document.styleSheets){let l;try{l=s.cssRules}catch(e){continue}for(const x of l){if(x.selectorText&&/^[*]?::-webkit-scrollbar$/.test(x.selectorText)&&x.style.display==='none'){x.selectorText='*:not(html):not(body)::-webkit-scrollbar';var d=document.documentElement;d.style.display='none';d.offsetHeight;d.style.display='';}}}if(++tries>20)clearInterval(iv)},500);});</script><style>[data-navlink]:hover{color:#141414!important}</style></head>
+<body>
+<script>(function(){var BAR=56,PAD=16;
+function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
+var ro,cur=null,busy=false;
+function fit(){var c=card();if(!c||busy)return;busy=true;
+if(c!==cur){cur=c;ro&&ro.disconnect();ro=new ResizeObserver(function(){requestAnimationFrame(fit)});ro.observe(c);var t=document.getElementById('prototype');if(t)t.style.scrollMarginTop=(BAR+PAD)+'px';}
+var t=document.getElementById('prototype')||c,s=c.__s||1,W=c.parentElement.clientWidth,head=Math.max(0,(c.getBoundingClientRect().top-t.getBoundingClientRect().top)/(t===c?1:1));
+if(t!==c)t.style.scrollMarginTop=(BAR+PAD-head)+'px';var avail=innerHeight-BAR-PAD*2;var H=c.offsetHeight;var ns=Math.max(.55,Math.min(1,avail/H));
+for(var k=0;k<3;k++){c.style.width=(W/ns)+'px';H=c.offsetHeight;ns=Math.max(.55,Math.min(1,avail/H));}
+if(ns>=.999){c.style.transform='';c.style.width='';c.style.marginRight='';c.style.marginBottom='';}
+else{c.style.transformOrigin='top left';c.style.transform='scale('+ns+')';c.style.width=(W/ns)+'px';c.style.marginRight=(W-W/ns)+'px';c.style.marginBottom=(-H*(1-ns))+'px';}
+c.__s=ns;busy=false;}
+addEventListener('resize',function(){requestAnimationFrame(fit)});var n=0,iv=setInterval(function(){fit();if(++n>40)clearInterval(iv)},400);})();</script>
+<div id="__koiCover" style="position:fixed;inset:0;z-index:2147483000;background:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:opacity .5s cubic-bezier(.16,1,.3,1)"><div style="display:flex;flex-direction:column;align-items:center;gap:16px"><canvas id="__koiCv2"></canvas><span style="font:400 13px/1 'Outfit',system-ui,sans-serif;color:#9E9E9E;letter-spacing:.01em">Loading case study…</span></div></div>
+
+
+<x-dc>
+
+<helmet>
+
+
+
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/feae572128550f62.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/9d8db2e8ccd97233.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/bcedb9e2e5283c1b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/326a88b4ddbbf132.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/06ad36000cd89dec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/4f27206c4b1caf8b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/feae572128550f62.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/9d8db2e8ccd97233.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/bcedb9e2e5283c1b.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/326a88b4ddbbf132.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/06ad36000cd89dec.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/4f27206c4b1caf8b.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/b2a55e977d1bafcc.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/d8a316f7cbfa46e6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>/* fallback */
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/c74ecc9d7ba60976.woff2") format('woff2');
+}
+
+.material-symbols-rounded {
+  font-family: 'Material Symbols Rounded';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+</style>
+<script defer src="../assets/22a948e01df73196.js"></script>
+<style>@keyframes heroScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}html{scroll-behavior:smooth}section,header{scroll-margin-top:48px}html body{margin:0;background:#FFFFFF !important;font-family:'Outfit',system-ui,sans-serif;color:#3C3C3C;-webkit-font-smoothing:antialiased}a{color:#3C3C3C}a:hover{color:#3C3C3C}b,strong{font-weight:500;color:#3C3C3C}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>html body{font-family:'Outfit',system-ui,sans-serif !important;color:#3C3C3C !important;background:#FFFFFF !important}main h1,main h2,main h3,main p,main li,main blockquote,main figcaption{font-family:'Outfit',system-ui,sans-serif}main a{color:#3C3C3C}main a:hover{color:#141414}::selection{background:#3C3C3C;color:#FFFFFF}html{background:#FFFFFF}main h1,main h2{font-weight:500 !important;letter-spacing:-.03em !important;color:#3C3C3C !important}main h3{font-weight:500 !important}</style>
+</helmet>
+<div data-site-bar="" style="position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;height:56px;padding:0 24px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #EDEDED;font-family:'Outfit',system-ui,sans-serif;font-size:14px">
+<a href="../index.html#work" style="display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:400;line-height:1;color:#5E5E5E;text-decoration:none;transition:color .2s" data-navlink="1"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:block;flex:none"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="display:block;line-height:16px">Back</span></a>
+<a href="rapido.html" style="display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:400;line-height:1;color:#5E5E5E;text-decoration:none;transition:color .2s" data-navlink="1"><span style="display:block;line-height:16px">Next: Rapido</span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="display:block;flex:none"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+<sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}"><nav style="position:fixed;left:24px;top:120px;width:150px;display:flex;flex-direction:column;gap:14px;z-index:5">
+<span style="font:500 9px/1.4 'Outfit',sans-serif;letter-spacing:.12em;color:#5E5E5E;padding-left:12px">INDEX</span>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><a href="#{{ n.id }}" style="display:flex;align-items:flex-start;gap:10px;padding:2px 0;line-height:1.35;white-space:nowrap;font-size:12.5px;text-decoration:none;color:{{ n.color }};font-weight:{{ n.weight }}"><span style="width:2px;height:12px;margin-top:2px;flex:none;border-radius:1px;background:{{ n.bar }}"></span>{{ n.label }}</a></sc-for>
+</div>
+</nav></sc-if>
+<sc-if value="{{ lb }}" hint-placeholder-val="{{ false }}"><div style="position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.92);display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 20px;color:#fff;font-size:13px;gap:12px"><span>Scroll or drag to move around</span><div style="display:flex;gap:8px;align-items:center">
+<button sc-camel-on-click="{{ lbOut }}" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:18px;cursor:pointer">−</button>
+<span style="min-width:48px;text-align:center">{{ lbPct }}</span>
+<button sc-camel-on-click="{{ lbIn }}" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:18px;cursor:pointer">+</button>
+<button sc-camel-on-click="{{ lbClose }}" style="height:36px;padding:0 16px;border-radius:18px;border:none;background:#fff;color:#3C3C3C;font:500 13px 'Outfit',sans-serif;cursor:pointer;margin-left:8px">Close</button></div></div>
+<div ref="{{ lbRef }}" sc-camel-on-pointer-down="{{ lbDown }}" style="flex:1;overflow:auto;cursor:grab"><img ref="{{ lbImgRef }}" alt="Zoomed screen" draggable="false" style="display:block;width:{{ lbW }};max-width:none;margin:0 auto;user-select:none"></div>
+</div></sc-if>
+<main style="display:flex;flex-direction:column;gap:144px;padding:88px 24px 120px;padding-left:{{ mainPad }}">
+
+<header id="overview" data-screen-label="01 Overview" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-direction:column;gap:24px;max-width:680px">
+<div style="font:500 11px/1 'Outfit',sans-serif;letter-spacing:.12em;color:#3C3C3C">SWIGGY DINEOUT • CASE STUDY</div>
+<h1 style="font-size:clamp(32px,4.4vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance">Designing Group RSVP into Swiggy Dineout</h1>
+<p style="font-size:19px;line-height:1.55;color:#444746;margin:0;text-wrap:pretty">Group plans happen outside Dineout, so Swiggy reaches one host and misses the rest of the table. We designed group RSVP into the booking, so every invite brings a new user to Swiggy.</p>
+</div>
+<figure style="margin:0">
+<div style="position:relative;overflow:hidden;border-radius:28px;background:#F4F4F4;padding:44px 0 48px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)">
+<div style="display:flex;width:max-content;align-items:center;animation:heroScroll 70s linear infinite" style-hover="animation-play-state:paused">
+<sc-for list="{{ heroShots }}" as="h" hint-placeholder-count="6"><div style="flex:none;margin-right:28px;transform:translateY({{ h.y }})"><div style="padding:6px;background:#141414;border-radius:30px;box-shadow:0 1px 0 1px #3A3A3A inset,0 30px 60px -20px rgba(40,30,10,.35),0 12px 24px -12px rgba(40,30,10,.25)"><div title="{{ h.alt }}" style="position:relative;width:200px;height:444px;border-radius:24px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.5556);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ h.init }}" hint-size="360px,800px"></dc-import></div><div style="position:absolute;top:5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#3C3C3C"></div></div></div></div></sc-for>
+</div>
+</div>
+</figure>
+<div style="display:grid;grid-template-columns:{{ gOv }};gap:24px 48px;align-items:start">
+<h3 style="font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0">Overview</h3>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{ overview }}" as="o" hint-placeholder-count="4"><li style="display:grid;grid-template-columns:28px 96px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #E3E3E3;font-size:15px;line-height:1.5"><span style="font:500 12px/1.9 'JetBrains Mono',monospace;color:#9E9E9E">{{ o.n }}</span><span style="color:#5E5E5E">{{ o.k }}</span><span>{{ o.v }}</span></li></sc-for>
+</ol>
+</div>
+</header>
+
+<section id="problem" data-screen-label="02 Problem" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">THE PROBLEM</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">Hosts were planning group dinners alone</h2>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">Dineout books a table for a number, not for people. Everything after the booking happens on WhatsApp, and that costs Swiggy three things:</p>
+</div>
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:32px 40px">
+<sc-for list="{{ costs }}" as="c" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid #3C3C3C"><span style="font-size:19px;font-weight:500;letter-spacing:-.01em">{{ c.k }}</span><span style="font-size:15px;line-height:1.55;color:#444746;text-wrap:pretty">{{ c.v }}</span></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:16px">
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><figure style="margin:0;background:#F4F4F4;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px"><blockquote style="margin:0;font-size:17px;line-height:1.45;font-style:italic;letter-spacing:-.005em;text-wrap:pretty">“{{ q.t }}”</blockquote><figcaption style="font-size:13px;color:#5E5E5E">{{ q.by }}</figcaption></figure></sc-for>
+</div>
+<span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5E5E5E;text-align:center">USER INTERVIEWS • 5 HOSTS</span>
+</div>
+</section>
+
+<section id="why" data-screen-label="03 Why it matters" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">THE SCALE</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">The problem extends beyond one host</h2>
+</div>
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:32px 40px">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:clamp(40px,5vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;color:#3C3C3C">{{ s.n }}</span><span style="font-size:15px;line-height:1.45;text-wrap:pretty">{{ s.l }}</span><sc-if value="{{ s.href }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E5E5E"><a href="{{ s.href }}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(60,60,60,.35);transition:color .2s,text-decoration-color .2s" style-hover="color:#141414;text-decoration-color:#141414">{{ s.src }}<span aria-hidden="true" style="font-size:.85em;margin-left:2px">›</span></a></span></sc-if><sc-if value="{{ s.noLink }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5E5E5E">{{ s.src }}</span></sc-if></div></sc-for>
+</div>
+</section>
+
+<section id="today" data-screen-label="04 Today's flow" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">CURRENT EXPERIENCE</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">We followed a group booking from start to finish</h2>
+</div>
+<div style="background:#F4F4F4;border-radius:28px;padding:36px 28px"><div style="display:grid;grid-template-columns:{{ g4 }};gap:36px 24px">
+<sc-for list="{{ journey }}" as="t" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:16px;align-items:center;min-width:0">
+<div sc-camel-on-click="{{ t.zoom }}" style="width:100%;max-width:168px;padding:4px;background:#141414;border-radius:16px;cursor:zoom-in;box-sizing:border-box"><div style="width:100%;aspect-ratio:360/800;border-radius:12px;overflow:hidden;position:relative;background:#EDEDED"><image-slot id="dc-v3-j-{{ t.id }}" src="{{ t.src }}" shape="rect" fit="cover" placeholder="{{ t.ph }}"></image-slot></div></div>
+<div style="display:flex;flex-direction:column;gap:4px;text-align:center"><b style="font-size:14px">{{ t.n }}. {{ t.h }}</b><span style="font-size:13px;line-height:1.45;color:#5E5E5E;text-wrap:balance">{{ t.d }}</span></div>
+</div></sc-for>
+</div></div>
+</section>
+
+<section id="research" data-screen-label="05 Research" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">RESEARCH</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">Research shifted the focus from invites to the host</h2>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">We interviewed 5 hosts and 2 restaurant managers, and audited 4 booking apps. Three findings changed our assumptions.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<sc-for list="{{ insights }}" as="s" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:{{ gIns }};gap:24px 48px;padding:32px;background:#F4F4F4;border-radius:24px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">INSIGHT {{ s.n }}</span><h3 style="font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.22;margin:0;text-wrap:balance">{{ s.h }}</h3></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:13px;color:#5E5E5E">Assumed</span><span style="font-size:15px;line-height:1.5;color:#5E5E5E;text-decoration:line-through;text-decoration-color:#9E9E9E;text-wrap:pretty">{{ s.exp }}</span></div>
+<div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline"><span style="font-size:13px;color:#5E5E5E">Found</span><span style="font-size:15px;line-height:1.5;text-wrap:pretty">{{ s.found }}</span></div>
+<div style="display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding-top:14px;border-top:1px solid #E3E3E3"><span style="font-size:13px;font-weight:500;color:#3C3C3C">Design implication</span><span style="font-size:15px;line-height:1.5;font-weight:500;color:#3C3C3C;text-wrap:pretty">{{ s.so }}</span></div>
+</div>
+</div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">WHO WE SPOKE TO</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ people }}" as="r" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #EBEBEB;font-size:14.5px;line-height:1.4"><span style="font:500 12px/1 'JetBrains Mono',monospace;color:{{ r.idInk }}">{{ r.id }}</span><span style="color:#5E5E5E">{{ r.who }}</span><span style="color:{{ r.sigInk }}">{{ r.sig }}</span></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">COMPETITIVE AUDIT</span><h3 style="font-size:24px;font-weight:500;letter-spacing:-.015em;margin:0">Other apps solve part of the problem</h3></div>
+<div style="display:grid;grid-template-columns:{{ g4 }};gap:28px 24px">
+<sc-for list="{{ comp }}" as="r" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid #E3E3E3"><b style="font-size:15px">{{ r.0 }}</b><span style="font-size:13.5px;line-height:1.45;color:#5E5E5E">+ {{ r.1 }}</span><span style="font-size:13.5px;line-height:1.45;color:#3C3C3C">− {{ r.2 }}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<section id="define" data-screen-label="06 How might we" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px;align-items:center;text-align:center">
+<p style="font-size:clamp(24px,3.2vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.22;margin:0;max-width:700px;text-wrap:balance"><span style="color:#3C3C3C">How might we</span> bring the group plan into the booking, so hosts do less and every guest meets Swiggy?</p>
+<div style="width:100%;display:grid;grid-template-columns:{{ g4 }};gap:24px;text-align:left">
+<sc-for list="{{ goals }}" as="g" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:8px;padding:20px;background:#F4F4F4;border-radius:18px"><b style="font-size:15px;line-height:1.3">{{ g.0 }}</b><span style="font-size:13.5px;line-height:1.45;color:#5E5E5E">{{ g.1 }}</span></div></sc-for>
+</div>
+</section>
+
+<section id="design" data-screen-label="07 Design" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:96px">
+<sc-for list="{{ decisions }}" as="v" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">DECISION {{ v.n }} • FROM INSIGHT {{ v.ins }}</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">{{ v.title }}</h2>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">{{ v.desc }}</p>
+</div>
+<div data-dec="{{ v.i }}" style="position:relative;background:#F4F4F4;border-radius:28px;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:32px 56px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;flex:none"><div data-shot="1" style="padding:5px;background:#141414;border-radius:20px"><div style="width:200px;height:444px;border-radius:15px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.5556);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ v.init }}" hint-size="360px,800px"></dc-import></div></div></div><div style="display:flex;flex-direction:column;gap:2px;text-align:center;max-width:200px"><b style="font-size:13px">Redesign</b><span style="font-size:12px;color:#5E5E5E">{{ v.capB }}</span></div></div>
+<div data-cards="1" style="flex:1;min-width:220px;max-width:300px;position:relative;align-self:stretch;min-height:{{ v.colH }}">
+<sc-for list="{{ v.changes }}" as="c" hint-placeholder-count="3"><div data-card="1" style="position:absolute;left:{{ v.cardLeft }};right:0;top:{{ c.top }};display:flex;flex-direction:column;gap:6px;padding:2px 0 2px 14px;border-left:1.5px solid #9E9E9E;transition:top .3s ease"><b style="font-size:16px;font-weight:500;line-height:1.3;color:#3C3C3C">{{ c.what }}</b><span style="font-size:14px;line-height:1.5;color:#5E5E5E;text-wrap:pretty">{{ c.why }}</span></div></sc-for>
+</div>
+<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:{{ v.lineOp }}"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="0"><path d="{{ p.d }}" fill="none" stroke="#9E9E9E" stroke-width="1.25" stroke-dasharray="4 3"></path></sc-for></svg>
+<sc-for list="{{ v.dots }}" as="d" hint-placeholder-count="0"><span style="position:absolute;left:{{ d.mx }};top:{{ d.my }};width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#9E9E9E;box-shadow:0 0 0 2px #fff;opacity:{{ v.lineOp }}"></span></sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:{{ g2 }};gap:24px 40px">
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:2px solid #3C3C3C"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">BECAUSE</span><span style="font-size:16px;line-height:1.5;text-wrap:pretty">{{ v.why }}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #E3E3E3"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5E5E5E">WE REJECTED</span><span style="font-size:16px;line-height:1.5;color:#5E5E5E;text-wrap:pretty">{{ v.rej }}</span></div>
+</div>
+</div></sc-for>
+</section>
+
+<section id="prototype" data-screen-label="08 Prototype" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">SOLUTION</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">One flow for hosts, one tap for guests</h2>
+</div>
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:24px 32px">
+<sc-for list="{{ scope }}" as="r" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #E3E3E3"><b style="font-size:15px">{{ r.0 }}</b><span style="font-size:13.5px;line-height:1.5;color:#5E5E5E;text-wrap:pretty">{{ r.1 }}</span></div></sc-for>
+</div>
+<div style="background:#F4F4F4;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 13px/1.4 'Outfit',sans-serif;color:#3C3C3C">{{ headLabel }}</span><span style="font-size:16px;font-weight:500">{{ headTitle }}</span></div>
+<div style="display:flex;padding:3px;border-radius:20px;background:#E6E6E6;gap:2px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button sc-camel-on-click="{{ m.pick }}" style="height:34px;padding:0 14px;border-radius:17px;border:none;display:flex;align-items:center;gap:6px;font:500 13px 'Outfit',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.ink }};box-shadow:{{ m.sh }}"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">{{ m.icon }}</span>{{ m.label }}</button></sc-for></div>
+</div>
+<sc-if value="{{ guided }}" hint-placeholder-val="{{ true }}"><div style="overflow-x:auto"><div style="position:relative;width:100%;min-width:640px;height:634px">
+<div style="position:absolute;right:0;top:0;width:140px;display:flex;flex-direction:column;gap:2px"><span style="font:500 10px/1 'Outfit',sans-serif;letter-spacing:.12em;color:#5E5E5E;margin-bottom:6px">CHOOSE A FLOW</span><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button sc-camel-on-click="{{ c.pick }}" style="display:flex;align-items:center;gap:8px;height:26px;padding:0;background:transparent;border:none;color:{{ c.ink }};font:{{ c.weight }} 12.5px 'Outfit',sans-serif;cursor:pointer;text-align:left;white-space:nowrap"><span style="width:2px;height:12px;border-radius:1px;flex:none;background:{{ c.bar }}"></span>{{ c.label }}</button></sc-for></div>
+<div style="position:absolute;left:0;top:0;padding:6px;pointer-events:none;background:#141414;border-radius:28px">
+<div ref="{{ screenRef }}" style="width:280px;height:622px;border-radius:22px;overflow:hidden;position:relative;background:#F4F4F4">
+<sc-for list="{{ walk }}" as="w" hint-placeholder-count="1"><div data-wstep="1" style="position:absolute;inset:0;opacity:{{ w.op }};transition:opacity .45s ease"><div style="width:360px;height:800px;transform:scale(.7778);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ w.init }}" hint-size="360px,800px"></dc-import></div></div></sc-for>
+</div>
+</div>
+<div style="position:absolute;left:{{ ann.lineLeft }};top:{{ ann.lineTop }};width:{{ ann.lineWidth }};opacity:{{ ann.op }};height:0;border-top:1.5px solid #3C3C3C;transition:opacity .28s ease,top .45s ease,left .45s ease,width .45s ease;pointer-events:none"><span style="position:absolute;left:-6px;top:-6.75px;width:12px;height:12px;border-radius:50%;background:#3C3C3C;box-shadow:0 0 0 4px rgba(20,20,20,.15)"></span></div>
+<div style="position:absolute;left:318px;right:156px;top:{{ ann.cardTop }};opacity:{{ ann.op }};transition:top .45s ease,opacity .28s ease;background:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)">
+<span style="font-size:15px;font-weight:500;line-height:1.35">{{ ann.what }}</span>
+<span style="font-size:14px;line-height:1.55;color:#5E5E5E;text-wrap:pretty"><b style="font-weight:500;color:#3C3C3C">Why:</b> {{ ann.why }}</span>
+</div>
+</div></div>
+<div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center;opacity:.7;width:292px;justify-content:center">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="10"><span title="{{ d.title }}" style="height:3px;width:{{ d.w }};border-radius:2px;background:{{ d.bg }};transition:width .3s"></span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ explore }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="padding:6px;background:#141414;border-radius:28px;flex:none;box-shadow:0 24px 48px -20px rgba(40,30,10,.35)"><div style="width:280px;height:622px;border-radius:22px;overflow:hidden;position:relative;background:#F4F4F4"><div style="width:360px;height:800px;transform:scale(.7778);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ exploreInit }}" hint-size="360px,800px"></dc-import></div></div></div>
+<div style="flex:1;min-width:220px;max-width:380px;display:flex;flex-direction:column;gap:16px;padding-top:8px">
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ exFlows }}" as="f" hint-placeholder-count="3"><button sc-camel-on-click="{{ f.pick }}" style="height:32px;padding:0 12px;border-radius:16px;cursor:pointer;font:500 12.5px 'Outfit',sans-serif;background:{{ f.bg }};color:{{ f.ink }};border:1px solid {{ f.bd }}">{{ f.label }}</button></sc-for></div>
+<b style="font-size:14px;font-weight:500">Try it yourself:</b>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ tryIt }}" as="t" hint-placeholder-count="5"><div style="display:flex;gap:12px;align-items:flex-start"><span style="width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font:500 11px/1 'JetBrains Mono',monospace;flex:none">{{ t.n }}</span><span style="font-size:14px;line-height:1.5">{{ t.t }}</span></div></sc-for>
+</div>
+</div>
+</div></sc-if>
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid #E3E3E3;font-size:13px;color:#5E5E5E"><span>Guests are prompted to get the app after replying, with copy that matches their answer.</span></div>
+</div>
+</section>
+
+<section id="edges" data-screen-label="09 Edge cases" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">EDGE CASES</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">What happens when plans change</h2>
+</div>
+<div style="background:#F4F4F4;border-radius:28px;padding:40px 24px"><div style="display:grid;grid-template-columns:{{ g3 }};gap:40px 24px">
+<sc-for list="{{ edgeShots }}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+<div style="padding:5px;background:#141414;border-radius:18px"><div style="width:160px;height:356px;border-radius:13px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.4444);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ x.init }}" hint-size="360px,800px"></dc-import></div></div></div>
+<div style="display:flex;flex-direction:column;gap:4px;text-align:center;max-width:200px"><b style="font-size:14px;line-height:1.3">{{ x.title }}</b><span style="font-size:13px;line-height:1.45;color:#5E5E5E;text-wrap:balance">{{ x.d }}</span></div>
+</div></sc-for>
+</div></div>
+<div style="display:grid;grid-template-columns:{{ g2 }};gap:24px 40px">
+<sc-for list="{{ edgeText }}" as="r" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #E3E3E3"><b style="font-size:15px">{{ r.0 }}</b><span style="font-size:14px;line-height:1.5;color:#5E5E5E">{{ r.1 }}</span></div></sc-for>
+</div>
+</section>
+
+<section id="impact" data-screen-label="10 Impact" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">EXPECTED IMPACT</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">What changes for Swiggy</h2>
+</div>
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:32px 40px">
+<sc-for list="{{ impact }}" as="c" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid #3C3C3C"><span style="font-size:19px;font-weight:500;line-height:1.3;letter-spacing:-.01em;text-wrap:balance">{{ c.k }}</span><span style="font-size:15px;line-height:1.55;color:#444746;text-wrap:pretty">{{ c.v }}</span></div></sc-for>
+</div>
+</section>
+
+<section id="testing" data-screen-label="11 Testing" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">WHAT PEOPLE SAID</span>
+<h2 style="font-family:'Outfit',system-ui,sans-serif;font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance;color:#3C3C3C">Hosts and guests on the new flow</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I usually spend the whole evening chasing replies on WhatsApp. Here I could see who was coming before I even left home.”</blockquote>
+<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Riya, 27</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Host · usability test</span></figcaption>
+</figure>
+<figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I didn't need to download anything to say yes. I tapped the link, picked a dish, and I was in.”</blockquote>
+<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Arjun, 24</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Guest · usability test</span></figcaption>
+</figure>
+<figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Ordering the cake with the table felt obvious. I'd have called the restaurant separately otherwise.”</blockquote>
+<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Sneha, 31</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Host · usability test</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="takeaways" data-screen-label="12 Takeaways" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">REFLECTION</span>
+<h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">What this project taught us</h2>
+</div>
+<div style="display:grid;grid-template-columns:{{ g3 }};gap:32px 40px">
+<sc-for list="{{ lessons }}" as="c" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid #E3E3E3"><span style="font-size:17px;font-weight:500;line-height:1.3">{{ c.k }}</span><span style="font-size:15px;line-height:1.55;color:#444746;text-wrap:pretty">{{ c.v }}</span></div></sc-for>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#444746;text-wrap:pretty"><b style="color:#3C3C3C">Still open:</b> a view for restaurants, and bill splitting (raised by P2) as a second reason for guests to download.</p>
+<div style="background:#F4F4F4;border-radius:28px;padding:clamp(32px,5vw,48px);display:flex;flex-direction:column;gap:16px">
+<span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:#5E5E5E">BACK TO P1</span>
+<p style="font-size:clamp(20px,2.6vw,26px);font-weight:500;letter-spacing:-.015em;line-height:1.3;color:#3C3C3C;margin:0;text-wrap:pretty">She used to give up when guests went quiet. Here, she books once, the invites go out, and she knows exactly who to nudge. Her 10 guests meet Swiggy through her.</p>
+</div>
+</section>
+
+<footer style="width:100%;max-width:800px;margin:0 auto;border-top:1px solid #E3E3E3;padding-top:20px;font-size:13px;color:#5E5E5E;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span>Aayusha &amp; Tirtha · December 2026</span><span>Personal group project. Concept only, not affiliated with Swiggy.</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px"><span>Sources:</span><a href="https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/" target="_blank" rel="noopener" style="color:#5E5E5E">Swiggy, Capital Markets Day 2026</a><span>Media India, March 2026</span></div>
+</footer>
+</main>
+<div data-site-foot="" style="max-width:800px;margin:0 auto;padding:0 24px 64px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Outfit',system-ui,sans-serif;border-top:1px solid #EDEDED;padding-top:24px">
+<a href="../index.html#work" style="font-size:15px;color:#5E5E5E;text-decoration:none"><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='display:inline-block;vertical-align:-1px;margin-right:4px'><path d='M15 18l-6-6 6-6'/></svg>All work</a>
+<a href="rapido.html" style="font-size:15px;font-weight:500;color:#3C3C3C;text-decoration:none">Next: Rapido<svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='display:inline-block;vertical-align:-1px;margin-left:4px'><path d='M9 18l6-6-6-6'/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state={flow:'all',k:0,vis:true,m:null,active:'overview',exFlow:'host',showP:false,w:typeof window!=='undefined'?window.innerWidth:1400};
+  NAV=[['problem','Problem'],['research','Research'],['design','Design'],['prototype','Prototype'],['impact','Impact'],['testing','Testimonials']];
+  DEC_FIND=[['NEW ON DINEOUT','Invite your guests','Add guests'],['Edit','Occasion'],['Maybe','Select guests to remind','selected']];
+  screenRef=React.createRef(); lbRef=React.createRef(); lbImgRef=React.createRef();
+  componentDidUpdate(){const i=this.lbImgRef.current; if(i&&this.state.lbSrc&&i.getAttribute('src')!==this.state.lbSrc) i.setAttribute('src',this.state.lbSrc);}
+  lbDown=e=>{const el=this.lbRef.current;if(!el)return;const sx=e.clientX,sy=e.clientY,l=el.scrollLeft,t=el.scrollTop;el.style.cursor='grabbing';const mv=ev=>{el.scrollLeft=l-(ev.clientX-sx);el.scrollTop=t-(ev.clientY-sy);};const up=()=>{el.style.cursor='grab';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);};
+  zoom=e=>{const sl=e.currentTarget.querySelector('image-slot');let src=null;if(sl){const img=(sl.shadowRoot&&sl.shadowRoot.querySelector('img'))||sl.querySelector('img');src=(img&&img.getAttribute('src'))?img.src:(sl.getAttribute('src')||null);}if(src){e.preventDefault();this.setState({lb:true,lbZ:1,lbSrc:src});}};
+  WALK=[
+    ['Book table',{},'Number of guest(s)','Familiar entry point','Booking starts exactly as it does today, so hosts have nothing new to learn (Jakob\'s law).','host'],
+    ['Special request',{sheet:'special'},'Occasion','Progressive disclosure','Insight 2: no one mentioned diets; cakes and decor caused the friction. The occasion is captured in one optional sheet.','host'],
+    ['Review',{screen:'review',reqAdded:true},'Add ons','Itemised add-ons (transparency)','Insight 2: hosts arranged cakes and decor separately. Itemising them on the bill shows exactly what they\'re paying for.','host'],
+    ['Booked',{screen:'booked',reqAdded:true},'Invite your guests','Next-step prompt at task completion','Insight 3: one host carries the whole plan, so inviting guests starts right where the booking ends, while intent is high.','host'],
+    ['Add guests',{screen:'booked',sheet:'add'},'Guests get the invite','Channel fallback','Insight 1: every host planned on WhatsApp, so invites go there first, with SMS as a fallback.','host'],
+    ['Booking',{flow:'returning',screen:'returning'},'6 out of 11','Status summary (visibility of system status)','Insight 3: hosts chased replies one by one. A live count shows who\'s coming without opening the chat.','returning'],
+    ['Guest list',{flow:'returning',screen:'returning',sheet:'list'},'Select guests to remind','Filter and bulk action','Insight 3: P5 simply drops guests who don\'t reply. Filtering by Maybe lets hosts nudge only the undecided, in one tap.','returning'],
+    ['WhatsApp invite',{flow:'guest',screen:'wa'},'Confirm here','Trust signal: verified sender','Insight 1: guests stay on WhatsApp. A verified Swiggy sender and short link make the invite feel safe to open.','guest'],
+    ['RSVP',{flow:'guest',screen:'invite'},'Are you coming?','Zero-install response','Insight 1: guests won\'t download an app just to reply, so they answer in the browser first.','guest'],
+    ["You're in",{flow:'guest',screen:'in'},'Get Swiggy','Post-value install prompt','Insight 1: asking after the guest has replied, not before, turns every invite into a soft onboarding moment for Swiggy.','guest']
+  ];
+  FLOWS=[['all','All flows'],['host','Host · new booking'],['returning','Host · returning'],['guest','Guest · invite']];
+  EXI={host:{flow:'host',screen:'book'},returning:{flow:'returning',screen:'returning'},guest:{flow:'guest',screen:'wa'}};
+  HERO=[['Book table',{}],['Special request',{sheet:'special'}],['Add guests',{screen:'booked',sheet:'add'}],['WhatsApp invite',{flow:'guest',screen:'wa'}],['RSVP',{flow:'guest',screen:'invite'}],['Guest list',{flow:'returning',screen:'returning',sheet:'list'}]];
+  seq(){const f=this.state.flow||'all';return this.WALK.map((w,i)=>i).filter(i=>f==='all'||this.WALK[i][5]===f);}
+  measure(){
+    const root=this.screenRef.current; if(!root) return;
+    const q=this.seq(), st=q[this.state.k%q.length], layer=root.querySelectorAll('[data-wstep]')[st]; if(!layer) return;
+    const find=this.WALK[st][2];
+    const tw=document.createTreeWalker(layer,NodeFilter.SHOW_TEXT); let n, hit=null;
+    while((n=tw.nextNode())){ const t=n.nodeValue.trim(); if(t&&t.indexOf(find)===0){ const r=document.createRange(); r.selectNodeContents(n); const b=r.getBoundingClientRect(); if(b.width>0&&b.height>0){hit=b;break;} } }
+    const sr=root.getBoundingClientRect();
+    const m=hit?{x:Math.min(.92,Math.max(.04,(hit.right+6-sr.left)/sr.width)),y:Math.min(.97,Math.max(.03,(hit.top+hit.height/2-sr.top)/sr.height))}:{x:.5,y:.5};
+    const o=this.state.m; if(!o||Math.abs(o.x-m.x)>.002||Math.abs(o.y-m.y)>.002) this.setState({m});
+  }
+  componentDidMount(){
+    this.timer=setInterval(()=>{ if(this.state.explore) return; this.setState({vis:false}); this.ft=setTimeout(()=>this.setState(s=>({k:s.k+1,vis:true}),()=>setTimeout(()=>this.measure(),80)),280); },7500);
+    this.mt=setTimeout(()=>this.measure(),900); this.mi=setInterval(()=>this.measure(),1500);
+    this.onScroll=()=>{let a=null;for(const [id] of this.NAV){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*0.35)a=id;}if(a!==this.state.active)this.setState({active:a});};
+    this.di=setInterval(()=>this.measureDec(),1200);
+    this.onResize=()=>this.setState({w:window.innerWidth});
+    window.addEventListener('scroll',this.onScroll,{passive:true});window.addEventListener('resize',this.onResize);this.onScroll();
+  }
+  decVis(i){const a=(this.state.dec||{})[i];const side=!!(a&&a.side);return {paths:side?a.paths:[],dots:a?a.dots:[],lineOp:side?1:0,cardLeft:'0px',colH:a?a.colH:'330px',tops:a?a.tops:null};}
+  measureDec(){
+    const out={};
+    document.querySelectorAll('[data-dec]').forEach(box=>{
+      const i=+box.getAttribute('data-dec'), d=this.DEC_FIND[i]; if(!d) return;
+      const br=box.getBoundingClientRect(), shot=box.querySelector('[data-shot]'); if(!shot) return; const sr=shot.getBoundingClientRect();
+      const cards=[...box.querySelectorAll('[data-card]')];
+      const dots=[], paths=[], pts=[];
+      d.forEach((find,j)=>{
+        const tw=document.createTreeWalker(shot,NodeFilter.SHOW_TEXT); let n,hit=null,node=null;
+        while((n=tw.nextNode())){const t=n.nodeValue.trim(); if(t&&t.indexOf(find)===0){const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect(); if(b.width>0){hit=b;node=n;break;}}}
+        if(hit&&(hit.bottom>sr.bottom-8||hit.top<sr.top+8)&&j===0){let el=node.parentElement;while(el&&el!==shot){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight){el.scrollTop+=(hit.top-sr.top-sr.height*.35)/0.5556;break;}el=el.parentElement;}}
+        const sx=hit?Math.min(hit.right+8,sr.right-14):sr.right-14, sy=hit?Math.max(sr.top+14,Math.min(sr.bottom-14,hit.top+hit.height/2)):sr.top+sr.height/2;
+        pts.push({j,x:sx-br.left,y:sy-br.top});
+      });
+      const col=box.querySelector('[data-cards]'); const cr0=col.getBoundingClientRect();
+      const side=cr0.left>sr.right+8;
+      const hs=cards.map(c=>c.offsetHeight||90); const tops=[];
+      if(side){ let prev=-1e9; [...pts].sort((p,q)=>p.y-q.y).forEach(p=>{const want=p.y-(cr0.top-br.top)-12; const t=Math.max(want,prev); tops[p.j]=t; prev=t+hs[p.j]+20;}); }
+      else { let y=0; pts.forEach(p=>{tops[p.j]=y; y+=hs[p.j]+20;}); }
+      const lastJ=pts.length-1; const colH=Math.max(0,...pts.map(p=>tops[p.j]+hs[p.j]))+'px';
+      pts.forEach(p=>{
+        dots.push({mx:p.x+'px',my:p.y+'px'});
+        if(side){const ty=(cr0.top-br.top)+tops[p.j]+12, ex=cr0.left-br.left-6; paths.push({d: Math.abs(ty-p.y)<1?'M'+p.x+' '+p.y+' H'+ex : 'M'+p.x+' '+p.y+' H'+(ex-28)+' L'+(ex-12)+' '+ty+' H'+ex});}
+      });
+      out[i]={dots,paths,side,tops:tops.map(t=>t+'px'),colH};
+
+    });
+    if(JSON.stringify(out)!==JSON.stringify(this.state.dec||{})) this.setState({dec:out});
+  }
+  componentWillUnmount(){clearInterval(this.di);clearInterval(this.timer);clearInterval(this.mi);clearTimeout(this.ft);clearTimeout(this.mt);window.removeEventListener('scroll',this.onScroll);window.removeEventListener('resize',this.onResize);}
+  renderVals(){
+    const s=this.state;
+    const nav=this.NAV.map(([id,label])=>{const on=id===s.active;return {id,label,color:on?'#3C3C3C':'#5E5E5E',weight:on?500:400,bar:on?'#3C3C3C':'transparent'};});
+    const W=this.WALK, q=this.seq(), fl=s.flow||'all', st=q[s.k%q.length], step=W[st];
+    const walk=W.map((w,i)=>({init:w[1],op:i===st?1:0}));
+    const m=s.m||{x:.5,y:.5}, xPx=6+m.x*280, yPx=6+m.y*622;
+    const ann={what:step[3],why:step[4],lineLeft:xPx+'px',lineTop:yPx+'px',lineWidth:Math.max(0,318-xPx)+'px',cardTop:Math.max(0,Math.min(634-180,yPx-36))+'px',op:s.vis?1:0};
+    const dots=q.map(i=>({title:W[i][0],w:i===st?'10px' : '3px',bg:i===st?'#3C3C3C':'#C4C4C4'}));
+    const flowName={host:'Host · new booking',returning:'Host · returning',guest:'Guest · invite'};
+    const chips=this.FLOWS.map(([id,label])=>{const on=id===fl;return {label,ink:on?'#3C3C3C':'#5E5E5E',weight:on?500:400,bar:on?'#3C3C3C':'transparent',pick:()=>this.setState({flow:id,k:0,vis:true,m:null},()=>setTimeout(()=>this.measure(),150))};});
+    const ex=!!s.explore;
+    const modes=[['Guided tour','play_circle',false],['Explore yourself','touch_app',true]].map(([label,icon,v])=>{const on=ex===v;return {label,icon,bg:on?'#fff':'transparent',ink:on?'#3C3C3C':'#5E5E5E',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',pick:()=>this.setState({explore:v,vis:true},()=>{ if(!v) setTimeout(()=>this.measure(),150); })};});
+    const exFlows=['host','returning','guest'].map(id=>{const on=s.exFlow===id;return {label:flowName[id],bg:on?'#3C3C3C':'#fff',ink:on?'#fff':'#3C3C3C',bd:on?'#3C3C3C':'#E3E3E3',pick:()=>this.setState({exFlow:id})};});
+    const wide=s.w>=880, mainPad=wide&&s.w<1300?'196px':'24px';
+    const cw=Math.min(800,s.w-(wide&&s.w<1300?220:48));
+    const g4=cw>=720?'repeat(4,minmax(0,1fr))':cw>=440?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)';
+    const g3=cw>=640?'repeat(3,minmax(0,1fr))':'minmax(0,1fr)';
+    const g2=cw>=520?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)';
+    const gIns=cw>=640?'minmax(0,.8fr) minmax(0,1.2fr)':'minmax(0,1fr)';
+    const gOv=cw>=640?'200px minmax(0,1fr)':'minmax(0,1fr)';
+    const journey=[
+      ['book','Book table','Guests are only a number','../assets/c1ba0c3ed29fb7e5.jpg','Book table'],
+      ['review','Review','No way to add an occasion or a cake','../assets/3aa646409db02950.jpg','Review'],
+      ['confirmed','Confirmed','The flow ends at confirmation','../assets/9c5ee3de9366b5de.jpg','Confirmed'],
+      ['after','After','The host shares a screenshot on WhatsApp','../assets/f80d1841d907c14b.jpg','Screenshot shared on WhatsApp']
+    ].map(([id,h,d,src,ph],i)=>({n:i+1,id,h,d,src,ph,zoom:this.zoom}));
+    const P=[['P1','27, UX designer','Texts, tags, calls each guest','Churns from planning when guests go quiet',1],['P2','Diner','WhatsApp, plus a call for the cake','Add-on handled off-platform, done wrong',1],['P3','30, product manager','WhatsApp group, a week ahead','Prefers WhatsApp over a new app',1],['P4','Diner, frequent','Called 25 guests for one birthday','High-value group, zero platform support',1],['P5','Diner, casual','Drops guests who don\'t confirm','Low pain: outside the target segment',0],['R1','Manager, Curry Leaves','Decorates only when told','Occasion context missing from bookings',2],['R2','GM, River Dine','Needs 1 day\'s notice for add-ons','Swiggy bookings don\'t always reach the venue',2]]
+      .map(([id,who,how,sig,t])=>({id,who,how,sig,r:id[0]==='R',bg:t===1?'#3C3C3C':t===2?'#3C3C3C':'#E3E3E3',fg:t===0?'#5E5E5E':'#fff',sigInk:t===1?'#3C3C3C':t===2?'#3C3C3C':'#5E5E5E',sigW:t===0?400:500}));
+    const insights=[
+      {n:1,h:'Guests won\'t download an app just to reply',exp:'Guests would install Swiggy to RSVP.',found:'Every host planned on WhatsApp, and guests wanted to stay there.',so:'Send invites on WhatsApp, and let guests reply without the app.'},
+      {n:2,h:'The occasion mattered more than diets',exp:'Dietary preferences would matter most.',found:'No one mentioned diets. Cakes and decor caused the friction.',so:'Let hosts add the occasion and add-ons while booking.'},
+      {n:3,h:'One host carries the whole plan',exp:'Everyone who plans a group outing feels the pain.',found:'Only invested hosts did. P5 simply drops guests who don\'t reply.',so:'Design for the host, and take the follow-ups off their plate.'}
+    ];
+    const decisions=[
+      {id:'reply',src:'../assets/9c5ee3de9366b5de.jpg',ph:'Dineout booking confirmed today',changes:[['“New on Dineout” label and NEW pill','Signals a new feature so hosts don\'t scroll past it.','NEW ON DINEOUT'],['Invite card below the booking','Puts the next step where the flow used to dead-end, at peak intent.','Invite your guests'],['Add guests button','One clear action to start inviting, right where the booking ends.','Add guests']],capA:'Nothing to share',capB:'Invite card after booking',init:{screen:'booked'},title:'Reply first, download later',desc:'Guests RSVP from a WhatsApp link, with no app needed. Only after replying do we invite them to get the app, to follow group updates.',why:'Asking for a download first would stop most guests from replying.',ins:1,rej:'App-only invites.'},
+      {id:'occasion',src:'../assets/3aa646409db02950.jpg',ph:'Dineout review screen today',changes:[['Edit link on add-ons','Keeps changes one tap away without restarting the booking.','Edit'],['Occasion and add-ons on the bill','Hosts see exactly what they\'re paying for before they pay.','Occasion']],capA:'No room for requests',capB:'Add-ons itemised on the bill',init:{screen:'review',reqAdded:true},title:'Occasion and add-ons in one tap',desc:'Hosts pick the occasion and add a cake or decor while booking. The restaurant hears in advance, and add-ons show on the bill.',why:'Restaurants can prepare, and Swiggy learns the occasion.',ins:2,rej:'A free-text note, which can\'t be tracked or priced.'},
+      {id:'list2',src:'../assets/9c5ee3de9366b5de.jpg',ph:'Dineout booking today',changes:[['Yes / Maybe / No filters','Separates who\'s sorted from who isn\'t, cutting scan time.','Maybe'],['Undecided guests listed first','Hosts see who needs a nudge without scrolling.','Select guests to remind'],['Select and remind in one tap','Turns chasing into a single action instead of one message per guest.','selected']],capA:'No sign of who\'s coming',capB:'Undecided guests first',init:{flow:'returning',screen:'returning',sheet:'list'},title:'A guest list that shows who to nudge',desc:'Guests who haven\'t replied sit at the top. Hosts remind them in one tap.',why:'Chasing replies is what makes hosts give up.',ins:3,rej:'Automatic reminders to everyone, which feel like spam.'}
+    ].map((d,i)=>({...d,n:i+1,zoom:this.zoom,i,...this.decVis(i),changes:(d.changes||[]).map(([what,why],j)=>{const dv=this.decVis(i);return {n:j+1,what,why,top:dv.tops&&dv.tops[j]?dv.tops[j]:(j*110)+'px'};})}));
+    const hero=this.HERO.map(([alt,init],i)=>({alt,init,y:i%2?'18px':'-18px'}));
+    return {
+      nav, wide, mainPad, g4, g3, g2, gIns, gOv,
+      lb:!!s.lb, lbSrc:s.lbSrc||'', lbW:Math.round((s.lbZ||1)*420)+'px', lbPct:Math.round((s.lbZ||1)*100)+'%', lbRef:this.lbRef, lbImgRef:this.lbImgRef, lbDown:this.lbDown,
+      lbClose:()=>this.setState({lb:false}), lbIn:()=>this.setState(p=>({lbZ:Math.min(4,(p.lbZ||1)+.4)})), lbOut:()=>this.setState(p=>({lbZ:Math.max(1,(p.lbZ||1)-.4)})),
+      heroShots:[...hero,...hero], journey, insights, decisions,
+      people:P.map(x=>({...x,idInk:x.r?'#3C3C3C':x.bg==='#E3E3E3'?'#9E9E9E':'#3C3C3C'})),
+      showP:!!s.showP, toggleP:()=>this.setState(p=>({showP:!p.showP})), pLabel:s.showP?'Hide':'Show all 7', pIcon:s.showP?'expand_less':'expand_more',
+      overview:[['Team','Aayusha (Product design) + Tirtha (Product)'],['Timeline','1 month'],['Platform','Mobile · Swiggy Dineout India'],['Tools','Figma, Claude Design']].map(([k,v],i)=>({n:i+1,k,v})),
+      costs:[{k:'Missed new users',v:'Ten guests sit at a Swiggy table without ever opening Swiggy.'},{k:'No occasion data',v:'Swiggy can\'t tell a birthday from a work dinner.'},{k:'Tired hosts',v:'Hosts chase replies by hand, and plan less often.'}],
+      quotes:[{t:'How to make unresponsive friends responsive is the pain point.',by:'P1, 27, plans most of her group\'s dinners'},{t:'I\'d prefer WhatsApp over some other app.',by:'P3, 30, product manager'},{t:'I don\'t want an \'oh, we forgot\' moment from the restaurant.',by:'P1, on ordering a cake'}],
+      stats:[{n:'+51%',l:'Dineout GOV growth in FY26, to ₹4,600 Cr',src:'Swiggy, Capital Markets Day 2026',href:'https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr.-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/'},{n:'+24.8%',l:'Rise in 5+ guest bookings over the IPL 2026 opening weekend',src:'Media India',href:'https://mediaindia.eu/?p=152183'},{n:'5 of 5',l:'Hosts we interviewed planned on WhatsApp, not Swiggy',src:'Our interviews',noLink:true}],
+      comp:[['Swiggy Dineout','Offers, area filters','No guests or occasion'],['Zomato / District','Discovery, map view','Planning stays on WhatsApp'],['EasyDiner','Simple booking','Dated design'],['Magicpin','Deals','Drop-off before booking']],
+      goals:[['New users','Guests who install after an invite'],['Occasion data','Bookings tagged with an occasion'],['Repeat hosts','Hosts who book a group table again'],['Fast booking','No added time if skipped']],
+      scope:[['Host · new booking','Book table › Special request › Review › Booked › Add guests'],['Host · returning','“6 of 11 confirmed” › Guest list › Remind'],['Guest · invite','WhatsApp invite › RSVP › You\'re in › Get the app']],
+      edgeShots:[{title:'Booking in the next 2 hours',d:'Hosts share a quick link',init:{screen:'booked',lastMinute:true}},{title:'Cake unavailable',d:'Greyed out, or refunded',init:{sheet:'special',moreCakes:true}},{title:'Guest not on WhatsApp',d:'Invite goes by SMS',init:{screen:'booked',sheet:'add'}}],
+      edgeText:[['Guest already on Swiggy','Opens in the app'],['Guest says no','A friendly note, no app prompt']],
+      impact:[{k:'Every invite brings in a new user',v:'Guests reply without the app, download it for updates, and later book a table of their own.'},{k:'Every booking carries an occasion',v:'Swiggy can recommend restaurants, time offers and help venues prepare.'},{k:'Hosts book again',v:'Easier planning makes Swiggy the first choice for the next plan.'}],
+      lessons:[{k:'Give value before asking.',v:'Guests reply first and download later, so the app feels earned, not forced.'},{k:'Design for the person who brings the table.',v:'One host brings ten guests. Make planning easier for them, and Swiggy reaches everyone.'},{k:'Let research cut scope.',v:'Dropping diets led us to the occasion, a stronger signal for restaurants and Swiggy.'}],
+      guided:!ex, explore:ex, modes, chips, walk, ann, dots, screenRef:this.screenRef,
+      headLabel:ex?'Interactive prototype':'Guided tour · '+String(q.indexOf(st)+1).padStart(2,'0')+' / '+String(q.length).padStart(2,'0'),
+      headTitle:ex?'Try it yourself':flowName[step[5]]+' · '+step[0],
+      exploreInit:this.EXI[s.exFlow], exFlows,
+      tryIt:['Pick guests and a slot, then add a special request.','Review the bill and pay the cover charge.','Add guests and send invites.','Switch to Host · returning to remind pending guests.','Switch to Guest · invite to RSVP from WhatsApp.'].map((t,i)=>({n:i+1,t})),
+      results:['Guests who replied without the app','Guests who downloaded after replying','Hosts who sent invites without help']
+    };
+  }
+}
+</script>
+
+
+</body></html>

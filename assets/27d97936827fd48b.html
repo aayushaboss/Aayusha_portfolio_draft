@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2f4a3a"/><text x="50" y="62" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#f5ecd9">RSVP</text></svg></template>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="./image-slot.js"></script>
+<meta name="ext-resource-dependency" content="image-slot.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<style>body{margin:0;background:#2E2E2E;font-family:'Outfit',sans-serif;-webkit-font-smoothing:antialiased}a{color:#17985F}a:hover{color:#0F7A4B}*::-webkit-scrollbar{display:none}textarea{font-family:inherit}</style>
+</helmet>
+<div style="min-height:{{ wrapMinH }};display:flex;flex-direction:column;align-items:center;gap:{{ wrapGap }};padding:{{ wrapPad }};box-sizing:border-box">
+<sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+<sc-for list="{{ flows }}" as="f" hint-placeholder-count="3"><button onClick="{{ f.go }}" style="font:500 12px 'Outfit';padding:8px 14px;border-radius:20px;cursor:pointer;border:1px solid #555;background:{{ f.bg }};color:{{ f.fg }}">{{ f.label }}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:420px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="5"><button onClick="{{ s.go }}" style="font:400 12px 'Outfit';padding:4px 10px;border-radius:12px;cursor:pointer;border:none;background:{{ s.bg }};color:{{ s.fg }}">{{ s.label }}</button></sc-for>
+</div>
+</sc-if>
+
+<div style="width:360px;height:800px;position:relative;overflow:hidden;background:#F6EFE3;color:#141414;box-shadow:{{ phoneShadow }};display:flex;flex-direction:column">
+<div style="height:30px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:500 12px 'Roboto';position:relative;z-index:1;background:{{ statusBg }}"><span>{{ time }}</span><span style="display:flex;gap:4px;align-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;font-variation-settings:'FILL' 1">wifi</span><span style="font-family:'Material Symbols Rounded';font-size:14px;font-variation-settings:'FILL' 1">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px;font-variation-settings:'FILL' 1">battery_full</span></span></div>
+
+<!-- BOOK TABLE -->
+<sc-if value="{{ isBook }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:12px;padding-top:6px"><div onClick="{{ backFromBook }}" style="cursor:pointer;width:32px;height:32px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.1)"><span style="font-family:'Material Symbols Rounded';font-size:20px">arrow_back</span></div><div><div style="font-size:16px;font-weight:600">Book table</div><div style="font-size:12px;color:#7A7266">Tomato's</div></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:500">Number of guest(s)</div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin-right:-16px;padding-right:16px">
+<sc-for list="{{ guestOpts }}" as="g" hint-placeholder-count="8"><button onClick="{{ g.pick }}" style="flex-shrink:0;width:38px;height:34px;border-radius:8px;font:500 12px 'Outfit';cursor:pointer;background:{{ g.bg }};border:1px solid {{ g.bd }};color:#141414">{{ g.n }}</button></sc-for>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="font-size:16px;font-weight:500">When are you visiting?</div>
+<div style="display:flex;gap:6px"><div style="width:20px;border-radius:8px;border:1px solid #E1D8C8;background:#FBF7F0;display:flex;align-items:center;justify-content:center"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;color:#7A7266">Nov</span></div>
+<sc-for list="{{ dates }}" as="d" hint-placeholder-count="5"><button onClick="{{ d.pick }}" style="flex:1;height:56px;border-radius:10px;cursor:pointer;font-family:'Outfit';display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:{{ d.bg }};border:1px solid {{ d.bd }};color:#141414"><span style="font-size:16px">{{ d.n }}</span><span style="font-size:12px;color:#6E675C">{{ d.w }}</span></button></sc-for>
+</div>
+<div style="font-size:12px;color:#17985F">50% off on every day this week</div></div>
+<div style="background:#FBF7F0;border-radius:16px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:10px">
+<div style="height:38px;border-radius:19px;background:#EFE6D6;display:flex">
+<button onClick="{{ pickLunch }}" style="flex:1;border:none;border-radius:19px;cursor:pointer;font:400 16px 'Outfit';display:flex;align-items:center;justify-content:center;gap:6px;background:{{ lunchBg }};color:{{ lunchFg }}"><span style="font-family:'Material Symbols Rounded';font-size:16px">light_mode</span>Lunch</button>
+<button onClick="{{ pickDinner }}" style="flex:1;border:none;border-radius:19px;cursor:pointer;font:400 16px 'Outfit';display:flex;align-items:center;justify-content:center;gap:6px;background:{{ dinnerBg }};color:{{ dinnerFg }}"><span style="font-family:'Material Symbols Rounded';font-size:16px">dark_mode</span>Dinner</button>
+</div>
+<div style="font:500 8px 'Outfit';letter-spacing:.12em;color:#E0485A;padding-left:2px">HAPPY HOUR · ALL SLOTS 50% OFF</div>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+<sc-for list="{{ slots }}" as="t" hint-placeholder-count="15"><button onClick="{{ t.pick }}" style="height:36px;border-radius:8px;cursor:pointer;font-family:'Outfit';display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;background:{{ t.bg }};border:1px solid {{ t.bd }};color:#141414"><span style="font-size:12px">{{ t.t }}</span><span style="font-size:8px;color:#8A8276">PM</span></button></sc-for>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px"><div style="font-size:14px;font-weight:500">Booking option for {{ slotLabel }}</div>
+<div style="background:#FBF7F0;border:1px solid #E6DCCB;border-radius:12px;overflow:hidden">
+<div onClick="{{ toggleOpt }}" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0;cursor:pointer"><span style="font-size:11px;font-weight:700;letter-spacing:.02em;display:flex;gap:4px"><span style="color:#F15A22;font-style:italic">one</span><span style="color:#F15A22">EXCLUSIVE</span></span><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#6E675C">{{ optIcon }}</span></div>
+<div onClick="{{ toggleOpt }}" style="display:flex;align-items:center;gap:10px;padding:8px 12px 12px;cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;border:2px solid #17985F;display:grid;place-items:center;flex:none;box-sizing:border-box"><span style="width:8px;height:8px;border-radius:50%;background:#17985F"></span></span><span style="font-size:14px;font-weight:600">Flat 50% off + Free Mocktail</span></div>
+<sc-if value="{{ optOpen }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:4px;padding:0 12px 12px 38px;font-size:12px;line-height:1.4"><span>Redeemable cover charge: ₹25/guest</span><span style="color:#17985F">Redeem it by paying final bill via Swiggy</span><span style="font-weight:600;margin-top:6px">10 seats left</span></div></sc-if>
+</div></div>
+<button onClick="{{ openSpecial }}" style="background:#FBF7F0;border:1px solid #ECE3D4;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;font:400 12px 'Outfit';color:#141414;text-align:left"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#6E675C">{{ reqIcon }}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span>{{ reqTitle }}</span><sc-if value="{{ reqAdded }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#17985F">{{ reqSummary }}</span></sc-if></span><span style="font-family:'Material Symbols Rounded';font-size:18px">chevron_right</span></button>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px"><button onClick="{{ toReview }}" style="width:100%;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Proceed to book</button></div>
+</div>
+</sc-if>
+
+<!-- REVIEW -->
+<sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px;padding:4px 0"><span onClick="{{ backBook }}" style="font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">arrow_back</span><span style="font-size:16px;font-weight:500">Review your booking</span></div>
+<div style="flex-shrink:0;background:#D9F4E5;border:1px solid #A5DEBF;border-radius:10px;padding:10px 12px;font-size:12px;color:#17985F;line-height:1.45;position:relative">Your cover charge of <b>₹50 will be redeemed</b> when you pay your bill via Swiggy<span style="position:absolute;right:8px;bottom:6px;font-family:'Material Symbols Rounded';font-size:13px">auto_awesome</span></div>
+<div style="background:#FBF7F0;border:1px solid #EEE6D8;border-radius:14px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column">
+<div style="padding:16px 16px 0;display:flex;flex-direction:column;gap:18px">
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px"><div><div style="font-size:16px;font-weight:600">{{ dayLabel }}</div><div style="font-size:12px;color:#6E675C">{{ dateFull }}</div></div><div><div style="font-size:16px;font-weight:600">{{ mealLabel }}</div><div style="font-size:12px;color:#6E675C">{{ slotLabel }}</div></div><div style="text-align:right"><div style="font-size:16px;font-weight:600">for {{ guests }}</div><div style="font-size:12px;color:#6E675C">guests</div></div></div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;font-weight:500">Tomato's</div><div style="font-size:12px;color:#8A8276">College Road, Nashik</div></div>
+<div style="position:relative;height:0;border-top:1px dashed #D9CFBE;margin:-4px -16px 0"><span style="position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#F6EFE3"></span><span style="position:absolute;right:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#F6EFE3"></span></div>
+<div style="position:relative;border:1px solid #CF7F8C;background:#FFFFFF;border-radius:8px;padding:14px 12px 12px;font-size:13px;font-weight:500;margin-bottom:16px"><span style="position:absolute;top:-9px;left:8px;display:flex;align-items:center;gap:3px;background:linear-gradient(90deg,#FF9B48 0%,#F15E44 50%,#F25A69 100%);color:#fff;font-size:9px;font-weight:500;padding:2px 6px;border-radius:4px 4px 4px 0"><span style="font-weight:800;font-style:italic;font-size:10px;letter-spacing:-.02em">one</span>Pre-book Offer</span>Flat 50% off + Free Mocktail</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 12px;background:#F1E7D6;font-size:11px;font-weight:500;color:#1F5C3E"><span>Redeem ₹50 cover +</span><span style="width:18px;height:18px;border-radius:5px;background:#17985F;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700">₹</span><span>Earn 10% DineCash on bill payment</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:500">Add ons</span><span onClick="{{ editAddons }}" style="font-size:12px;color:#17985F;cursor:pointer">Edit</span></div>
+<div style="background:#FBF7F0;border:1px solid #EEE6D8;border-radius:12px;padding:4px 14px;display:flex;flex-direction:column">
+<div style="padding:12px 0;font-size:12px;border-bottom:1px solid #EAE2D4">Occasion: {{ occasion }}</div>
+<sc-for list="{{ addonRows }}" as="r" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;padding:10px 0;font-size:12px"><span>{{ r.l }}</span><span>+₹{{ r.p }}</span></div></sc-for>
+</div>
+<div style="font-size:16px;font-weight:500">Bill Details</div>
+<div style="background:#FBF7F0;border:1px solid #EEE6D8;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:12px;font-size:12px">
+<div style="display:flex;justify-content:space-between"><div><div>Cover charges for {{ guests }}</div><div style="color:#17985F;font-size:12px;margin-top:2px">Redeemed on your final bill</div></div><span>₹50</span></div>
+<div style="display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #EAE2D4"><div><div>Celebration add ons</div><div style="color:#6E675C;font-size:12px;margin-top:2px">Refundable if cancelled before 11:00 AM</div></div><span>₹{{ addonTotal }}</span></div>
+<div style="display:flex;justify-content:space-between;font-size:16px;font-weight:500"><span>To Pay</span><span>₹{{ toPay }}</span></div>
+</div>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px;display:flex;align-items:center;gap:16px;background:#F6EFE3;box-shadow:0 -4px 12px rgba(0,0,0,.04)"><div style="flex:1"><div style="font-size:12px;letter-spacing:.08em;color:#6E675C;display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:4px;background:conic-gradient(#EA4335 0 25%,#FBBC05 0 50%,#34A853 0 75%,#4285F4 0)"></span>PAY USING</div><div style="font-size:16px;margin-top:2px">Google Pay</div></div><button onClick="{{ pay }}" style="width:170px;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Pay ₹{{ toPay }}</button></div>
+</div>
+</sc-if>
+
+<!-- BOOKED (new + returning) -->
+<sc-if value="{{ isBooked }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;background:radial-gradient(240px 160px at 50% 70px,rgba(23,152,95,.22),transparent 70%),#F6EFE3;margin-top:-30px;padding-top:30px">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:6px 16px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between"><span onClick="{{ backBooked }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:22px">arrow_back</span><div style="display:flex;gap:10px;align-items:center"><span onClick="{{ share }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:20px">ios_share</span><span onClick="{{ help }}" style="cursor:pointer;display:flex;align-items:center;gap:5px;border:1px solid #DDD3C2;border-radius:8px;padding:6px 10px;font-size:12px;background:#F8F3EA"><span style="font-family:'Material Symbols Rounded';font-size:16px">chat</span>Help</span></div></div>
+<div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px"><span style="width:48px;height:48px;border-radius:50%;background:#2EA866;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(46,168,102,.12)"><span style="font-family:'Material Symbols Rounded';font-size:30px;color:#fff;font-variation-settings:'wght' 600">check</span></span><span style="font-family:'Pinyon Script',cursive;font-size:32px;color:#17985F;line-height:1.1">Offer booked!</span></div>
+<div style="flex-shrink:0;background:#D9F4E5;border:1px solid #A5DEBF;border-radius:10px;padding:10px 12px;font-size:12px;color:#17985F;line-height:1.45;position:relative">Your cover charge of <b>₹50 will be redeemed</b> when you pay your bill via Swiggy<span style="position:absolute;right:8px;bottom:6px;font-family:'Material Symbols Rounded';font-size:13px">auto_awesome</span></div>
+<div style="background:#FBF7F0;border:1px solid #EEE6D8;border-radius:14px;overflow:hidden;flex-shrink:0">
+<div style="padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:16px;font-weight:500;color:#17985F">Confirmed</div>
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px"><div><div style="font-size:16px">{{ dayLabel }}</div><div style="font-size:12px;color:#6E675C">{{ dateFull }}</div></div><div><div style="font-size:16px">{{ mealLabel }}</div><div style="font-size:12px;color:#6E675C">{{ slotLabel }}</div></div><div style="text-align:right"><div style="font-size:16px">for {{ guests }}</div><div style="font-size:12px;color:#6E675C">guests</div></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:12px">Tomato's</div><div style="font-size:12px;color:#8A8276">College Road, Nashik</div></div><div style="display:flex;gap:8px"><span onClick="{{ callResto }}" style="width:32px;height:32px;border-radius:8px;background:#ECE3D2;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#17985F;cursor:pointer">call</span><span onClick="{{ dirResto }}" style="width:32px;height:32px;border-radius:8px;background:#ECE3D2;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:16px;color:#17985F;cursor:pointer">location_on</span></div></div>
+<div style="position:relative;border:1.5px solid #E0485A;border-radius:8px;padding:14px 12px 10px;font-size:12px;font-weight:500;margin-top:2px"><span style="position:absolute;top:-9px;left:8px;display:flex;align-items:center;gap:3px;background:linear-gradient(90deg,#FF9B48 0%,#F15E44 50%,#F25A69 100%);color:#fff;font-size:9px;font-weight:500;padding:2px 6px;border-radius:4px 4px 4px 0"><span style="font-weight:800;font-style:italic;font-size:10px;letter-spacing:-.02em">one</span>Pre-book Offer</span>Flat 50% off + Free Mocktail</div>
+<div onClick="{{ payBill }}" style="cursor:pointer;height:42px;border-radius:8px;background:#E4E2E4;color:#8C8A8E;display:flex;align-items:center;justify-content:center;font-size:16px">Pay bill now</div>
+</div>
+<sc-if value="{{ isReturning }}" hint-placeholder-val="{{ false }}"><div style="background:#D9F4E5;color:#17985F;padding:9px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center">Restaurant has confirmed your add-on requests<span onClick="{{ callResto }}" style="font-family:'Material Symbols Rounded';font-size:15px;cursor:pointer">call</span></div></sc-if>
+<sc-if value="{{ addonNA }}" hint-placeholder-val="{{ false }}"><div style="background:#FDE7E9;color:#B3261E;padding:9px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center">Chocolate truffle cake not available · ₹500 refunded<span onClick="{{ callResto }}" style="font-family:'Material Symbols Rounded';font-size:15px;cursor:pointer">call</span></div></sc-if>
+<sc-if value="{{ showPending }}" hint-placeholder-val="{{ true }}"><div style="background:#FFF4C9;color:#17985F;padding:9px 14px;font-size:12px;display:flex;justify-content:space-between;align-items:center">Restaurant confirmation for add-ons pending<span onClick="{{ callResto }}" style="font-family:'Material Symbols Rounded';font-size:15px;cursor:pointer">call</span></div></sc-if>
+</div>
+<sc-if value="{{ notReturning }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.08em;color:#3D3A35;margin-bottom:-4px"><span style="font-family:'Material Symbols Rounded';font-size:13px;color:#17985F">auto_awesome</span>NEW ON DINEOUT</div></sc-if>
+<div style="flex-shrink:0;background:linear-gradient(180deg,#E6F6EC 0%,#FBF7F0 70%);border:1px solid #A5DEBF;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px">
+<div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:16px;font-weight:500">{{ inviteTitle }}</span><sc-if value="{{ notReturning }}" hint-placeholder-val="{{ true }}"><span style="font-size:9px;font-weight:700;letter-spacing:.06em;color:#fff;background:#17985F;padding:2px 6px;border-radius:4px">NEW</span></sc-if></div><div style="font-size:12px;color:#6E675C;margin-top:2px">Track your invites and see who's coming</div></div>
+<sc-if value="{{ isReturning }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px"><button onClick="{{ openList }}" style="flex:1;height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer">Edit</button><button onClick="{{ openList }}" style="flex:1;height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer">View all</button></div></sc-if>
+<sc-if value="{{ showShareLink }}" hint-placeholder-val="{{ false }}"><button onClick="{{ share }}" style="height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:18px">link</span>Share RSVP link</button></sc-if>
+<sc-if value="{{ showAddBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ openAdd }}" style="height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer">Add guests</button></sc-if>
+</div>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px;display:flex"><button onClick="{{ done }}" style="width:100%;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Done</button></div>
+</div>
+</sc-if>
+
+<!-- WHATSAPP -->
+<sc-if value="{{ isWa }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;background:#EDE6DB;font-family:'Roboto',sans-serif">
+<div style="background:#fff;height:56px;flex-shrink:0;display:flex;align-items:center;gap:10px;padding:0 10px 0 12px"><span onClick="{{ waBack }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:22px">arrow_back</span><div style="width:38px;height:38px;border-radius:19px;background:#F15A22;color:#fff;font:600 8px 'Outfit';display:flex;align-items:center;justify-content:center">Swiggy</div><div style="flex:1"><div style="font-size:16px;font-weight:500;display:flex;align-items:center;gap:3px">Swiggy<span style="font-family:'Material Symbols Rounded';font-size:15px;color:#1D8CF8;font-variation-settings:'FILL' 1">verified</span></div><div style="font-size:12px;color:#54656F">Business account</div></div><span onClick="{{ waMenu }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:22px">more_vert</span></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:16px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:80px;height:80px;border-radius:40px;background:#F15A22;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 12px 'Outfit'"><span>Swiggy</span><span style="font-size:6px;font-weight:400">Food you ♥ on time</span></div><div style="font-size:16px;font-weight:500">Swiggy</div><div style="font-size:12px;color:#54656F;text-align:center;line-height:1.4">Phone no, from India . Business account . Joined in July, 2026</div><div style="display:flex;gap:12px;width:100%;margin-top:4px"><div onClick="{{ blockBiz }}" style="cursor:pointer;flex:1;height:36px;border:1px solid #D8D8D8;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:#C0213A"><span style="font-family:'Material Symbols Rounded';font-size:15px">block</span>Block</div><div onClick="{{ openProfile }}" style="cursor:pointer;flex:1;height:36px;border:1px solid #D8D8D8;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500">Profile</div></div></div>
+<div style="background:#fff;border-radius:10px;padding:4px;width:268px;box-shadow:0 1px .5px rgba(11,20,26,.13)">
+<div onClick="{{ toInvite }}" style="height:170px;border-radius:8px;position:relative;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(130px 78px at 50% 50%,rgba(46,168,102,.22),rgba(46,168,102,0) 100%),#F6EFE3"><span style="width:44px;height:44px;border-radius:50%;background:#2EA866;display:grid;place-items:center;box-shadow:0 0 0 9px rgba(46,168,102,.12)"><span style="font-family:'Material Symbols Rounded';font-size:26px;color:#fff;font-variation-settings:'FILL' 1">mail</span></span><span style="font-family:'Pinyon Script',cursive;font-size:28px;color:#17985F;line-height:1.1">You're invited!</span></div>
+<div style="padding:8px 6px 4px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#111B21"><div>Hey! <b>Riya</b> has invited you to her birthday lunch</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#54656F">location_on</span>Tomato's, College Road, Nashik</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#54656F">calendar_today</span>Tue, 18 Nov</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#54656F">schedule</span>01:00 PM</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#54656F">group</span>Table for 11</div>
+<div style="margin-top:4px">Confirm here: <span onClick="{{ toInvite }}" style="color:#027EB5;text-decoration:underline;cursor:pointer">swig.gy/i/riya22</span></div>
+<div style="text-align:right;font-size:12px;color:#667781">12:38</div></div>
+</div>
+<sc-for list="{{ sentMsgs }}" as="m" hint-placeholder-count="0"><div style="align-self:flex-end;background:#D9FDD3;border-radius:8px;padding:6px 10px;max-width:240px;font-size:12px;color:#111B21;box-shadow:0 1px .5px rgba(11,20,26,.13);display:flex;gap:8px;align-items:flex-end"><span>{{ m.t }}</span><span style="font-size:12px;color:#667781;white-space:nowrap">12:40 ✓✓</span></div></sc-for>
+</div>
+<div style="height:66px;flex-shrink:0;padding:0 8px 10px;display:flex;align-items:center;gap:6px"><div style="flex:1;height:48px;border-radius:24px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;color:#8696A0"><span onClick="{{ emoji }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:22px">mood</span><input value="{{ msg }}" onChange="{{ onMsg }}" onKeyDown="{{ msgKey }}" placeholder="Message" style="flex:1;min-width:0;border:none;outline:none;font:400 16px 'Roboto';background:transparent;color:#111B21"><span onClick="{{ attach }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:20px;transform:rotate(45deg)">attach_file</span><span onClick="{{ camera }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:20px">photo_camera</span></div><div onClick="{{ micOrSend }}" style="cursor:pointer;width:48px;height:48px;border-radius:24px;background:#1DAA61;display:flex;align-items:center;justify-content:center;color:#fff"><span style="font-family:'Material Symbols Rounded';font-size:22px;font-variation-settings:'FILL' 1">{{ micIcon }}</span></div></div>
+</div>
+</sc-if>
+
+<!-- INVITE / RSVP -->
+<sc-if value="{{ isInvite }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0"><span onClick="{{ toWa }}" style="font-family:'Material Symbols Rounded';font-size:22px;cursor:pointer">close</span><span onClick="{{ share }}" style="cursor:pointer;font-family:'Material Symbols Rounded';font-size:20px">ios_share</span></div>
+<div style="margin:0 -16px;height:200px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(150px 92px at 50% 50%,rgba(46,168,102,.22),rgba(46,168,102,0) 100%)"><span style="width:52px;height:52px;border-radius:50%;background:#2EA866;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(46,168,102,.12)"><span style="font-family:'Material Symbols Rounded';font-size:31px;color:#fff;font-variation-settings:'FILL' 1">mail</span></span><span style="font-family:'Pinyon Script',cursive;font-size:34px;color:#17985F;line-height:1.1">You're invited!</span></div>
+<div style="background:#fff;border:1px solid #EEE6D8;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px"><div><div style="font-size:16px">Tue</div><div style="font-size:12px;color:#6E675C">18 Nov 2026</div></div><div><div style="font-size:16px">Lunch</div><div style="font-size:12px;color:#6E675C">01:00 PM</div></div><div style="text-align:right"><div style="font-size:16px">for 11</div><div style="font-size:12px;color:#6E675C">guests</div></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:16px">Tomato's</div><div style="font-size:12px;color:#8A8276">College Road, Nashik</div></div><div style="display:flex;gap:8px"><span onClick="{{ callResto }}" style="width:34px;height:34px;border-radius:8px;background:#ECE3D2;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:18px;color:#17985F;font-variation-settings:'FILL' 1;cursor:pointer">call</span><span onClick="{{ dirResto }}" style="width:34px;height:34px;border-radius:8px;background:#ECE3D2;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:18px;color:#17985F;font-variation-settings:'FILL' 1;cursor:pointer">location_on</span></div></div>
+<div onClick="{{ openGoing }}" style="cursor:pointer;border-top:1px dashed #E2D8C6;padding-top:10px;display:flex;align-items:center;gap:8px"><div style="display:flex">
+<span style="width:20px;height:20px;border-radius:10px;border:1.5px solid #fff;background:#F3E3C8;font-size:12px;display:flex;align-items:center;justify-content:center">R</span><span style="width:20px;height:20px;border-radius:10px;border:1.5px solid #fff;background:#D6EFE0;font-size:12px;display:flex;align-items:center;justify-content:center;margin-left:-5px">A</span><span style="width:20px;height:20px;border-radius:10px;border:1.5px solid #fff;background:#F8DCD6;font-size:12px;display:flex;align-items:center;justify-content:center;margin-left:-5px">K</span><span style="width:20px;height:20px;border-radius:10px;border:1.5px solid #fff;background:#DCE3F5;font-size:12px;display:flex;align-items:center;justify-content:center;margin-left:-5px">S</span></div><span style="flex:1;font-size:12px;color:#6E675C"><b style="color:#17985F;font-weight:500">{{ goingCount }} going</b> · {{ pendingCount }} yet to reply</span><span style="font-family:'Material Symbols Rounded';font-size:18px">chevron_right</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px"><div style="font-size:16px;font-weight:500">Are you coming?</div>
+<textarea value="{{ note }}" onChange="{{ onNote }}" placeholder="Add a note for Riya (optional)" style="height:62px;border:1.5px solid #6FCB9C;border-radius:8px;background:#fff;padding:12px;font-size:12px;resize:none;outline:none;color:#141414"></textarea>
+<div style="display:flex;gap:8px">
+<sc-for list="{{ rsvpOpts }}" as="o" hint-placeholder-count="3"><button onClick="{{ o.pick }}" style="flex:1;height:42px;border-radius:21px;cursor:pointer;font:500 12px 'Outfit';display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 4px rgba(0,0,0,.12);background:{{ o.bg }};color:{{ o.fg }};border:1px solid {{ o.bd }}"><span style="font-family:'Material Symbols Rounded';font-size:18px;font-variation-settings:'FILL' 1;color:{{ o.ic }}">{{ o.icon }}</span>{{ o.label }}</button></sc-for>
+</div></div>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px"><button onClick="{{ sendRsvp }}" style="width:100%;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:20px;font-variation-settings:'FILL' 1">send</span>Send to Riya</button></div>
+</div>
+</sc-if>
+
+<!-- YOU'RE IN -->
+<sc-if value="{{ isIn }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:36px 24px 0;gap:0">
+<div style="width:100%;height:290px;position:relative"><sc-if value="{{ inYes }}" hint-placeholder-val="{{ true }}"><div style="height:100%;display:flex;align-items:center;justify-content:center"><div style="position:relative;width:148px;height:148px;border-radius:74px;background:#FDEBD3;display:flex;align-items:center;justify-content:center"><div style="width:96px;height:96px;border-radius:48px;background:#FC8019;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px rgba(252,128,25,.6)"><span style="font-family:'Material Symbols Rounded';font-size:56px;line-height:1;color:#FFFFFF;font-variation-settings:'FILL' 1,'wght' 600">check</span></div></div></div></sc-if><sc-if value="{{ inNotYes }}" hint-placeholder-val="{{ false }}"><div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center"><div style="position:relative;width:128px;height:128px;border-radius:64px;background:#FDEBD3;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-size:56px;color:#EF6C1F;font-variation-settings:'FILL' 1">send</span><span style="position:absolute;top:-8px;right:-12px;font-family:'Material Symbols Rounded';font-size:24px;color:#F8C74A;font-variation-settings:'FILL' 1">auto_awesome</span></div><div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:20px;font-weight:600">Reply sent to Riya</div><div style="font-size:16px;color:#6E675C;text-wrap:pretty">{{ notYesBody }}</div></div></div></sc-if></div>
+<sc-if value="{{ inYes }}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:10px;margin-top:24px"><button onClick="{{ calToast }}" style="height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 14px"><span style="font-family:'Material Symbols Rounded';font-size:16px">event</span>Add to calendar</button><button onClick="{{ dirToast }}" style="height:40px;border:none;border-radius:8px;background:#D3ECE2;color:#17985F;font:500 16px 'Outfit';cursor:pointer;display:flex;align-items:center;gap:6px;padding:0 14px"><span style="font-family:'Material Symbols Rounded';font-size:16px">directions</span>Directions</button></div></sc-if>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#E3F5EA;border:1px solid #A5DEBF;border-radius:8px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#17985F"><span style="font-family:'Material Symbols Rounded';font-size:18px;font-variation-settings:'FILL' 1">check_circle</span>{{ sentMsg }}<span onClick="{{ toInvite }}" style="font-weight:600;margin-left:6px;cursor:pointer">Edit</span></div>
+<div style="background:#fff;border:1px solid #EEE6D8;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:flex-start"><span style="width:40px;height:40px;border-radius:10px;background:#FC8019;color:#fff;display:grid;place-items:center;flex:none;font-family:'Material Symbols Rounded';font-size:24px;font-variation-settings:'FILL' 1">{{ appIcon }}</span><div style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:15px;font-weight:600;line-height:1.3">{{ appTitle }}</span><span style="font-size:12px;line-height:1.45;color:#6E675C;text-wrap:pretty">{{ appBody }}</span></div></div>
+<button onClick="{{ getApp }}" style="width:100%;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:20px">download</span>{{ appCta }}</button>
+<button onClick="{{ toWa }}" style="height:24px;border:none;background:transparent;color:#6E675C;font:500 13px 'Outfit';cursor:pointer">Not now</button></div>
+</div>
+</sc-if>
+
+<!-- SHEETS -->
+<sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;background:rgba(30,28,24,.6);z-index:2"></div>
+<button onClick="{{ closeSheet }}" style="position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:22px;border:none;background:#3A3A3A;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;top:{{ closeTop }}px"><span style="font-family:'Material Symbols Rounded';font-size:24px">close</span></button>
+<div style="position:absolute;z-index:3;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;overflow:hidden;background:#F2EEE8;display:flex;flex-direction:column;top:{{ sheetTop }}px">
+
+<sc-if value="{{ sheetSpecial }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;padding:18px 16px;font-size:16px;font-weight:500;flex-shrink:0">Special request</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:10px"><div><div style="font-size:16px;font-weight:500">Occasion</div><div style="font-size:12px;color:#6E675C">Select one</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><sc-for list="{{ occasions }}" as="o" hint-placeholder-count="6"><button onClick="{{ o.pick }}" style="height:36px;border-radius:8px;cursor:pointer;font:400 12px 'Outfit';color:#141414;background:{{ o.bg }};border:1px solid {{ o.bd }}">{{ o.l }}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div><div style="font-size:16px;font-weight:500">Add a cake</div><div style="font-size:12px;color:#6E675C">Select one or more</div></div>
+<div style="background:#fff;border-radius:12px;padding:6px 14px;display:flex;flex-direction:column">
+<sc-for list="{{ cakes }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;opacity:{{ c.op }}"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:#17985F;font-variation-settings:'FILL' 1">radio_button_checked</span><div style="flex:1"><sc-if value="{{ c.best }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#E0485A">Bestseller</div></sc-if><div style="font-size:12px">{{ c.l }}</div><div style="font-size:12px;color:#6E675C">500 gm</div></div><span style="font-size:12px;color:#4A453E">{{ c.price }}</span><span style="width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{{ c.cbBg }};border:1.5px solid {{ c.cbBd }}"><span style="font-family:'Material Symbols Rounded';font-size:15px;color:#fff">check</span></span></div></sc-for>
+<sc-if value="{{ showCakeMore }}" hint-placeholder-val="{{ true }}"><div onClick="{{ moreCakes }}" style="cursor:pointer;font-size:12px;font-weight:500;padding:6px 0 8px">+6 more</div></sc-if>
+</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:500">Table decor</span><span onClick="{{ selectAllDecor }}" style="font-size:12px;color:#E0485A;cursor:pointer">Select All</span></div>
+<div style="flex-shrink:0;background:#fff;border-radius:12px;padding:4px 14px;display:flex;flex-direction:column">
+<sc-for list="{{ decors }}" as="d" hint-placeholder-count="3"><div onClick="{{ d.pick }}" style="display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer"><span style="flex:1;font-size:12px">{{ d.l }}</span><span style="font-size:12px;color:#4A453E">+ ₹90</span><span style="width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{{ d.cbBg }};border:1.5px solid {{ d.cbBd }}"><span style="font-family:'Material Symbols Rounded';font-size:15px;color:#fff">check</span></span></div></sc-for>
+</div></div>
+</div>
+<div style="flex-shrink:0;padding:10px 16px 16px;background:#fff"><button onClick="{{ addItem }}" style="width:100%;height:48px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Add Item | ₹{{ addonTotal }}</button></div>
+</sc-if>
+
+<sc-if value="{{ sheetAdd }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;padding:18px 16px;font-size:16px;font-weight:500;flex-shrink:0">Add guests</div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px">
+<div style="flex-shrink:0;height:44px;background:#fff;border:1px solid #DDD6CB;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 14px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#555">search</span><input value="{{ q }}" onChange="{{ onQ }}" placeholder="Search name or phone no." style="flex:1;border:none;outline:none;font:400 12px 'Outfit';background:transparent"></div>
+<div style="flex-shrink:0;display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="6"><span style="height:34px;padding:0 12px;border-radius:8px;background:#EADBC0;border:1px solid #A8936B;display:flex;align-items:center;font-size:12px;font-weight:500">{{ c }}</span></sc-for><span onClick="{{ toggleChips }}" style="cursor:pointer;height:34px;padding:0 10px;border-radius:8px;background:#fff;border:1px solid #E6DED0;display:flex;align-items:center;font-size:12px">{{ chipsMoreLabel }}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:500">Contacts</span><span onClick="{{ addNumber }}" style="cursor:pointer;font-size:12px;color:#E0485A">Add number</span></div>
+<sc-if value="{{ noContacts }}" hint-placeholder-val="{{ false }}"><div style="flex-shrink:0;background:#fff;border-radius:12px;padding:16px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span style="font-family:'Material Symbols Rounded';font-size:28px;color:#8A8276">contacts</span><span style="font-size:12px;color:#4A453E">Contacts access is off. Add a phone number instead.</span><span onClick="{{ addNumber }}" style="cursor:pointer;height:36px;padding:0 14px;border-radius:8px;background:#D3ECE2;color:#17985F;font-size:12px;font-weight:500;display:flex;align-items:center">Add number</span></div></sc-if>
+<sc-if value="{{ hasContacts }}" hint-placeholder-val="{{ true }}"><div style="flex-shrink:0;background:#fff;border-radius:12px;padding:4px 14px;display:flex;flex-direction:column">
+<sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.pick }}" style="display:flex;align-items:center;padding:10px 0;cursor:pointer"><div style="flex:1"><div style="font-size:12px">{{ c.n }}</div><div style="font-size:12px;color:#6E675C">{{ c.p }}</div></div><span style="width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{{ c.cbBg }};border:1.5px solid {{ c.cbBd }}"><span style="font-family:'Material Symbols Rounded';font-size:15px;color:#fff">check</span></span></div></sc-for>
+</div></sc-if>
+<div style="flex-shrink:0;background:#D9F4E5;border:1px solid #A5DEBF;border-radius:10px;padding:10px 12px;font-size:12px;color:#17985F;line-height:1.45;position:relative">Guests get the invite on WhatsApp. If they're not on it, we'll send an SMS instead<span style="position:absolute;right:8px;bottom:6px;font-family:'Material Symbols Rounded';font-size:13px">auto_awesome</span></div>
+</div>
+<div style="flex-shrink:0;padding:12px 16px 16px;background:#fff;display:flex;align-items:center;justify-content:space-between"><span style="font-size:16px;font-weight:500">{{ selCount }} selected</span><button onClick="{{ sendInvites }}" style="width:136px;height:44px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Send invites</button></div>
+</sc-if>
+
+<sc-if value="{{ sheetGoing }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;padding:18px 16px 14px;flex-shrink:0"><div style="font-size:16px;font-weight:500">Who's coming</div><div style="font-size:12px;color:#4A453E;margin-top:4px">Riya's birthday lunch · Tomato's · 18 Nov</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px"><div style="flex-shrink:0;background:#fff;border-radius:12px;padding:4px 14px;display:flex;flex-direction:column">
+<sc-for list="{{ goingList }}" as="g" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:10px;padding:10px 0"><span style="width:28px;height:28px;border-radius:14px;background:{{ g.bg }};font-size:12px;display:flex;align-items:center;justify-content:center">{{ g.i }}</span><span style="flex:1;font-size:12px">{{ g.n }}</span><span style="font-size:12px;color:{{ g.sc }}">{{ g.s }}</span></div></sc-for>
+</div></div>
+</sc-if>
+<sc-if value="{{ sheetList }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;padding:18px 16px 14px;flex-shrink:0"><div style="font-size:16px;font-weight:500">Guest list</div><div style="font-size:12px;color:#4A453E;margin-top:4px">Tomato's · 18 Nov 2026 · 1:00 PM</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px">
+<div style="flex-shrink:0;height:44px;background:#fff;border:1px solid #DDD6CB;border-radius:8px;display:flex;align-items:center;gap:10px;padding:0 14px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#555">search</span><input value="{{ rq }}" onChange="{{ onRq }}" placeholder="Search name or phone no." style="flex:1;border:none;outline:none;font:400 12px 'Outfit';background:transparent"></div>
+<div style="flex-shrink:0;height:40px;border-radius:20px;border:1px solid #DDD6CB;background:#F7F4EF;display:flex;padding:3px;box-sizing:border-box"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button onClick="{{ f.pick }}" style="flex:1;border:none;border-radius:17px;cursor:pointer;font:400 12px 'Outfit';background:{{ f.bg }};color:{{ f.fg }}">{{ f.l }}</button></sc-for></div>
+<div style="flex-shrink:0"><div style="font-size:16px;font-weight:500">Contacts</div><div style="font-size:12px;color:#4A453E">Select guests to remind</div></div>
+<div style="flex-shrink:0;background:#fff;border-radius:12px;padding:4px 14px;display:flex;flex-direction:column">
+<sc-for list="{{ glist }}" as="g" hint-placeholder-count="5"><div onClick="{{ g.pick }}" style="display:flex;flex-direction:column;padding:12px 0;cursor:pointer"><div style="display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:12px;color:{{ g.nameC }}">{{ g.n }}</span><span style="font-size:12px;color:{{ g.sc }}">{{ g.s }}</span><span style="visibility:{{ g.cbVis }};width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:{{ g.cbBg }};border:1.5px solid {{ g.cbBd }}"><span style="font-family:'Material Symbols Rounded';font-size:15px;color:#fff">check</span></span></div><sc-if value="{{ g.noteB }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;margin-right:30px;background:#F6EFE3;border:1px solid #ECE3D4;border-radius:4px 12px 12px 12px;padding:8px 12px;display:flex;flex-direction:column;gap:4px"><span style="font-size:8px;font-weight:600;letter-spacing:.08em;color:#8A8276">NOTE FOR YOU</span><span style="font-size:12px;color:#141414;line-height:1.4">{{ g.note }}</span></div></sc-if></div></sc-for>
+<sc-if value="{{ canSeeMore }}" hint-placeholder-val="{{ true }}"><div onClick="{{ seeMore }}" style="font-size:12px;font-weight:600;padding:6px 0 10px;cursor:pointer">See more</div></sc-if>
+</div>
+<div style="flex-shrink:0;background:#D9F4E5;border:1px solid #A5DEBF;border-radius:10px;padding:10px 12px;font-size:12px;color:#17985F;line-height:1.45;position:relative">Guests get the invite on WhatsApp. If they're not on it, we'll send an SMS instead<span style="position:absolute;right:8px;bottom:6px;font-family:'Material Symbols Rounded';font-size:13px">auto_awesome</span></div>
+</div>
+<div style="flex-shrink:0;padding:12px 16px 16px;background:#fff;display:flex;align-items:center;justify-content:space-between"><span style="font-size:16px;font-weight:500">{{ remindCount }} selected</span><button onClick="{{ sendReminder }}" style="width:155px;height:44px;border:none;border-radius:10px;background:#17985F;color:#fff;font:500 16px 'Outfit';cursor:pointer">Send reminder</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;z-index:5;left:16px;right:16px;bottom:84px;background:#D9F4E5;border:1px solid #A5DEBF;color:#17985F;border-radius:10px;padding:12px 14px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.08)"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#17985F;font-variation-settings:'FILL' 1">check_circle</span>{{ toast }}</div></sc-if>
+</div>
+<sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#9A9A9A">Click through the screen — every button is live</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {...this.init(), ...((this.props && this.props.init) || {})};
+  componentDidUpdate(prev){ const a=JSON.stringify(prev.init||{}), b=JSON.stringify(this.props.init||{}); if(a!==b) this.setState({...this.init(), ...(this.props.init||{})}); }
+  init() {
+    return { flow:'host', screen:'book', sheet:null, guests:11, date:18, meal:'lunch', slot:'01:00', occasion:'Birthday', cakes:{'Chocolate truffle':true},
+      decor:{Balloons:true,Candles:false,Banner:false}, reqAdded:false, contacts:{'Ananya Dutta':true,'Vedant Bhalerao':false,'Aryan Chowdhary':true},
+      q:'', rq:'', filter:'All', remind:{'Rutwik Tambat':true}, more:false, rsvp:'yes', note:'', toast:null };
+  }
+  flash(t){ clearTimeout(this._t); this.setState({toast:t}); this._t=setTimeout(()=>this.setState({toast:null}),2200); }
+  sendMsg(){ const t=(this.state.msg||'').trim(); if(!t) return; this.setState(p=>({sent:[...(p.sent||[]),{t}],msg:''})); }
+  go(flow, screen, sheet=null){ this.setState({flow, screen, sheet, toast:null}); }
+  renderVals() {
+    const s=this.state, set=o=>()=>this.setState(o);
+    const sel=(on)=>({bg:on?'#EADBC0':'#fff', bd:on?'#A8936B':'#E6DED0'});
+    const cb=(on,dis)=>({cbBg:on?'#17985F':'#fff', cbBd:on?'#17985F':(dis?'#D6D6D6':'#8E8E8E')});
+    const flows=[['host','Host · new booking','book'],['returning','Host · returning','returning'],['guest','Guest · invite','wa']].map(([f,l,sc])=>({label:l,go:()=>this.go(f,sc),bg:s.flow===f?'#fff':'transparent',fg:s.flow===f?'#141414':'#ddd'}));
+    const stepDefs={host:[['Book table','book',null],['Special request','book','special'],['Review','review',null],['Offer booked','booked',null],['Add guests','booked','add']],
+      returning:[['Booking · 6/11 in','returning',null],['Guest list','returning','list']],
+      guest:[['WhatsApp invite','wa',null],['RSVP','invite',null],["You're in",'in',null]]}[s.flow];
+    const steps=stepDefs.map(([l,sc,sh])=>{const on=s.screen===sc&&s.sheet===sh;return {label:l,go:()=>this.go(s.flow,sc,sh),bg:on?'#17985F':'#444',fg:on?'#fff':'#ccc'};});
+    const times={book:'11:45',review:'11:45',booked:s.sheet?'12:33':'12:32',returning:'12:32',wa:'12:40',invite:'12:41',in:'12:42'};
+    const days={18:'Today',19:'Thu',20:'Fri',21:'Sat',22:'Sun'};
+    const lunch=['12:00','12:15','12:30','12:45','01:00','01:15','01:30','01:45','02:00','02:15','02:30','02:45','03:00','03:15','03:30'];
+    const dinner=['07:00','07:15','07:30','07:45','08:00','08:15','08:30','08:45','09:00','09:15','09:30','09:45','10:00','10:15','10:30'];
+    const cakeList=Object.keys(s.cakes).filter(k=>s.cakes[k]), cakePrice=cakeList.length*500, decorList=['Balloons','Candles','Banner'].filter(d=>s.decor[d]);
+    const addonTotal=cakePrice+decorList.length*90;
+    const addonRows=[...cakeList.map(c=>({l:c+' · 500 gm',p:500})),...decorList.map(d=>({l:d,p:90}))];
+    const contactsAll=[['Ananya Dutta','82082 93876'],['Vedant Bhalerao','82082 93877'],['Aryan Chowdhary','82082 93878'],...(s.extra?[['Kabir Mehta','82082 93879']]:[])];
+    const ql=s.q.toLowerCase();
+    const chips=[s.contacts['Ananya Dutta']&&'Ananya','Aditya',s.contacts['Aryan Chowdhary']&&'Aryan','Rutwik','Neha','Gargi',s.contacts['Vedant Bhalerao']&&'Vedant',s.contacts['Kabir Mehta']&&'Kabir'].filter(Boolean);
+    const hiddenChips=['Ishaan','Meera','Karan','Sana','Riya'];
+    const chipsShown=s.moreChips?[...chips,...hiddenChips]:chips;
+    const glAll=[['Ananya Dutta','Coming'],['Aditya Pagare','Coming'],['Aryan Chowdhary','Maybe'],['Rutwik Tambat','Maybe'],['Gargi Dixit','Not coming'],
+      ...(s.more?[['Neha Joshi','Coming'],['Vedant Bhalerao','Coming'],['Kabir Mehta','Coming'],['Sana Shaikh','Coming'],['Ishaan Kulkarni','No reply'],['Meera Iyer','No reply']]:[])];
+    const gnotes={'Ananya Dutta':"Can't wait! Bringing the candles 🙂".replace(' 🙂',''),'Aryan Chowdhary':'Might be running late, will confirm by Monday','Gargi Dixit':"So sorry, I'm out of town that weekend. Have a great one!"};
+    const fmap={All:null,Maybe:'Maybe',Yes:'Coming',No:'Not coming'};
+    const ord={'Maybe':0,'No reply':1,'Coming':2,'Not coming':3};
+    const glist=[...glAll].sort((a,b)=>ord[a[1]]-ord[b[1]]).filter(([n,st])=>(!fmap[s.filter]||st===fmap[s.filter])&&n.toLowerCase().includes(s.rq.toLowerCase())).map(([n,st])=>{
+      const no=st!=='Maybe', on=!!s.remind[n], note=gnotes[n]||null;
+      return {n,s:st,note,noteB:!!note,sc:st==='Coming'?'#17985F':st==='Maybe'?'#E8590C':'#9A9A9A',nameC:st==='Not coming'?'#9A9A9A':'#141414',cbVis:'visible',cbBgD:no?'#F4F4F4':null,...cb(on,no),
+        pick:()=>{ if(no) return; this.setState(p=>({remind:{...p.remind,[n]:!p.remind[n]}})); }};
+    });
+    const remindCount=Object.values(s.remind).filter(Boolean).length;
+    const rsvpDefs=[['yes',"I'll be there!",'check_circle',"I'll be there!"],['maybe','Maybe','help',"Might be running late, will confirm by Monday"],['no',"Can't",'cancel',"So sorry, can't make it this time!"]];
+    const rsvpOpts=rsvpDefs.map(([k,l,icon,txt])=>{const on=s.rsvp===k;return {label:l,icon,
+      bg:on?'#17985F':'#fff',fg:on?'#fff':'#141414',bd:on?'#17985F':'#DDD6CB',ic:on?'#fff':(k==='yes'?'#17985F':k==='maybe'?'#D98A0B':'#E0485A'),
+      pick:()=>this.setState({rsvp:k})};});
+    const inMap={yes:["You're in",'check','#F25C1F',"See you at Tomato's on Tuesday, 18th November at 1:00 PM."],
+      maybe:['Noted','schedule','#D98A0B',"Riya knows you might make it. You can confirm anytime before Tuesday."],
+      no:["We'll miss you",'favorite','#8B1A2B',"Riya has your reply. Maybe next time at Tomato's."]}[s.rsvp];
+    const isRet=s.screen==='returning';
+    const bare=!!this.props.bare;
+    return {
+      chrome:!bare, wrapMinH:bare?'0':'100vh', wrapGap:bare?'0':'20px', wrapPad:bare?'0':'28px 16px 40px', phoneShadow:bare?'none':'0 20px 60px rgba(0,0,0,.45)',
+      addonNA:!!s.addonNA, showPending:!isRet&&!s.addonNA, showShareLink:!isRet&&!!s.lastMinute, showAddBtn:!isRet&&!s.lastMinute, noContacts:!!s.noContacts, hasContacts:!s.noContacts,
+      flows, steps, time:times[s.screen], statusBg:s.screen==='wa'?'#fff':'transparent', toast:s.toast,
+      isBook:s.screen==='book', isReview:s.screen==='review', isBooked:s.screen==='booked'||isRet, isReturning:isRet, notReturning:!isRet,
+      isWa:s.screen==='wa', isInvite:s.screen==='invite', isIn:s.screen==='in',
+      guestOpts:[5,6,7,8,9,10,11,12].map(n=>({n,...sel(s.guests===n),pick:set({guests:n})})),
+      dates:[18,19,20,21,22].map(n=>({n,w:days[n],...sel(s.date===n),pick:set({date:n})})),
+      lunchBg:s.meal==='lunch'?'#141414':'transparent', lunchFg:s.meal==='lunch'?'#fff':'#141414',
+      dinnerBg:s.meal==='dinner'?'#141414':'transparent', dinnerFg:s.meal==='dinner'?'#fff':'#141414',
+      pickLunch:set({meal:'lunch',slot:'01:00'}), pickDinner:set({meal:'dinner',slot:'08:00'}),
+      slots:(s.meal==='lunch'?lunch:dinner).map(t=>({t,...sel(s.slot===t),pick:set({slot:t})})),
+      openSpecial:set({sheet:'special'}), reqAdded:s.reqAdded, reqIcon:s.reqAdded?'celebration':'add_circle',
+      reqTitle:s.reqAdded?'Special request added':'Add a special request', reqSummary:[s.occasion,...cakeList,...decorList].filter(Boolean).join(' · '),
+      toReview:set({screen:'review'}), backBook:set({screen:'book'}), editAddons:set({screen:'book',sheet:'special'}),
+      optOpen:s.optOpen!==false, optIcon:s.optOpen!==false?'expand_less':'expand_more', toggleOpt:()=>this.setState(p=>({optOpen:p.optOpen===false})),
+      dayLabel:days[s.date], dateFull:s.date+' Nov 2026', mealLabel:s.meal==='lunch'?'Lunch':'Dinner', slotLabel:s.slot+' PM', guests:s.guests,
+      occasion:s.occasion, addonRows, addonTotal, toPay:50+addonTotal,
+      pay:()=>this.go('host','booked'),
+      inviteTitle:isRet?'6 out of 11 guests have confirmed':'Invite your guests',
+      openAdd:set({sheet:'add'}), openList:set({sheet:'list'}), done:()=>{ this.setState({...this.init(),flow:s.flow,screen:'book'}); this.flash('Booking saved to My Orders'); },
+      hasSheet:!!s.sheet, sheetSpecial:s.sheet==='special', sheetAdd:s.sheet==='add', sheetList:s.sheet==='list',
+      sheetTop:s.sheet==='special'?104:s.sheet==='going'?300:124, closeTop:s.sheet==='special'?44:s.sheet==='going'?240:64, closeSheet:set({sheet:null}),
+      occasions:['Birthday','Anniversary','Work event','Get together','Date night','Just dining'].map(l=>({l,...sel(s.occasion===l),pick:set({occasion:l})})),
+      cakes:[['Chocolate truffle',true,false],['Red velvet',false,true],['Vanilla',false,false],...(s.moreCakes?[['Black forest',false,false],['Butterscotch',false,false],['Pineapple',false,false],['Rasmalai',false,false],['Blueberry cheesecake',false,false],['Belgian chocolate',false,true]]:[])].map(([l,best,out])=>({l,best,op:out?.45:1,price:out?'Sold out':'+ ₹500',...cb(!!s.cakes[l]),
+        pick:()=>{ if(out) return; this.setState(p=>({cakes:{...p.cakes,[l]:!p.cakes[l]}})); }})),
+      decors:['Balloons','Candles','Banner'].map(l=>({l,...cb(s.decor[l]),pick:()=>this.setState(p=>({decor:{...p.decor,[l]:!p.decor[l]}}))})),
+      selectAllDecor:set({decor:{Balloons:true,Candles:true,Banner:true}}),
+      addItem:()=>this.setState({sheet:null,reqAdded:true}),
+      q:s.q, onQ:e=>this.setState({q:e.target.value}), chips:chipsShown,
+      contacts:contactsAll.filter(([n,p])=>n.toLowerCase().includes(ql)||p.replace(' ','').includes(ql.replace(' ',''))).map(([n,p])=>({n,p,...cb(s.contacts[n]),pick:()=>this.setState(x=>({contacts:{...x.contacts,[n]:!x.contacts[n]}}))})),
+      selCount:chips.length+5,
+      sendInvites:()=>{ const n=chips.length+5; this.go('returning','returning'); this.flash(`Invites sent to ${n} guests on WhatsApp`); },
+      rq:s.rq, onRq:e=>this.setState({rq:e.target.value}),
+      filters:['All','Maybe','Yes','No'].map(l=>({l,bg:s.filter===l?'#141414':'transparent',fg:s.filter===l?'#fff':'#141414',pick:set({filter:l})})),
+      glist, canSeeMore:!s.more, seeMore:set({more:true}), remindCount,
+      sendReminder:()=>{ if(!remindCount) return this.flash('Select at least one guest'); this.setState({sheet:null,remind:{}}); this.flash(`Reminder sent to ${remindCount} guest${remindCount>1?'s':''}`); },
+      toInvite:()=>this.go('guest','invite'), toWa:()=>this.go('guest','wa'),
+      goingCount:s.rsvpSent&&s.rsvp==='yes'?5:4, pendingCount:s.rsvpSent?4:5,
+      note:s.note, onNote:e=>this.setState({note:e.target.value}), sentMsg:s.note.trim()?'Your RSVP and note have been sent to Riya':'Your RSVP has been sent to Riya', rsvpOpts,
+      sendRsvp:()=>{ this.setState({rsvpSent:true}); this.go('guest','in'); },
+      inTitle:inMap[0], sealIcon:inMap[1], sealColor:inMap[2], inBody:inMap[3], inYes:s.rsvp==='yes', inNotYes:s.rsvp!=='yes', notYesBody:s.rsvp==='maybe'?"We'll let Riya know you might make it. You can confirm anytime before Tuesday.":"We'll let Riya know you can't make it.",
+      ...({yes:{appIcon:'groups',appTitle:'See who else is coming',appBody:'Live RSVPs and day-of reminders.',appCta:'Get Swiggy for live updates'},maybe:{appIcon:'event_available',appTitle:'Decide when you\'re ready',appBody:'See who\'s going, reply anytime.',appCta:'Get Swiggy to decide later'},no:{appIcon:'restaurant',appTitle:'Plan your own table next time',appBody:'Up to 50% off on table bookings.',appCta:'Get Swiggy & save 50%'}})[s.rsvp]||{},
+      getApp:()=>this.flash('Opening Play Store…'),
+      calToast:()=>this.flash('Added to your calendar'), dirToast:()=>this.flash("Opening directions to Tomato's"),
+      backFromBook:()=>this.flash("Back to Tomato's restaurant page"),
+      backBooked:()=>{ if(isRet) this.flash('Back to My Orders'); else this.go('host','review'); },
+      share:()=>this.flash('Invite link copied to clipboard'), help:()=>this.flash('Connecting you to Swiggy support…'),
+      callResto:()=>this.flash("Calling Tomato's · +91 253 245 7788"), dirResto:()=>this.flash("Opening directions to Tomato's"),
+      payBill:()=>this.flash("Pay bill unlocks once you're seated at Tomato's"),
+      waBack:()=>this.flash('Back to WhatsApp chats'), waMenu:()=>this.flash('Chat options'),
+      blockBiz:()=>this.flash('Swiggy blocked — tap again to undo'), openProfile:()=>this.flash('Opening Swiggy business profile'),
+      emoji:()=>this.setState(p=>({msg:(p.msg||'')+'🎉'})), attach:()=>this.flash('Attach a file'), camera:()=>this.flash('Opening camera'),
+      msg:s.msg||'', onMsg:e=>this.setState({msg:e.target.value}),
+      msgKey:e=>{ if(e.key==='Enter') this.sendMsg(); },
+      micIcon:(s.msg||'').trim()?'send':'mic', micOrSend:()=>{ if((s.msg||'').trim()) this.sendMsg(); else this.flash('Hold to record a voice message'); },
+      sentMsgs:s.sent||[],
+      openGoing:set({sheet:'going'}), sheetGoing:s.sheet==='going',
+      goingList:[['R','Riya Sharma','Host','#F3E3C8'],['A','Ananya Dutta','Going','#D6EFE0'],['K','Karan Mehta','Going','#F8DCD6'],['S','Sana Shaikh','Going','#DCE3F5'],['A','Aditya Pagare','Going','#D6EFE0'],
+        ...(s.screen==='in'||s.rsvpSent?[['Y','You',s.rsvp==='yes'?'Going':s.rsvp==='maybe'?'Maybe':"Can't",'#EADBC0']]:[]),
+        ['N','Neha Joshi','Yet to reply','#EEE'],['G','Gargi Dixit','Yet to reply','#EEE'],['V','Vedant Bhalerao','Yet to reply','#EEE'],['I','Ishaan Kulkarni','Yet to reply','#EEE']]
+        .map(([i,n,st,bg])=>({i,n,s:st,bg,sc:st==='Going'||st==='Host'?'#17985F':st==='Maybe'?'#E8590C':'#9A9A9A'})),
+      showCakeMore:!s.moreCakes, moreCakes:set({moreCakes:true}),
+      chipsMoreLabel:s.moreChips?'Show less':'+5 more', toggleChips:()=>this.setState(p=>({moreChips:!p.moreChips})),
+      addNumber:()=>{ if(s.extra) return this.flash('Kabir Mehta is already added'); this.setState(p=>({extra:true,contacts:{...p.contacts,'Kabir Mehta':true}})); this.flash('Added Kabir Mehta · 82082 93879'); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Flex:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet">
+<style>
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+body{margin:0;background:#E9EAEF;font-family:'Google Sans','Google Sans Flex',system-ui,sans-serif;color:#1F1F1F;-webkit-font-smoothing:antialiased}
+a{color:#0B57D0;text-decoration:none}a:hover{color:#0842A0;text-decoration:underline}
+*{box-sizing:border-box;text-wrap-style:pretty}
+</style>
+</helmet>
+<div style="display:flex">
+<div data-screen-label="{{ label }}" style="width:360px;height:800px;flex:none;margin:8px;background:#fff;border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 0 0 8px #1F1F1F,0 24px 60px rgba(20,24,40,.28)">
+<div style="height:32px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:500;flex:none;position:relative;z-index:6;background:{{ statusBg }};color:{{ statusInk }}"><span>9:30</span><div style="display:flex;gap:4px"><span style="font-family:'Material Symbols Rounded';font-size:16px">signal_cellular_alt</span><span style="font-family:'Material Symbols Rounded';font-size:16px">wifi</span><span style="font-family:'Material Symbols Rounded';font-size:16px">battery_full</span></div></div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+
+<sc-if value="{{ is.money }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="position:relative;height:124px;background:#E1F5FC;overflow:hidden"><img src="../assets/054b1d1d5098b173.jpg" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:68% 60%;display:block"></img><div style="position:absolute;left:20px;right:16px;bottom:26px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:24px;font-weight:400;color:#1F1F1F">Money</div><div style="width:40px;height:40px;border-radius:50%;background:#6A3DB0;color:#fff;display:grid;place-items:center;font-weight:500">R</div></div></div>
+<div style="padding:8px 20px 16px;display:flex;flex-direction:column">
+<div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0"><img src="../assets/e0b4ae459387c8a1.png" alt="" style="width:36px;height:36px;border-radius:50%;border:1px solid #E3E3E3;display:block;object-fit:contain;flex:none;padding:6px 5px;background:#fff;box-sizing:border-box"></img><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">Kotak Mahindra Bank</div><div style="font-size:14px;font-weight:500">••••6850</div><div style="font-size:12px;color:#444746;font-weight:500">Savings account</div></div><div style="font-size:12px;font-weight:500;color:#0B57D0;white-space:nowrap;-webkit-text-stroke:.3px currentColor">Check balance</div></div>
+<div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0"><div style="width:40px;height:40px;border-radius:50%;background:#F0F4F9;display:grid;place-items:center;flex:none;font-family:'Material Symbols Rounded';font-size:24px;color:#1E7F4F">speed</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">CIBIL score</div><div style="font-size:12px;color:#444746;font-weight:500">Check for free, instantly</div></div><div style="font-size:12px;font-weight:500;color:#0B57D0;-webkit-text-stroke:.3px currentColor">Check</div></div>
+<div style="font-size:20px;font-weight:400;margin:20px 0 12px">Credit for you</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+<div style="background:#F5F7FB;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#E08A00">credit_card</span><div style="font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor">Flex by Google Pay</div><div style="font-size:12px;color:#444746;line-height:1.4">UPI credit card made simple</div><div style="font-size:12px;font-weight:500;color:#0B57D0;margin-top:6px;-webkit-text-stroke:.3px currentColor">Check details</div></div>
+<div style="background:#F5F7FB;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px"><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#E08A00">savings</span><div style="font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor">Personal loan</div><div style="font-size:12px;color:#444746;line-height:1.4">Up to ₹40 lakh, instant approval</div><div style="font-size:12px;font-weight:500;color:#0B57D0;margin-top:6px;-webkit-text-stroke:.3px currentColor">Check details</div></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:28px 0 6px"><span style="font-size:20px;font-weight:400">Transaction history</span><div onClick="{{ openHub }}" style="display:flex;align-items:center;gap:2px;font-size:12px;font-weight:500;color:#0B57D0;cursor:pointer;padding:12px 0 12px 8px;-webkit-text-stroke:.3px currentColor">See all<span style="font-family:'Material Symbols Rounded';font-size:20px">chevron_right</span></div></div>
+<sc-for list="{{ recent }}" as="t" hint-placeholder-count="3">
+<div onClick="{{ t.open }}" style="display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer"><div style="width:40px;height:40px;border-radius:50%;background:{{ t.color }};color:#fff;display:grid;place-items:center;font-weight:500;flex:none">{{ t.init }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ t.name }}</div><div style="font-size:12px;color:#444746">{{ t.date }}</div></div><div style="font-size:14px;font-weight:500">{{ t.amtF }}</div></div>
+</sc-for>
+</div>
+</div>
+<div style="flex:none;height:60px;background:#F0F4F9;display:grid;grid-template-columns:repeat(4,1fr);align-items:center">
+<div onClick="{{ goHome }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:400"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:transparent"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">home</span></span>Home</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:500"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:#C2E7FF"><span style="font-family:'Material Symbols Rounded';color:#004A77;font-size:20px;line-height:1;font-variation-settings:'FILL' 1">currency_rupee_circle</span></span>Money</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:400"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:transparent"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">shopping_bag</span></span>Discover</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor"><span style="height:32px;display:grid;place-items:center"><span style="width:26px;height:26px;border-radius:50%;background:#6A3DB0;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor">R</span></span>You</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.hub }}" hint-placeholder-val="{{ false }}">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;flex:none"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-family:'Material Symbols Rounded';font-size:24px">arrow_back</div><div style="flex:1;font-size:20px;font-weight:400">Transaction history</div><div style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px">search</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto">
+<div style="padding:4px 20px 16px">
+<sc-if value="{{ showTop }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;margin-bottom:24px">
+<div onClick="{{ openSpend }}" style="display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid #E3E3E3;border-radius:20px;padding:18px;cursor:pointer">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:500;color:#5E5E5E">Spending · November</span><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5E5E5E">chevron_right</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;color:#444746">This month</div><div style="font-size:32px;font-weight:400;letter-spacing:-.01em">{{ monthF }}</div></div>
+<sc-if value="{{ hasBudget }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px">
+<div style="position:relative;padding-top:4px">
+<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:#E9EEF6"><div style="background:#0B57D0;width:{{ barSpentW }}"></div><div style="background:#E08A00;width:{{ barOverW }}"></div><div style="background:#A8C7FA;width:{{ barLeftW }}"></div></div>
+<div style="position:absolute;top:0;width:2px;height:18px;border-radius:1px;background:#1F1F1F;left:{{ budgetX }}"></div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:{{ budInk }}"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ budIcon }}</span>{{ budLine }}</div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#444746">
+<div style="display:flex;justify-content:space-between"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#0B57D0"></span>Spent</span><span style="font-weight:500">{{ monthF }}</span></div>
+<sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#E08A00"></span>Over budget</span><span style="font-weight:500;color:#8A4B00">{{ overF }}</span></div></sc-if>
+<div style="display:flex;justify-content:space-between"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#A8C7FA"></span>Budget<span style="width:2px;height:10px;background:#1F1F1F;margin-left:2px"></span></span><span style="font-weight:500">{{ budgetF }}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:2px;background:#E9EEF6"></span>Still in your bank</span><span style="font-weight:500">{{ bankF }}</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #EEF1F5;padding-top:10px"><span style="font-size:12px;color:#444746">{{ budNote }}</span><span onClick="{{ editBudget }}" style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#0B57D0;cursor:pointer;white-space:nowrap"><span style="font-family:'Material Symbols Rounded';font-size:16px">edit</span>Edit budget</span></div>
+</div></sc-if>
+<sc-if value="{{ noBudget }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:#F0F4F9"><div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">savings</span><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">No budget yet</div><div style="font-size:12px;color:#444746;line-height:1.45">Set a monthly limit. We'll show what's left and warn you before you run out.</div></div></div><div onClick="{{ editBudget }}" style="height:44px;border-radius:22px;background:#0B57D0;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">add</span>Set monthly budget</div></div></sc-if>
+</div>
+<div style="font-size:20px;font-weight:400;margin:28px 0 6px">Cards</div>
+<sc-if value="{{ hasCard }}" hint-placeholder-val="{{ false }}"><div onClick="{{ openCardList }}" style="display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer"><img src="data:image/png;base64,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" alt="" style="width:36px;height:36px;border-radius:8px;border:1px solid #E3E3E3;background:#fff;display:block;object-fit:contain;flex:none"></img><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ cardName }}</div><div style="font-size:12px;color:#444746">{{ cardSub }}</div></div><div style="font-size:12px;font-weight:500;color:#0B57D0">View</div></div></sc-if>
+<sc-if value="{{ noCard }}" hint-placeholder-val="{{ true }}"><div onClick="{{ openAddCard }}" style="display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer"><div style="width:36px;height:36px;display:grid;place-items:center;flex:none;color:#0B57D0"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-size:24px">credit_card</span></div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">Include card payments</div><div style="font-size:12px;color:#444746">Add your card spends to this view</div></div><div style="font-size:12px;font-weight:500;color:#0B57D0">Link</div></div></sc-if>
+</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:#fff;z-index:2;padding:8px 0">
+<div style="display:flex;padding:3px;border-radius:12px;background:#F0F4F9;gap:2px"><div style="flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)"><span style="font-family:'Material Symbols Rounded';font-size:20px">list</span>List</div><div onClick="{{ openMap }}" style="flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">map</span>Map</div></div>
+<div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><div onClick="{{ f.pick }}" style="height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-size:12px;font-weight:500;white-space:nowrap;flex:none;gap:2px;cursor:pointer;background:{{ f.bg }};border:{{ f.border }};color:{{ f.ink }}">{{ f.label }}<sc-if value="{{ f.arrow }}"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;margin-right:-4px">arrow_drop_down</span></sc-if></div></sc-for>
+</div>
+</div>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:#444746;margin:14px 0 2px"><span>{{ g.label }}</span><span>{{ g.totalF }}</span></div>
+<sc-for list="{{ g.rows }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.open }}" style="display:flex;align-items:center;gap:14px;min-height:64px;cursor:pointer"><div style="width:40px;height:40px;border-radius:50%;background:{{ t.color }};color:#fff;display:grid;place-items:center;font-weight:500;flex:none">{{ t.init }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px">{{ t.name }}<sc-if value="{{ t.major }}"><span style="font-size:12px;font-weight:500;color:#041E49;background:#D3E3FD;padding:2px 6px;border-radius:4px">Major</span></sc-if></div><div style="font-size:12px;color:#444746;display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden"><span style="font-family:'Material Symbols Rounded';font-size:16px;flex:none">{{ t.subIcon }}</span><span style="overflow:hidden;text-overflow:ellipsis;min-width:0">{{ t.sub }}</span></div></div><div style="font-size:14px;font-weight:500">{{ t.amtF }}</div></div>
+</sc-for>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.spend }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column">
+<div style="background:#F0F4F9;border-radius:0 0 28px 28px;padding:0 16px 20px;display:flex;flex-direction:column;gap:16px;flex:none">
+<div style="height:56px;margin:0 -12px;display:flex;align-items:center"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-family:'Material Symbols Rounded';font-size:24px">arrow_back</div><div style="flex:1;font-size:20px;font-weight:400">Spending</div></div>
+<div style="display:flex;justify-content:center"><div style="display:flex;padding:3px;border-radius:12px;background:#D3E3FD;gap:2px">
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="2"><div onClick="{{ p.pick }}" style="height:34px;min-width:56px;padding:0 12px;border-radius:9px;display:grid;place-items:center;font-size:12px;cursor:pointer;background:{{ p.bg }};font-weight:{{ p.fw }}">{{ p.label }}</div></sc-for>
+</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center">
+<div style="font-size:12px;color:#444746">{{ sp.sub }}</div>
+<div style="font-size:48px;font-weight:400;letter-spacing:-.02em;line-height:1.05">{{ sp.totalF }}</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#444746"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ sp.cmpIcon }}</span>{{ sp.cmp }}</div>
+</div>
+</div>
+<div style="padding:20px 16px 24px;display:flex;flex-direction:column;gap:22px">
+<sc-if value="{{ hasBudget }}" hint-placeholder-val="{{ true }}"><div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#F0F4F9">
+<div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:500">November budget</span><span style="display:flex;gap:12px;align-items:center"><span style="color:#5E5E5E">{{ budgetF }}</span><span onClick="{{ editBudget }}" style="color:#0B57D0;font-weight:500;cursor:pointer;padding:4px 0">Edit</span></span></div>
+<div style="position:relative;padding-top:4px">
+<div style="display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:#E9EEF6"><div style="background:#0B57D0;width:{{ barSpentW }}"></div><div style="background:#E08A00;width:{{ barOverW }}"></div><div style="background:#A8C7FA;width:{{ barLeftW }}"></div></div>
+<div style="position:absolute;top:0;width:2px;height:18px;border-radius:1px;background:#1F1F1F;left:{{ budgetX }}"></div>
+</div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:{{ budInk }}"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ budIcon }}</span>{{ budLine }}</div>
+</div></sc-if>
+<sc-if value="{{ noBudget }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:#F0F4F9"><div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">savings</span><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">No budget yet</div><div style="font-size:12px;color:#444746;line-height:1.45">Set a monthly limit. We'll show what's left and warn you before you run out.</div></div></div><div onClick="{{ editBudget }}" style="height:44px;border-radius:22px;background:#0B57D0;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">add</span>Set monthly budget</div></div></sc-if>
+<sc-if value="{{ sp.hasMajor }}">
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px;font-weight:400">Major expenses</span><span onClick="{{ openMajorList }}" style="font-size:12px;font-weight:500;color:#0B57D0;min-height:44px;display:flex;align-items:center;cursor:pointer">See all</span></div>
+<sc-for list="{{ sp.majRows }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.open }}" style="display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer"><div style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;flex:none;background:{{ t.cbg }};color:{{ t.cink }}">{{ t.icon }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ t.name }}</div><div style="font-size:12px;color:#444746">{{ t.date }} · {{ t.catName }}</div></div><div style="font-size:14px;font-weight:500">{{ t.amtF }}</div></div>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:20px;font-weight:400;margin-bottom:6px">By category</div>
+<sc-for list="{{ sp.cats }}" as="c" hint-placeholder-count="6">
+<div onClick="{{ c.open }}" style="display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer">
+<div style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;flex:none;background:{{ c.bg }};color:{{ c.ink }}">{{ c.icon }}</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="display:flex;justify-content:space-between;font-size:14px;gap:8px;font-weight:500"><span style="font-weight:500">{{ c.name }}</span><span style="font-weight:500">{{ c.amtF }}</span></div>
+<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:4px;border-radius:2px;background:#EEF1F5"><div style="height:100%;border-radius:2px;background:#0B57D0;width:{{ c.pct }}"></div></div><span style="font-size:12px;color:#444746;min-width:30px;text-align:right">{{ c.pct }}</span></div>
+</div>
+</div>
+</sc-for>
+</div>
+<div onClick="{{ openList }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 8px 0 14px;border-radius:16px;border:1px solid #E3E3E3;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5E5E5E">receipt_long</span><div style="flex:1;font-size:14px;font-weight:500">{{ sp.allLabel }}</div><span style="font-family:'Material Symbols Rounded';font-size:24px;color:#5E5E5E">chevron_right</span></div>
+<div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#444746"><span style="font-family:'Material Symbols Rounded';font-size:16px">lock</span>Private to you. Never used for ads.</div>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{ is.map }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;overflow:hidden;background:#F2EFE9">
+<div style="position:absolute;left:0;right:0;top:152px;bottom:0;background:#F1EFEF">
+<img src="../assets/38541008ad0844bc.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% 0;display:block;pointer-events:none"></img>
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="6">
+<div onClick="{{ p.pick }}" style="position:absolute;height:30px;min-width:56px;justify-content:center;padding:0 12px;border-radius:6px;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:400;white-space:nowrap;cursor:pointer;box-shadow:0 2px 6px rgba(20,24,40,.22);left:{{ p.x }};top:{{ p.y }};transform:{{ p.tf }};background:{{ p.bg }};color:{{ p.ink }};border:{{ p.border }};z-index:{{ p.z }}"><sc-if value="{{ p.home }}"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#16706F;font-variation-settings:'FILL' 1;margin-left:-4px">home</span></sc-if>{{ p.label }}</div>
+</sc-for>
+</div>
+</div>
+<div style="position:relative;z-index:2;background:#fff;box-shadow:0 1px 3px rgba(20,24,40,.12);flex:none">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-family:'Material Symbols Rounded';font-size:24px">arrow_back</div><div style="flex:1;font-size:20px;font-weight:400">Transactions</div></div>
+<div style="padding:0 16px 10px"><div style="display:flex;padding:3px;border-radius:12px;background:#F0F4F9;gap:2px"><div onClick="{{ mapToList }}" style="flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">list</span>List</div><div style="flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)"><span style="font-family:'Material Symbols Rounded';font-size:20px">map</span>Map</div></div></div>
+<div style="display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><div onClick="{{ f.pick }}" style="height:32px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font-size:12px;font-weight:500;white-space:nowrap;flex:none;gap:2px;cursor:pointer;background:{{ f.bg }};border:{{ f.border }};color:{{ f.ink }}">{{ f.label }}<sc-if value="{{ f.arrow }}"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;margin-right:-4px">arrow_drop_down</span></sc-if></div></sc-for>
+</div>
+</div>
+<div style="flex:1"></div>
+<div style="position:absolute;right:6px;bottom:4px;z-index:1;font-size:8px;color:#5E5E5E;background:rgba(255,255,255,.8);padding:1px 4px;border-radius:3px">© Esri</div>
+<sc-if value="{{ noPlace }}">
+<div style="position:relative;z-index:3;background:#fff;border-radius:28px 28px 0 0;padding:8px 20px 12px;box-shadow:0 -2px 12px rgba(20,24,40,.12);flex:none">
+<div style="width:32px;height:4px;border-radius:2px;background:#C4C7C5;margin:0 auto 12px"></div>
+<div style="font-size:12px;color:#444746">{{ mapLabel }}</div>
+<div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span style="font-size:28px;font-weight:400;letter-spacing:-.01em">{{ mapTotalF }}</span><span style="font-size:14px;color:#444746;font-weight:500">{{ mapCount }}</span></div>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#444746;margin-top:4px"><span style="font-family:'Material Symbols Rounded';font-size:16px">language</span>{{ mapOff }}</div>
+<div style="height:1px;background:#EEF1F5;margin:12px 0 2px"></div>
+<sc-for list="{{ mapTop }}" as="p" hint-placeholder-count="2">
+<div onClick="{{ p.pick }}" style="display:flex;align-items:center;gap:14px;min-height:60px;cursor:pointer"><div style="width:40px;height:40px;border-radius:50%;background:{{ p.color }};color:#fff;display:grid;place-items:center;font-weight:500;flex:none">{{ p.init }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ p.name }}</div><div style="font-size:12px;color:#444746">{{ p.sub }}</div></div><div style="font-size:14px;font-weight:500">{{ p.totalF }}</div></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasPlace }}">
+<div style="position:relative;z-index:3;background:#fff;border-radius:28px 28px 0 0;padding:8px 20px 16px;box-shadow:0 -2px 12px rgba(20,24,40,.12);flex:none">
+<div style="width:32px;height:4px;border-radius:2px;background:#C4C7C5;margin:0 auto 8px"></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:{{ pv.color }};color:#fff;display:grid;place-items:center;font-weight:500;flex:none">{{ pv.init }}</div><div style="flex:1;min-width:0"><div style="font-size:20px;font-weight:400">{{ pv.name }}</div><div style="font-size:12px;color:#444746">{{ pv.sub }}</div></div><div onClick="{{ closePlace }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-right:-12px;cursor:pointer">close</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px">
+<div style="background:#F0F4F9;border-radius:12px;padding:10px 12px"><div style="font-size:20px;font-weight:400">{{ pv.totalF }}</div><div style="font-size:12px;color:#444746">this month</div></div>
+<div style="background:#F0F4F9;border-radius:12px;padding:10px 12px"><div style="font-size:20px;font-weight:400">{{ pv.visits }}</div><div style="font-size:12px;color:#444746">{{ pv.visitsLabel }}</div></div>
+<div style="background:#F0F4F9;border-radius:12px;padding:10px 12px"><div style="font-size:20px;font-weight:400">{{ pv.perF }}</div><div style="font-size:12px;color:#444746">per visit</div></div>
+</div>
+<div style="margin-top:8px">
+<sc-for list="{{ pv.pays }}" as="t" hint-placeholder-count="2">
+<div onClick="{{ t.open }}" style="display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:14px;cursor:pointer;font-weight:500"><span><span style="font-weight:500">{{ t.date }}</span><span style="color:#5E5E5E"> · {{ t.extra }}</span></span><span style="display:flex;align-items:center;gap:2px;font-weight:500">{{ t.amtF }}<span style="font-family:'Material Symbols Rounded';font-size:20px;color:#5E5E5E">chevron_right</span></span></div>
+</sc-for>
+</div>
+<div onClick="{{ directions }}" style="height:40px;border:1px solid #747775;color:#0B57D0;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:500;cursor:pointer;margin-top:8px"><span style="font-family:'Material Symbols Rounded';font-size:20px">directions</span>Directions</div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ is.addcard }}" hint-placeholder-val="{{ false }}">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;flex:none"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-family:'Material Symbols Rounded';font-size:24px">arrow_back</div><div style="flex:1;font-size:20px;font-weight:400">Add a card</div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:4px 20px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="height:180px;border-radius:18px;background:#041E49;color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;flex:none;box-shadow:0 8px 20px rgba(29,37,102,.25)">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;font-weight:500">{{ cv.bank }}</span><span style="font-size:14px;font-weight:500;font-style:italic">{{ cv.net }}</span></div>
+<div style="width:38px;height:28px;border-radius:6px;background:#C9B27A"></div>
+<div style="font:500 20px/1 'JetBrains Mono',monospace;letter-spacing:.04em;white-space:nowrap">{{ cv.num }}</div>
+<div style="display:flex;justify-content:space-between;font-size:12px;gap:8px"><span style="text-transform:uppercase;letter-spacing:.06em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ cv.name }}</span><span>{{ cv.exp }}</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:500;color:#444746">Card number</div><input value="{{ cv.numIn }}" onChange="{{ cv.setNum }}" placeholder="0000 0000 0000 0000" inputMode="numeric" style="height:52px;border:1px solid #747775;border-radius:4px;padding:0 14px;font:inherit;font-size:14px;outline:none;color:#1F1F1F;background:#fff;width:100%;min-width:0;font-weight:500"></input></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:500;color:#444746">Name on card</div><input value="{{ cv.nameIn }}" onChange="{{ cv.setName }}" placeholder="As printed on the card"  style="height:52px;border:1px solid #747775;border-radius:4px;padding:0 14px;font:inherit;font-size:14px;outline:none;color:#1F1F1F;background:#fff;width:100%;min-width:0;font-weight:500"></input></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px"><div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:500;color:#444746">Expiry</div><input value="{{ cv.expIn }}" onChange="{{ cv.setExp }}" placeholder="MM/YY" inputMode="numeric" style="height:52px;border:1px solid #747775;border-radius:4px;padding:0 14px;font:inherit;font-size:14px;outline:none;color:#1F1F1F;background:#fff;width:100%;min-width:0;font-weight:500"></input></div><div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:500;color:#444746">CVV</div><div style="height:52px;border-radius:10px;background:#F0F4F9;display:flex;align-items:center;padding:0 14px;font-size:12px;color:#444746">Not needed</div></div></div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:12px;color:#444746">
+<div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">visibility</span><span style="line-height:1.4">We only read payments made with this card.</span></div>
+<div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">lock</span><span style="line-height:1.4">We never ask for your CVV or card PIN.</span></div>
+</div>
+<div onClick="{{ cv.toggle }}" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border-radius:14px;background:#F0F4F9;cursor:pointer"><div style="width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:16px;color:#fff;flex:none;background:{{ cv.boxBg }};border:2px solid {{ cv.boxBorder }}">{{ cv.tick }}</div><div style="flex:1;font-size:14px;line-height:1.35;font-weight:500">Count card payments in my spending and budget</div></div>
+</div>
+<div style="padding:10px 20px 16px;flex:none"><div onClick="{{ cv.next }}" style="height:40px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;background:{{ cv.btnBg }};color:{{ cv.btnInk }}">Continue</div></div>
+</sc-if>
+
+<sc-if value="{{ is.cardotp }}" hint-placeholder-val="{{ false }}">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;flex:none"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;font-family:'Material Symbols Rounded';font-size:24px">arrow_back</div><div style="flex:1;font-size:20px;font-weight:400">Verify card</div></div>
+<div style="flex:1;min-height:0;padding:8px 20px 0;display:flex;flex-direction:column">
+<div style="width:56px;height:56px;border-radius:16px;background:#D3E3FD;color:#041E49;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:28px">sms</div>
+<div style="font-size:24px;font-weight:400;margin-top:16px;line-height:1.25">Enter the code from HDFC Bank</div>
+<div style="font-size:14px;color:#444746;margin-top:8px;line-height:1.5;font-weight:500">Sent to your mobile number ending 3210. It confirms this card is yours.</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:24px">
+<sc-for list="{{ otpBoxes }}" as="b" hint-placeholder-count="6"><div style="height:54px;border-radius:10px;display:grid;place-items:center;font-size:24px;font-weight:400;border:{{ b.border }}">{{ b.d }}</div></sc-for>
+</div>
+<div style="font-size:12px;color:#444746;margin-top:14px">Resend code in 0:24</div>
+<div style="flex:1"></div>
+<div onClick="{{ verifyCard }}" style="height:40px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;background:{{ otpBtnBg }};color:{{ otpBtnInk }}">Verify and add card</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);padding:10px 12px 12px;flex:none">
+<sc-for list="{{ otpKeys }}" as="k" hint-placeholder-count="12"><div onClick="{{ k.press }}" style="height:52px;display:grid;place-items:center;font-size:24px;cursor:pointer;font-family:{{ k.font }}">{{ k.txt }}</div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.cardok }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;padding:24px 20px 16px;display:flex;flex-direction:column">
+<div style="width:56px;height:56px;border-radius:50%;background:#0B57D0;color:#fff;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:32px;font-variation-settings:'wght' 600">check</div>
+<div style="font-size:24px;font-weight:400;margin-top:16px">Card added</div>
+<div style="font-size:14px;color:#444746;margin-top:4px;font-weight:500">{{ cardName }}</div>
+<div style="margin-top:20px;padding:14px;border-radius:16px;background:#F0F4F9;display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#444746">{{ cok.count }}</div><div style="font-size:28px;font-weight:400;letter-spacing:-.01em">{{ cok.sumF }}</div><div style="font-size:12px;color:#444746">Now part of your spending and budget</div></div>
+<div style="margin-top:8px">
+<sc-for list="{{ cok.rows }}" as="t" hint-placeholder-count="6"><div onClick="{{ t.open }}" style="display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer"><div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;flex:none;background:{{ t.cbg }};color:{{ t.cink }}">{{ t.icon }}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500">{{ t.name }}</div><div style="font-size:12px;color:#444746">{{ t.date }} · {{ t.catName }}</div></div><div style="font-size:14px;font-weight:500">{{ t.amtF }}</div></div></sc-for>
+</div>
+<div style="font-size:12px;color:#444746;line-height:1.45;margin-top:4px">Sorted by shop name. Tap any payment to change its category.</div>
+</div>
+<div style="display:flex;gap:10px;padding:10px 20px 16px;flex:none">
+<div onClick="{{ goHub }}" style="flex:1;height:40px;border:1px solid #747775;color:#0B57D0;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Done</div>
+<div onClick="{{ seeSpend }}" style="flex:1;height:40px;background:#0B57D0;color:#fff;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">See spending</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.txn }}" hint-placeholder-val="{{ false }}">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;flex:none"><div onClick="{{ tx.backFn }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">arrow_back</span></div><div style="display:flex"><div style="width:40px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">error</span></div><div style="width:40px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">more_vert</span></div></div></div>
+<div style="flex:1;min-height:0;overflow-y:auto;padding:0 20px 24px;display:flex;flex-direction:column;align-items:center;text-align:center"><div style="flex:none;width:100%;display:flex;flex-direction:column;align-items:center">
+<sc-if value="{{ tx.justPaid }}" hint-placeholder-val="{{ false }}"><div style="width:46px;height:46px;border-radius:50%;background:#0B57D0;color:#fff;display:grid;place-items:center;flex:none;margin-top:2px"><span style="font-family:'Material Symbols Rounded';line-height:1;font-size:28px;font-variation-settings:'wght' 600">check</span></div></sc-if>
+<sc-if value="{{ tx.notJustPaid }}" hint-placeholder-val="{{ true }}"><div style="width:46px;height:46px;border-radius:50%;background:{{ tx.color }};color:#fff;display:grid;place-items:center;font-size:20px;font-weight:400;flex:none;margin-top:2px">{{ tx.init }}</div></sc-if>
+<div style="font-size:12px;font-weight:500;color:#1F1F1F;margin-top:9px;line-height:20px">To {{ tx.name }}</div>
+<div style="font-size:12px;font-weight:500;color:#444746;line-height:16px">{{ tx.upi }}</div>
+<div style="display:flex;align-items:baseline;gap:1px;margin-top:8px;color:#1F1F1F"><span style="font-size:36px;font-weight:400;line-height:1">₹</span><span style="font-size:52px;font-weight:400;letter-spacing:-.01em;line-height:60px">{{ tx.amtNum }}</span></div>
+<sc-if value="{{ tx.notJustPaid }}" hint-placeholder-val="{{ true }}"><div style="height:32px;padding:0 22px;border-radius:16px;background:#0B57D0;color:#fff;display:flex;align-items:center;justify-content:center;line-height:1;font-size:12px;font-weight:400;margin-top:20px">Pay again</div></sc-if>
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor;color:#1F1F1F;margin-top:24px"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#1E8E3E;font-variation-settings:'FILL' 1">check_circle</span>Completed</div>
+<div style="width:212px;height:1px;background:#C4C7C5;margin-top:8px"></div>
+<div style="font-size:12px;font-weight:500;-webkit-text-stroke:.3px currentColor;color:#1F1F1F;margin-top:13px">{{ tx.full }}</div>
+<div onClick="{{ openCat }}" style="flex:none;width:100%;margin-top:26px;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 6px 0 14px;border-radius:12px;border:1px solid #C7C7C7;cursor:pointer;text-align:left">
+<div style="width:40px;height:30px;border-radius:6px;display:grid;place-items:center;flex:none;font-family:'Material Symbols Rounded';font-size:20px;background:{{ tx.cbg }};color:{{ tx.cink }}">{{ tx.icon }}</div>
+<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:#1F1F1F;line-height:20px">{{ tx.catName }}</div><div style="font-size:12px;color:#444746;line-height:16px">{{ tx.catSub }}</div></div>
+<span style="font-size:12px;font-weight:500;color:#0B57D0;padding:12px 8px">{{ tx.changeLabel }}</span>
+</div>
+<sc-if value="{{ tx.hasPlace }}">
+<div onClick="{{ tx.openPlace }}" style="flex:none;width:100%;margin-top:8px;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 6px 0 14px;border-radius:12px;border:1px solid #C7C7C7;cursor:pointer;text-align:left">
+<div style="width:40px;height:30px;border-radius:6px;display:grid;place-items:center;flex:none;background:#D3E3FD;color:#0B57D0"><span style="font-family:'Material Symbols Rounded';line-height:1;font-size:20px;font-variation-settings:'FILL' 1">location_on</span></div>
+<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:500;color:#1F1F1F;line-height:20px">{{ tx.placeName }}</div><div style="font-size:12px;color:#444746;line-height:16px">Where you paid · rough area</div></div>
+<span style="font-size:12px;font-weight:500;color:#0B57D0;padding:12px 8px">Map</span>
+</div>
+</sc-if>
+<div style="flex:none;width:100%;margin-top:8px;border:1px solid #C7C7C7;border-radius:12px;text-align:left;overflow:hidden">
+<div onClick="{{ toggleBank }}" style="display:flex;align-items:center;gap:14px;min-height:53px;padding:0 14px;cursor:pointer"><div style="width:40px;height:30px;border-radius:6px;border:1px solid #C7C7C7;display:grid;place-items:center;flex:none;background:#fff"><sc-if value="{{ tx.isKotak }}" hint-placeholder-val="{{ false }}"><img src="../assets/e0b4ae459387c8a1.png" alt="" style="width:26px;height:22px;object-fit:contain;display:block"></img></sc-if><sc-if value="{{ tx.isHdfc }}" hint-placeholder-val="{{ false }}"><img src="../assets/553f20e9d43781c0.png" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;display:block"></img></sc-if><sc-if value="{{ tx.isUpi }}" hint-placeholder-val="{{ false }}"><img src="assets/upi-color.png" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;display:block"></img></sc-if></div><div style="flex:1;min-width:0;font-size:12px;font-weight:500;color:#1F1F1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ tx.payFrom }}</div><span style="font-family:'Material Symbols Rounded';line-height:1;font-size:24px;color:#1F1F1F;transition:transform .2s;transform:rotate({{ bankRot }})">expand_more</span></div>
+<sc-if value="{{ bankOpen }}" hint-placeholder-val="{{ false }}"><div style="border-top:1px solid #C7C7C7;padding:16px 14px;display:flex;flex-direction:column;gap:12px;font-size:12px;line-height:20px;color:#1F1F1F">
+<div><div style="font-weight:500">{{ tx.refLabel }}</div><div style="color:#444746">{{ tx.ref }}</div></div>
+<div><div style="font-weight:500">To: {{ tx.upper }}</div><div style="color:#444746">{{ tx.upi }} on Google Pay</div></div>
+<div><div style="font-weight:500">From: RAHUL KULKARNI ({{ tx.bankShort }})</div><div style="color:#444746">rahul.k@okaxis on Google Pay</div></div>
+<div><div style="font-weight:500">Google transaction ID</div><div style="color:#444746">CICAgKjX4pLzPA</div></div>
+</div></sc-if>
+</div>
+</div>
+</div>
+<div style="flex:none;display:flex;justify-content:center;gap:8px;padding:12px 12px 16px;background:#fff;box-shadow:0 -1px 4px rgba(0,0,0,.06)">
+<div style="height:32px;border:1px solid #C7C7C7;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;color:#1F1F1F;white-space:nowrap;padding:0 10px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">help</span>Having issues?</div>
+<div style="height:32px;border:1px solid #C7C7C7;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;color:#1F1F1F;white-space:nowrap;padding:0 10px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">share</span>Share</div>
+<div style="height:32px;border:1px solid #C7C7C7;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:500;color:#1F1F1F;white-space:nowrap;padding:0 10px"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#0B57D0">group_add</span>Split expense</div>
+</div>
+</sc-if>
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column;background:#fff">
+<div style="flex:1;min-height:0;overflow-y:auto;padding-bottom:24px">
+<div style="background:#CBE8FB;height:190px;padding:8px 16px 0;box-sizing:border-box;position:relative;overflow:hidden"><img src="../assets/615a67a6803f9c88.jpg" alt="" style="position:absolute;left:0;top:-70px;width:100%;display:block"><div style="position:relative;z-index:1">
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:40px;border-radius:20px;background:#F0F4F9;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;color:#5E5E5E;box-shadow:0 2px 4px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.08);white-space:nowrap;overflow:hidden;min-width:0;font-weight:500"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:20px;height:20px;color:#1F1F1F;flex:none">search</span><span style="overflow:hidden;text-overflow:ellipsis">Pay by name or phone number</span></div><div style="width:36px;height:36px;border-radius:50%;background:#6B4F3A;color:#fff;display:grid;place-items:center;font-weight:500;font-size:12px;flex:none">R</div></div></div>
+</div>
+<div style="padding:16px 12px 0;display:flex;flex-direction:column;gap:18px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px"><div onClick="{{ openScan }}" style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer"><div style="width:56px;height:56px;border-radius:14px;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;">qr_code_scanner</span></div><div style="font-size:12px;font-weight:500;line-height:1.3;color:#1F1F1F;-webkit-text-stroke:.3px #1F1F1F">Scan any<br>QR code</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer"><div style="width:56px;height:56px;border-radius:14px;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="position:relative;width:24px;height:24px;border-radius:5px;border:2px solid #0B57D0;display:grid;place-items:center;box-sizing:border-box"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;font-variation-settings:'wght' 500">currency_rupee</span><span style="position:absolute;top:-6px;right:-6px;width:12px;height:12px;background:#D3E3FD;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:12px;line-height:1;font-variation-settings:'wght' 600">north</span></span></span></div><div style="font-size:12px;font-weight:500;line-height:1.3;color:#1F1F1F;-webkit-text-stroke:.3px #1F1F1F">Pay<br>anyone</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer"><div style="width:56px;height:56px;border-radius:14px;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;">account_balance</span></div><div style="font-size:12px;font-weight:500;line-height:1.3;color:#1F1F1F;-webkit-text-stroke:.3px #1F1F1F">Bank<br>transfer</div></div><div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer"><div style="width:56px;height:56px;border-radius:14px;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:28px;line-height:1;font-variation-settings:'wght' 400">charging_station</span></div><div style="font-size:12px;font-weight:500;line-height:1.3;color:#1F1F1F;-webkit-text-stroke:.3px #1F1F1F">Mobile<br>recharge</div></div></div>
+<div style="display:flex;gap:10px;overflow-x:auto;margin:0 -12px;padding:0 12px"><div style="flex:none;height:44px;padding:0 20px 0 7px;border-radius:22px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap"><span style="width:28px;height:28px;border-radius:50%;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;">account_balance</span></span><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:10px;color:#444746">Bank balance</span><span style="font-size:10px;color:#1F1F1F;font-weight:500;-webkit-text-stroke:.25px #1F1F1F">Check</span></span></div><div onClick="{{ openList }}" style="flex:none;height:44px;padding:0 20px 0 7px;border-radius:22px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap"><span style="width:28px;height:28px;border-radius:50%;background:#E6F4EA;color:#137333;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;">history</span></span><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:10px;color:#444746">Transactions</span><span style="font-size:10px;color:#1F1F1F;font-weight:500;-webkit-text-stroke:.25px #1F1F1F">See all</span></span></div><div style="flex:none;height:44px;padding:0 20px 0 7px;border-radius:22px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:10px;cursor:pointer;white-space:nowrap"><span style="width:28px;height:28px;border-radius:50%;background:#D3E3FD;color:#0B57D0;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1;">rocket_launch</span></span><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-size:10px;color:#444746">UPI Lite</span><span style="font-size:10px;color:#1F1F1F;font-weight:500;-webkit-text-stroke:.25px #1F1F1F">Activate</span></span></div></div>
+<div style="display:flex;flex-direction:column;gap:18px;padding:0 4px"><div style="font-size:20px;color:#1F1F1F">Send money</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px;column-gap:4px">
+<sc-for list="{{ payees }}" as="q" hint-placeholder-count="7"><div onClick="{{ q.pay }}" style="display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;text-align:center"><div style="width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;background:{{ q.color }};position:relative">{{ q.init }}<span style="position:absolute;top:0;right:0;width:12px;height:12px;border-radius:50%;background:#0B57D0;border:2px solid #fff;opacity:{{ q.dot }}"></span></div><div style="font-size:12px;line-height:1.3;color:#1F1F1F;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:80px;font-weight:500">{{ q.short }}</div></div></sc-for>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid #C4C7C5;color:#0B57D0;box-sizing:border-box"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:24px;width:24px;height:24px;display:block;overflow:hidden">expand_more</span></div><div style="font-size:12px;line-height:1.3;font-weight:500">More</div></div>
+</div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 4px 0"><span style="font-size:20px;color:#1F1F1F">Bills &amp; recharges</span><span style="display:flex;align-items:center;gap:2px;font-size:12px;font-weight:500;color:#0B57D0">Manage<span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">chevron_right</span></span></div>
+</div>
+</div>
+<div onClick="{{ openScan }}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:12px;height:48px;padding:0 22px 0 18px;border-radius:16px;background:#D3E3FD;color:#041E49;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2),0 4px 8px rgba(0,0,0,.12)"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">qr_code_scanner</span>Scan QR</div>
+</div>
+<div style="flex:none;height:60px;background:#F0F4F9;display:grid;grid-template-columns:repeat(4,1fr);align-items:center">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:500"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:#C2E7FF"><span style="font-family:'Material Symbols Rounded';color:#004A77;font-size:20px;line-height:1;font-variation-settings:'FILL' 1">home</span></span>Home</div><div onClick="{{ goMoney }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:400"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:transparent"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">currency_rupee_circle</span></span>Money</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;cursor:pointer;color:#1F1F1F;font-weight:400"><span style="height:28px;width:52px;border-radius:14px;display:grid;place-items:center;background:transparent"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">shopping_bag</span></span>Discover</div><div style="display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500"><span style="height:32px;display:grid;place-items:center"><span style="width:26px;height:26px;border-radius:50%;background:#6A3DB0;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:500">R</span></span>You</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.scan }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;background:linear-gradient(180deg,#2A2C33 0%,#17181C 60%,#0E0F12 100%);color:#fff;display:flex;flex-direction:column">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;flex:none"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">close</span></div><div style="display:flex"><span style="width:44px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">flashlight_on</span></span><span style="width:44px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">qr_code</span></span><span style="width:44px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">more_vert</span></span></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">
+<div onClick="{{ scanned }}" style="width:260px;height:260px;position:relative;cursor:pointer;display:grid;place-items:center">
+<div style="position:absolute;left:0;top:0;width:48px;height:48px;border-left:4px solid #EA4335;border-top:4px solid #EA4335;border-radius:20px 0 0 0"></div><div style="position:absolute;right:0;top:0;width:48px;height:48px;border-right:4px solid #FBBC04;border-top:4px solid #FBBC04;border-radius:0 20px 0 0"></div><div style="position:absolute;left:0;bottom:0;width:48px;height:48px;border-left:4px solid #4285F4;border-bottom:4px solid #4285F4;border-radius:0 0 0 20px"></div><div style="position:absolute;right:0;bottom:0;width:48px;height:48px;border-right:4px solid #34A853;border-bottom:4px solid #34A853;border-radius:0 0 20px 0"></div>
+<div style="width:150px;padding:12px 12px 10px;border-radius:8px;background:#F5F3EE;color:#1F1F1F;display:flex;flex-direction:column;align-items:center;gap:6px;transform:rotate(-4deg);box-shadow:0 6px 18px rgba(0,0,0,.4)"><div style="font-size:12px;font-weight:500">SARA FOODS</div><span style="font-family:'Material Symbols Rounded';font-size:112px;line-height:1;">qr_code_2</span><div style="font-size:8px;color:#5E5E5E">Scan with any UPI app</div></div>
+</div>
+<div style="height:36px;padding:0 14px;border-radius:18px;background:#fff;color:#1F1F1F;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">image</span>Upload from gallery</div>
+<div style="font-size:12px;color:#A9ACB6">Tap the QR to scan it</div>
+</div>
+<div style="padding:10px 16px 22px;text-align:center;background:#2B2D35;border-radius:24px 24px 0 0;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:32px;height:4px;border-radius:2px;background:#5E5E5E;margin-bottom:8px"></div><div style="font-size:14px;font-weight:500">Scan any QR code to pay</div><div style="font-size:12px;color:#C4C7C5">Works with every UPI app</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.amtArea }}" hint-placeholder-val="{{ false }}">
+<div style="height:56px;padding:0 4px;display:flex;align-items:center;justify-content:space-between;flex:none;color:#444746"><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">close</span></div><div style="display:flex"><span style="width:44px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">report</span></span><span style="width:40px;height:48px;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">more_vert</span></span></div></div>
+<div onClick="{{ editAmt }}" style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:24px 20px 0;text-align:center">
+<div style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;flex:none;background:{{ pay.color }}">{{ pay.init }}</div>
+<div style="font-size:14px;font-weight:500;margin-top:12px;color:#1F1F1F">Paying {{ pay.upper }}</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#1F1F1F;margin-top:4px"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#1F3A2E;font-variation-settings:'FILL' 1">verified_user</span>Banking name: {{ pay.upper }}</div>
+<div style="font-size:12px;font-weight:500;color:#1F1F1F;margin-top:12px">UPI ID: {{ pay.upi }}</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:22px;color:{{ pay.amtInk }}"><span style="font-size:28px">₹</span><span style="font-size:52px;line-height:1">{{ pay.amtShow }}</span><span style="width:1.5px;height:40px;background:#1F1F1F;opacity:{{ pay.cursor }}"></span></div>
+<div style="height:32px;padding:0 20px;border-radius:16px;background:#ECECEF;display:grid;place-items:center;font-size:12px;font-weight:500;color:#1F1F1F;margin-top:20px">Add note</div>
+<div onClick="{{ openPayCat }}" style="display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border-radius:18px;cursor:pointer;background:#fff;flex:none;width:max-content;white-space:nowrap;margin-top:10px;border:{{ pay.chipBorder }}"><div style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:{{ pay.cbg }};color:{{ pay.cink }}"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;">{{ pay.icon }}</span></div><span style="font-size:12px;font-weight:500;color:{{ pay.chipInk }}">{{ pay.catName }}</span><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#5E5E5E">expand_more</span></div>
+<div style="font-size:12px;color:#444746;margin-top:6px">{{ pay.catHint }}</div>
+</div>
+<sc-if value="{{ is.amount }}">
+<div style="display:flex;justify-content:flex-end;padding:0 14px 12px;flex:none"><div onClick="{{ pay.next }}" style="width:48px;height:48px;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:#fff;background:{{ pay.btnBg }};box-shadow:0 2px 4px rgba(0,0,0,.2)"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">arrow_forward</span></div></div>
+<div style="background:#F3F3F6;flex:none;padding:0 4px 8px">
+<div style="height:42px;display:flex;align-items:center;justify-content:space-around;color:#3C3C3C"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-variation-settings:'FILL' 1">apps</span><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">content_paste</span><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;">g_translate</span><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-variation-settings:'FILL' 1">settings</span><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#9A9A9A">mic_off</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);row-gap:2px">
+<sc-for list="{{ amtKeys }}" as="k" hint-placeholder-count="16"><div onClick="{{ k.press }}" style="height:46px;display:grid;place-items:center;cursor:pointer;color:#1F1F1F" style-active="background:#E3E3E8"><span style="height:30px;padding:0 {{ k.pad }};border-radius:15px;display:grid;place-items:center;background:{{ k.bg }};color:{{ k.ink }};font-family:{{ k.font }};font-size:{{ k.size }}">{{ k.txt }}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ is.confirm }}">
+<div style="flex:none;border-radius:24px 24px 0 0;background:#fff;border-top:1px solid #E3E3E8;box-shadow:0 -4px 16px rgba(0,0,0,.05);padding:18px 16px 10px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:14px;color:#1F1F1F;font-weight:500">Select payment method</div>
+<div style="display:flex;align-items:center;gap:14px;min-height:56px"><div style="width:44px;height:36px;border-radius:8px;border:1px solid #DADCE0;display:grid;place-items:center;flex:none"><img src="../assets/e1032d4b1cec183a.png" alt="" style="width:26px;height:26px;border-radius:50%;display:block;object-fit:cover"></img></div><div style="flex:1"><div style="font-size:14px;color:#1F1F1F;font-weight:500">Kotak Mahindra Bank 6850</div><div style="font-size:12px;color:#444746;margin-top:2px">Balance: <span style="color:#0B57D0;font-weight:500">Check now</span></div></div><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;color:#5E5E5E">expand_more</span></div>
+<div onClick="{{ toPin }}" style="height:44px;border-radius:22px;background:#0B57D0;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap"><span>Pay ₹{{ pay.amtShow }}</span></div>
+<div style="display:flex;justify-content:center;padding-top:4px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#1F1F1F"><span style="font-size:8px;letter-spacing:.08em;font-weight:500">POWERED BY</span><img src="../assets/1e116059fc8c970d.png" alt="UPI" style="height:18px;display:block"></img></div></div>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ is.pin }}" hint-placeholder-val="{{ false }}">
+<div style="background:#fff;flex:1;min-height:0;display:flex;flex-direction:column">
+<div style="height:60px;padding:0 4px 0 16px;display:flex;align-items:center;justify-content:space-between;flex:none"><div style="display:flex;flex-direction:column;gap:3px"><img src="../assets/1f358833de045cfe.png" alt="UPI" style="height:22px;display:block;align-self:flex-start"></img><div style="font-size:12px;color:#444746">Kotak Mahindra Bank</div></div><div onClick="{{ back }}" style="width:48px;height:48px;display:grid;place-items:center;cursor:pointer;color:#5E5E5E"><span style="font-family:'Material Symbols Rounded';font-size:24px;line-height:1;">close</span></div></div>
+<div style="margin:0 12px;padding:10px 12px;border-radius:6px;background:#F3EAD3;display:flex;justify-content:space-between;align-items:center;flex:none"><div><div style="font-size:14px;color:#1F1F1F;font-weight:500">Pay ₹{{ pay.amtFixed }}</div><div style="font-size:12px;color:#3C3C3C;margin-top:2px">To {{ pay.upper }}</div></div><div style="display:flex;align-items:center;gap:3px;color:#3C3C3C"><span style="font-size:14px;font-weight:500">₹</span><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;">arrow_forward</span><span style="width:20px;height:20px;border-radius:5px;background:#4A7BE0;color:#fff;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;font-variation-settings:'FILL' 1">person</span></span></div></div>
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-bottom:40px">
+<div style="font-size:12px;font-weight:500;color:#1F1F1F">Enter your PIN</div>
+<div style="display:flex;gap:14px"><sc-for list="{{ pinDots }}" as="d" hint-placeholder-count="6"><div style="width:15px;height:15px;border-radius:50%;border:1.5px solid {{ d.border }};background:{{ d.bg }}"></div></sc-for></div>
+</div>
+<div style="font-size:12px;color:#444746;padding:0 16px 10px;display:flex;align-items:center;justify-content:center;gap:4px;flex:none"><span style="font-family:'Material Symbols Rounded';font-size:12px;line-height:1;color:#E8862A">info</span>Never enter your UPI PIN to receive money</div>
+<div style="padding:0 10px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:none">
+<sc-for list="{{ pinKeys }}" as="k" hint-placeholder-count="12"><div onClick="{{ k.press }}" style="height:40px;border-radius:20px;display:grid;place-items:center;cursor:pointer;background:{{ k.bg }};color:{{ k.ink }};font-weight:{{ k.fw }}" style-active="filter:brightness(.93)"><span style="font-family:{{ k.font }};font-size:{{ k.size }}">{{ k.txt }}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.done }}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:32px 16px 16px;text-align:center">
+<div style="width:56px;height:56px;border-radius:50%;background:#0B57D0;color:#fff;display:grid;place-items:center;flex:none"><span style="font-family:'Material Symbols Rounded';font-size:32px;line-height:1;font-variation-settings:'wght' 600">check</span></div>
+<div style="display:flex;align-items:baseline;gap:2px;margin-top:16px;color:#1F1F1F"><span style="font-size:24px">₹</span><span style="font-size:32px;font-weight:300">{{ tx.amtNum }}</span></div>
+<div style="font-size:12px;color:#3C3C3C;margin-top:18px">Paid to</div>
+<div style="font-size:20px;margin-top:4px;color:#1F1F1F">{{ tx.upper }}</div>
+<div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#1F1F1F;margin-top:6px"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#1F3A2E;font-variation-settings:'FILL' 1">verified_user</span>Banking name: {{ tx.upper }}</div>
+<div style="font-size:12px;color:#1F1F1F;margin-top:6px">{{ tx.doneDate }}</div>
+<div style="margin-top:26px"><div style="display:flex;flex-direction:column;align-items:center;gap:3px;color:#1F1F1F"><span style="font-size:8px;letter-spacing:.08em;font-weight:500">POWERED BY</span><img src="../assets/1e116059fc8c970d.png" alt="UPI" style="height:18px;display:block"></img></div></div>
+<div style="display:flex;gap:8px;margin-top:26px"><div style="height:32px;padding:0 10px;border-radius:8px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:8px;font-size:12px;color:#1F1F1F;white-space:nowrap;flex:none"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#0B57D0">share</span>Share screenshot</div><div onClick="{{ seeDetails }}" style="height:32px;padding:0 10px;border-radius:8px;border:1px solid #C4C7C5;display:flex;align-items:center;gap:8px;font-size:12px;color:#1F1F1F;white-space:nowrap;flex:none;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:16px;line-height:1;color:#0B57D0">format_indent_increase</span>See details</div></div>
+<div onClick="{{ openCat }}" style="width:100%;margin-top:26px;display:flex;align-items:center;gap:12px;padding:16px;border-radius:14px;background:linear-gradient(90deg,#F7F8FC 0%,#EEF2FB 100%);cursor:pointer;text-align:left">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><div style="font-size:14px;font-weight:500;color:#1F1F1F">{{ tx.doneTitle }}</div><div style="font-size:12px;color:#3C3C3C;line-height:1.4">{{ tx.doneSub }}</div><div style="font-size:12px;font-weight:500;color:#0B57D0;margin-top:10px">{{ tx.doneLink }}</div></div>
+<div style="width:72px;height:72px;border-radius:50%;display:grid;place-items:center;flex:none;background:{{ tx.cbg }};color:{{ tx.cink }}"><span style="font-family:'Material Symbols Rounded';font-size:32px;line-height:1;">{{ tx.icon }}</span></div>
+</div>
+</div>
+<div style="padding:10px 16px 14px;flex:none"><div onClick="{{ goHome }}" style="height:36px;border-radius:18px;border:1px solid #9AA0A6;color:#0B57D0;display:grid;place-items:center;font-size:12px;font-weight:500;cursor:pointer">Done</div></div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{ anySheet }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:10;background:rgba(27,28,33,.45)"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;z-index:11;background:#fff;border-radius:28px 28px 0 0;padding:8px 20px 20px;display:flex;flex-direction:column;max-height:90%;overflow-y:auto">
+<div style="width:32px;height:4px;border-radius:2px;background:#C4C7C5;margin:0 auto 8px;flex:none"></div>
+<sc-if value="{{ sh.loc }}">
+<div style="width:56px;height:56px;border-radius:16px;background:#D3E3FD;color:#041E49;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:32px;font-variation-settings:'FILL' 1;margin-top:8px">location_on</div>
+<div style="font-size:24px;font-weight:400;margin-top:16px;line-height:1.25">See where your money went</div>
+<div style="font-size:14px;color:#444746;margin-top:8px;line-height:1.5;font-weight:500">When you pay at a shop, we save the rough area. Later, find a payment by place, even if you forgot the date.</div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:18px;font-size:14px;font-weight:500">
+<div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0B57D0">smartphone</span><span style="line-height:1.4">Stays on this phone. Not shared with shops.</span></div>
+<div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0B57D0">block</span><span style="line-height:1.4">Never used for ads. Saved only when you pay.</span></div>
+<div style="display:flex;gap:12px"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0B57D0">history</span><span style="line-height:1.4">Past payments to shops with a known address appear right away.</span></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:24px">
+<div onClick="{{ closeSheet }}" style="flex:1;height:40px;border:1px solid #747775;color:#0B57D0;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Not now</div>
+<div onClick="{{ allowLoc }}" style="flex:1;height:40px;background:#0B57D0;color:#fff;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Turn on</div>
+</div>
+</sc-if>
+<sc-if value="{{ sh.newcat }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px"><div style="display:flex;align-items:center;gap:4px"><span onClick="{{ backToCat }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-left:-12px;cursor:pointer">arrow_back</span><span style="font-size:14px;font-weight:500">New category</span></div><span onClick="{{ closeSheet }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-right:-12px;cursor:pointer">close</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-size:12px;font-weight:500;color:#0842A0">Name</div><input value="{{ nc.name }}" onChange="{{ nc.setName }}" placeholder="e.g. Pet care" maxlength="20" style="height:52px;border:2px solid #0B57D0;border-radius:4px;padding:0 14px;font:inherit;font-size:14px;outline:none;color:#1F1F1F;background:#fff;font-weight:500"></input></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:12px;font-weight:500;color:#444746">Colour</div><div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{ nc.colors }}" as="k" hint-placeholder-count="6"><div onClick="{{ k.pick }}" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:{{ k.ink }};box-shadow:{{ k.ring }}"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1">{{ k.tick }}</span></div></sc-for>
+</div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F0F4F9"><div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;flex:none;background:{{ nc.bg }};color:{{ nc.ink }}">{{ nc.icon }}</div><div style="font-size:14px;color:#444746;font-weight:500">{{ nc.preview }}</div></div>
+<div onClick="{{ nc.save }}" style="height:40px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;background:{{ nc.btnBg }};color:{{ nc.btnInk }}">Create and select</div>
+</div>
+</sc-if>
+<sc-if value="{{ sh.budget }}">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px"><span style="font-size:14px;color:#1F1F1F;font-weight:500">{{ bud.title }}</span><span onClick="{{ closeSheet }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-right:-12px;cursor:pointer">close</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px">
+<div style="display:flex;align-items:baseline;justify-content:center;gap:4px;border-bottom:2px solid #0B57D0;padding:0 8px 4px;max-width:220px"><span style="font-size:28px;color:#444746">₹</span><input value="{{ bud.val }}" onChange="{{ bud.set }}" inputMode="numeric" placeholder="0" style="border:0;outline:none;font:inherit;font-size:40px;width:170px;min-width:0;background:transparent;color:#1F1F1F;padding:0;text-align:center"></input></div>
+<div style="font-size:12px;color:#444746;text-align:center">{{ bud.hint }}</div>
+</div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><sc-for list="{{ bud.sugs }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.pick }}" style="height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:12px;font-weight:500;cursor:pointer;background:{{ c.bg }};border:{{ c.border }};color:{{ c.ink }}">{{ c.label }}</div></sc-for></div>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:22px;padding:14px;border-radius:16px;background:#F5F7FB">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:14px;color:#1F1F1F;font-weight:500">Warn me at</span><div style="display:flex;padding:3px;border-radius:18px;background:#E9EEF6;gap:2px"><sc-for list="{{ bud.alerts }}" as="p" hint-placeholder-count="3"><div onClick="{{ p.pick }}" style="height:30px;min-width:48px;padding:0 10px;border-radius:15px;display:grid;place-items:center;font-size:12px;font-weight:500;cursor:pointer;background:{{ p.bg }};color:{{ p.ink }};box-shadow:{{ p.sh }}">{{ p.label }}</div></sc-for></div></div>
+<sc-if value="{{ bud.editing }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span style="font-size:14px;color:#1F1F1F;font-weight:500">Starts</span><div style="display:flex;padding:3px;border-radius:18px;background:#E9EEF6;gap:2px"><sc-for list="{{ bud.froms }}" as="p" hint-placeholder-count="2"><div onClick="{{ p.pick }}" style="height:30px;padding:0 12px;border-radius:15px;display:grid;place-items:center;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;background:{{ p.bg }};color:{{ p.ink }};box-shadow:{{ p.sh }}">{{ p.label }}</div></sc-for></div></div></sc-if>
+</div>
+<div style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:12px;line-height:1.4;color:{{ bud.pInk }}"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1.1">{{ bud.pIcon }}</span><span>{{ bud.preview }}</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;margin-top:16px"><div onClick="{{ bud.save }}" style="height:44px;border-radius:22px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;background:{{ bud.btnBg }};color:{{ bud.btnInk }}">{{ bud.btn }}</div><div onClick="{{ bud.alt }}" style="height:44px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;color:{{ bud.altInk }}">{{ bud.altLabel }}</div></div>
+</sc-if>
+<sc-if value="{{ sh.pm }}">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px"><span style="font-size:14px;color:#1F1F1F;font-weight:500">Payment method</span><span onClick="{{ closeSheet }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-right:-12px;cursor:pointer">close</span></div>
+<div style="display:flex;align-items:center;gap:4px;font-size:12px;color:#444746;margin-bottom:4px"><img src="../assets/1e116059fc8c970d.png" alt="UPI" style="height:11px;display:block"></img>and card payment methods</div>
+<sc-for list="{{ pm.rows }}" as="r" hint-placeholder-count="2"><div onClick="{{ r.toggle }}" style="display:flex;align-items:center;gap:14px;min-height:56px;cursor:pointer"><sc-if value="{{ r.isKotak }}" hint-placeholder-val="{{ false }}"><img src="../assets/e0b4ae459387c8a1.png" alt="" style="width:24px;height:20px;display:block;object-fit:contain;flex:none"></img></sc-if><sc-if value="{{ r.isHdfc }}" hint-placeholder-val="{{ false }}"><img src="../assets/553f20e9d43781c0.png" alt="" style="width:32px;height:32px;border-radius:6px;border:1px solid #E3E3E3;background:#fff;display:block;object-fit:contain;flex:none"></img></sc-if><sc-if value="{{ r.isUpi }}" hint-placeholder-val="{{ false }}"><img src="assets/upi-color.png" alt="" style="width:32px;height:32px;border-radius:6px;border:1px solid #E3E3E3;background:#fff;display:block;object-fit:contain;flex:none"></img></sc-if><div style="flex:1;min-width:0;font-size:14px;color:#1F1F1F;font-weight:500">{{ r.name }}</div><div style="width:18px;height:18px;border-radius:3px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:16px;color:#fff;flex:none;background:{{ r.boxBg }};border:2px solid {{ r.boxBorder }}">{{ r.tick }}</div></div></sc-for>
+<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><div onClick="{{ pm.apply }}" style="height:40px;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer;background:{{ pm.btnBg }};color:{{ pm.btnInk }}">Apply</div><div onClick="{{ pm.clear }}" style="height:40px;border-radius:20px;border:1px solid #747775;color:#0B57D0;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Clear all</div></div>
+</sc-if>
+<sc-if value="{{ sh.cat }}">
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px"><span style="font-size:14px;font-weight:500">{{ catTitle }}</span><span onClick="{{ closeSheet }}" style="width:48px;height:48px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:24px;margin-right:-12px;cursor:pointer">close</span></div>
+<div style="font-size:12px;color:#444746;margin-bottom:6px">{{ catHead }}</div>
+<sc-for list="{{ catRows }}" as="c" hint-placeholder-count="6">
+<div onClick="{{ c.pick }}" style="display:flex;align-items:center;gap:14px;min-height:50px;cursor:pointer">
+<div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;background:{{ c.bg }};color:{{ c.ink }}">{{ c.icon }}</div>
+<div style="flex:1;font-size:14px;font-weight:500">{{ c.name }}</div>
+<div style="width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:2px solid {{ c.ring }}"><div style="width:10px;height:10px;border-radius:50%;background:{{ c.dot }}"></div></div>
+</div>
+</sc-for>
+<div onClick="{{ openNewCat }}" style="display:flex;align-items:center;gap:14px;min-height:52px;color:#0B57D0;cursor:pointer"><div style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:20px;border:1.5px dashed #0B57D0">add</div><div style="font-size:14px;font-weight:500">New category</div></div>
+<div onClick="{{ toggleAlways }}" style="display:flex;align-items:center;gap:12px;min-height:56px;margin-top:6px;padding:0 14px;border-radius:14px;background:#F0F4F9;cursor:pointer">
+<div style="width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-size:16px;color:#fff;background:{{ boxBg }};border:2px solid {{ boxBorder }}">{{ tick }}</div>
+<div style="flex:1;font-size:14px;font-weight:500">Always use this for {{ catFor }}</div>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px">
+<div onClick="{{ closeSheet }}" style="flex:1;height:40px;border:1px solid #747775;color:#0B57D0;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Cancel</div>
+<div onClick="{{ saveCat }}" style="flex:1;height:40px;background:#0B57D0;color:#fff;border-radius:20px;display:grid;place-items:center;font-size:14px;font-weight:500;cursor:pointer">Save</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:12px;right:12px;bottom:16px;z-index:30;background:#2B2D35;color:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:500"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#8FE0B4;font-variation-settings:'FILL' 1">check_circle</span><span style="flex:1">{{ toastMsg }}</span></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  K = (() => {
+    const C = [['food','Food & dining','restaurant','#FDEBDC','#A04F12'],['groceries','Groceries','local_grocery_store','#E3F2E6','#2F6B3A'],['shopping','Shopping','shopping_bag','#EEE6FA','#6A3DB0'],['travel','Travel','flight','#E3EEFB','#1F5FA8'],['health','Health','medical_services','#FBE6EE','#A8325C'],['bills','Bills & recharges','receipt_long','#DDF2F2','#16706F'],['fuel','Fuel & transport','local_gas_station','#F3EBDD','#7A5432'],['transfer','Money transfer','swap_horiz','#EEF1F5','#444746']].map(([id,name,icon,bg,ink])=>({id,name,icon,bg,ink}));
+    const P = {
+      rohan:{name:'Rohan Deshmukh',init:'R',color:'#16706F',cat:'transfer',place:'shivaji',upi:'rohan.d@upi'},
+      sara:{name:'Sara Foods',init:'S',color:'#B5651D',cat:'food',place:'sara',upi:'sarafoods@ybl'},
+      urban:{name:'Urban Closet',init:'U',color:'#A8325C',cat:'shopping',place:'urban',upi:'urbancloset@okhdfc'},
+      dmart:{name:'DMart',init:'D',color:'#2F6B3A',cat:'groceries',place:'dmart',upi:'dmart.pune@icici'},
+      ioc:{name:'Indian Oil',init:'I',color:'#7A5432',cat:'fuel',place:'ioc',upi:'iocl.fcroad@sbi'},
+      omsai:{name:'Om Sai Traders',init:'O',color:'#55308F',cat:null,place:'omsai',upi:'q830337267@ybl'},
+      swiggy:{name:'Swiggy',init:'S',color:'#A04F12',cat:'food',place:'home',upi:'swiggy@icici'},
+      mmt:{name:'MakeMyTrip',init:'M',color:'#1F5FA8',cat:'travel',place:null,upi:'mmt@hdfcbank'},
+      drshah:{name:'Dr. Shah Dental',init:'D',color:'#A8325C',cat:'health',place:'dental',upi:'drshah@okaxis'},
+      tiffin:{name:'Tiffin House',init:'T',color:'#55308F',cat:'food',place:'tiffin',upi:'tiffinhouse@ybl'},
+      chai:{name:'Sai Chai Point',init:'S',color:'#7A5432',cat:'food',place:'chai',upi:'saichai@paytm'},
+      cafe:{name:'Café Goodluck',init:'C',color:'#8A4B00',cat:'food',place:'cafe',upi:'goodluck@okicici'},
+      airtel:{name:'Airtel Prepaid',init:'A',color:'#B3261E',cat:'bills',place:null,upi:'airtel@upi'},
+      mseb:{name:'MSEB Electricity',init:'M',color:'#16706F',cat:'bills',place:null,upi:'mseb@sbi'},
+      myntra:{name:'Myntra',init:'M',color:'#A8325C',cat:'shopping',place:null,upi:'myntra@icici'},
+      ganesh:{name:'Ganesh Stores',init:'G',color:'#2F6B3A',cat:null,place:null,upi:'ganeshstores@ybl'},
+      aryan:{name:'Aryan Kulkarni',init:'A',color:'#D81B60',cat:null,place:null,upi:'aryan.k@okaxis'},
+      kadambini:{name:'Kadambini Vishwas',init:'K',color:'#8D6E63',cat:null,place:null,upi:'kadambini.v@okhdfcbank'},
+      balveer:{name:'Balveer Singh',init:'B',color:'#E53980',cat:null,place:null,upi:'balveer@ybl'},
+      aditya:{name:'Aditya Joshi',init:'A',color:'#5E6B7A',cat:'food',place:null,upi:'aditya.j@oksbi'},
+      jaisantosh:{name:'Jai Santosh Patil',init:'J',color:'#00838F',cat:null,place:null,upi:'jaisantosh@okaxis'},
+      jai:{name:'Jai Mehta',init:'J',color:'#78909C',cat:null,place:null,upi:'jai.m@ybl'},
+      advait:{name:'Advait Apartment',init:'A',color:'#4E5B4F',cat:'bills',place:null,upi:'advaitapt@okhdfcbank'},
+      amazon:{name:'Amazon',init:'A',color:'#8A4B00',cat:'shopping',place:null,upi:'amazon.in · online'},
+      zomato:{name:'Zomato',init:'Z',color:'#B3261E',cat:'food',place:null,upi:'zomato · online'},
+      bpcl:{name:'Bharat Petroleum',init:'B',color:'#1F5FA8',cat:'fuel',place:null,upi:'Baner Rd, Pune · card swipe'},
+      netflix:{name:'Netflix',init:'N',color:'#1F1F1F',cat:'bills',place:null,upi:'netflix · online'},
+      croma:{name:'Croma',init:'C',color:'#16706F',cat:'shopping',place:null,upi:'Aundh, Pune · card swipe'},
+      uber:{name:'Uber',init:'U',color:'#444746',cat:'fuel',place:null,upi:'uber · online'},
+    };
+    const L = {
+      urban:{name:'Urban Closet',area:'FC Road',x:100,y:250,p:'urban'},
+      ioc:{name:'Indian Oil',area:'Ganeshkhind Rd',x:285,y:250,p:'ioc'},
+      tiffin:{name:'Tiffin House',area:'Deccan',x:62,y:310,p:'tiffin'},
+      home:{name:'Home',area:'Deliveries · Model Colony',x:190,y:310,home:true,p:'swiggy'},
+      omsai:{name:'Om Sai Traders',area:'Model Colony',x:305,y:310,p:'omsai'},
+      sara:{name:'Sara Foods',area:'FC Road, Shivajinagar',x:150,y:370,p:'sara'},
+      dmart:{name:'DMart',area:'Model Colony',x:290,y:370,p:'dmart'},
+      cafe:{name:'Café Goodluck',area:'FC Road',x:62,y:430,p:'cafe'},
+      chai:{name:'Sai Chai Point',area:'JM Road',x:205,y:430,p:'chai'},
+      dental:{name:'Dr. Shah Dental',area:'Deccan Gymkhana',x:120,y:490,p:'drshah'},
+      shivaji:{name:'Shivajinagar',area:'Where you paid Rohan',x:280,y:490,p:'rohan'},
+    };
+    const S = [['urban',4500,23,'9:12 am'],['rohan',850,22,'8:42 pm'],['sara',420,22,'1:10 pm'],['swiggy',349,21,'9:40 pm'],['dmart',1180,21,'6:45 pm'],['ioc',610,20,'8:05 am'],['omsai',160,19,'6:30 pm'],['sara',380,18,'1:35 pm'],['tiffin',420,18,'12:50 pm'],['chai',60,17,'5:10 pm'],['cafe',980,16,'10:30 am'],['swiggy',510,15,'10:05 pm'],['drshah',6500,14,'11:30 am'],['sara',460,14,'9:02 pm'],['ganesh',120,13,'7:50 pm'],['dmart',920,12,'7:20 pm'],['sara',300,11,'2:20 pm'],['myntra',642,10,'11:15 pm'],['mmt',12400,9,'7:15 pm'],['ioc',1220,8,'9:30 am'],['sara',290,7,'1:05 pm'],['swiggy',420,6,'9:15 pm'],['mseb',1380,5,'4:40 pm'],['dmart',1160,4,'6:10 pm'],['sara',290,3,'8:30 pm'],['airtel',299,1,'10:00 am']];
+    const Q=[['aryan','Aryan'],['kadambini','KADAMBINI VISHWAS SHARMA'],['balveer','Balveer'],['aditya','Aditya',1],['jaisantosh','JAI SANTOSH PATIL'],['jai','Jai'],['advait','Advait Apartment']];
+    const CT=[['amazon',2340,21,'11:20 pm'],['zomato',560,20,'9:10 pm'],['bpcl',1800,18,'7:40 am'],['netflix',649,15,'12:00 am'],['croma',8990,12,'5:30 pm'],['uber',412,9,'10:15 pm']];
+    return {C,P,L,S,Q,CT};
+  })();
+  fresh() { return { screen:'home', payee:null, amt:'', payCat:null, payCatSrc:null, pin:'', defCat:{}, catMode:null, stack:[], sheet:null, txns:this.K.S.map((r,i)=>({id:i+1,p:r[0],amt:r[1],d:r[2],t:r[3],cat:this.K.P[r[0]].cat,user:false})), filter:'all', locOn:false, selTxn:null, selPlace:null, pick:null, always:true, toast:null, budget:36000, nextBudget:null, alertAt:90, card:false, cardIn:true, cf:{num:'',name:'',exp:''}, otp:'', budDraft:'', budFrom:'this', budEdit:false }; }
+  cardTxns(){ return this.K.CT.map((r,i)=>({id:1001+i,p:r[0],amt:r[1],d:r[2],t:r[3],cat:this.K.P[r[0]].cat,user:false,src:'card'})); }
+  state = (()=>{ const st={...this.fresh(),...(this.props.init||{})}; if(st.card&&!st.txns.some(t=>t.src==='card')) st.txns=[...this.cardTxns(),...st.txns]; return st; })();
+  f(n){ return '₹'+Math.round(n).toLocaleString('en-IN'); }
+  cat(id){ return this.K.C.find(c=>c.id===id) || {id:null,name:'Untagged',icon:'sell',bg:'#EEF1F5',ink:'#5E5E5E'}; }
+  fixPins(pins){ const XY={'₹4,500':[118,72],'₹1,830':[298,72],'₹420':[73,131],'₹1,279':[194,131],'₹160':[316,131],'₹2,140':[161,192],'₹3,260':[302,192],'₹980':[78,251],'₹60':[217,251]}; return pins.filter(p=>XY[p.label]).map(p=>({...p,x:XY[p.label][0]+'px',y:XY[p.label][1]+'px',tf:'translate(-50%,-50%)',bg:p.z===5?'#0B57D0':'#fff',ink:p.z===5?'#fff':'#1F1F1F',border:p.z===5?'1px solid #0B57D0':'1px solid #fff'})); }
+  wd(d){ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(d-1)%7]; }
+  go(screen, patch){ this.setState(s=>({screen, stack:[...s.stack,{screen:s.screen,selPlace:s.selPlace}], sheet:null, ...(patch||{})})); }
+  back(){ this.setState(s=>{ if(!s.stack.length) return null; const p=s.stack[s.stack.length-1]; return {screen:p.screen, selPlace:p.selPlace, stack:s.stack.slice(0,-1), sheet:null}; }); }
+  toast(msg){ clearTimeout(this._t); this.setState({toast:msg}); this._t=setTimeout(()=>this.setState({toast:null}),3200); }
+  componentWillUnmount(){ clearTimeout(this._t); }
+  openMap(place){ const s=this.state; const patch={selPlace:place||null}; if(!s.locOn) { if(s.screen!=='list'&&s.screen!=='txn') this.go('list',{sheet:'loc',pendingPlace:place||null}); else this.setState({sheet:'loc',pendingPlace:place||null}); return; } this.go('map',patch); }
+  filtered(){ const s=this.state; return s.txns.filter(t=> s.filter==='all'||(s.filter==='card'?t.src==='card':s.filter==='upi'?t.src!=='card':s.filter==='major'?t.amt>=5000: s.filter==='untagged'? !t.cat : t.cat===s.filter)); }
+  defOf(k){ const d=this.state.defCat; return d[k]!==undefined?d[k]:this.K.P[k].cat; }
+  tab(screen){ this.setState({screen,stack:[],sheet:null,selPlace:null}); }
+  startPay(k, viaScan){ const d=this.defOf(k); const patch={payee:k,amt:'',payCat:d,payCatSrc:d?'auto':null,pin:''}; if(viaScan) this.setState(s=>({screen:'amount',stack:[...s.stack.filter(x=>x.screen!=='scan')],sheet:null,...patch})); else this.go('amount',patch); }
+  pressAmt(k){ this.setState(st=>{ let a=st.amt||''; if(k==='⌫') a=a.slice(0,-1); else if(k==='.'){ if(!a.includes('.')) a=(a||'0')+'.'; } else { const parts=a.split('.'); if(parts.length>1){ if(parts[1].length<2) a+=k; } else if(parts[0].length<6){ a=(a==='0'?'':a)+k; } } return {amt:a}; }); }
+  pressPin(k){ const s=this.state; if(k==='Pay'){ if(s.pin.length===6) this.complete(); return; } this.setState(st=>({pin:k==='⌫'?st.pin.slice(0,-1):(st.pin.length<6?st.pin+k:st.pin)})); }
+  complete(){ const s=this.state, amt=parseFloat(s.amt)||0, id=Math.min(0,...s.txns.map(t=>t.id))-1, now=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}).toLowerCase();
+    this.setState(st=>({txns:[{id,p:st.payee,amt,d:23,t:now,cat:st.payCat||null,user:st.payCatSrc==='user'},...st.txns],selTxn:id,screen:'txn',justPaid:true,stack:[],sheet:null,filter:'all'})); }
+  payVals(){ const s=this.state, K=this.K, pp=s.payee?K.P[s.payee]:K.P.sara, has=!!s.payCat, pc=this.cat(s.payCat), ok=parseFloat(s.amt)>0;
+    return {
+      payees:K.Q.map(([k,lab,dot])=>{const p=K.P[k]; return {init:p.init,color:p.color,short:lab,dot:dot?1:0,pay:()=>this.startPay(k)};}),
+      goHome:()=>this.tab('home'), goMoney:()=>this.tab('money'), openScan:()=>this.go('scan'), scanned:()=>this.startPay('sara',true),
+      pay:{name:pp.name,upper:pp.name.toUpperCase(),upi:pp.upi,init:pp.init,color:pp.color,amtShow:s.amt||'0',amtFixed:(parseFloat(s.amt)||0).toFixed(2),amtInk:s.amt?'#1F1F1F':'#747775',cursor:s.screen==='amount'?1:0,
+        icon:has?pc.icon:'add',cbg:has?pc.bg:'#F0F4F9',cink:has?pc.ink:'#0B57D0',catName:has?pc.name:'Add category',chipInk:has?'#1F1F1F':'#0B57D0',chipBorder:has?'1px solid #C4C7C5':'1.5px dashed #0B57D0',
+        catHint:s.payCatSrc==='auto'?'':s.payCatSrc==='user'?'You can change it later too':'Optional. You can add it after paying.',
+        btnBg:ok?'#0B57D0':'#C4C7C5', next:()=>{ if(ok) this.go('confirm'); }},
+      editAmt:()=>{ if(s.screen==='confirm') this.back(); },
+      toPin:()=>this.go('pin',{pin:''}),
+      openPayCat:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({sheet:'cat',catMode:'pay',pick:s.payCat,always:true}); },
+      amtKeys:['1','2','3','−','4','5','6','␣','7','8','9','⌫',',','0','.','go'].map(k=>{const icn={'␣':'space_bar','⌫':'backspace','go':'keyboard_tab'}[k], go=k==='go', live=/[0-9.]/.test(k)||k==='⌫';
+        return {txt:icn||k,font:icn?"'Material Symbols Rounded'":'inherit',size:icn?'22px':(/[0-9]/.test(k)?'21px':'18px'),pad:go?'14px':'8px',bg:go?(ok?'#0B57D0':'#C4C7C5'):'transparent',ink:go?'#fff':(/[0-9]/.test(k)?'#1F1F1F':'#4A4A4A'),press:()=>{ if(go){ if(ok) this.go('confirm'); } else if(live) this.pressAmt(k); }};}),
+      pinKeys:['1','2','3','4','5','6','7','8','9','⌫','0','Pay'].map(k=>{const pay=k==='Pay',del=k==='⌫',full=s.pin.length===6; return {txt:del?'backspace':k,font:del?"'Material Symbols Rounded'":'inherit',size:pay?'14px':del?'20px':'20px',press:()=>this.pressPin(k),bg:pay?(full?'#2B3180':'#6F74A8'):del?'#C8CCE6':'#EDEDF1',ink:pay?'#fff':del?'#2B3180':'#1F1F1F',fw:pay?600:400};}),
+      pinDots:[0,1,2,3,4,5].map(i=>({bg:i<s.pin.length?'#1F2A68':'transparent',border:i<s.pin.length?'#1F2A68':'#747775'})),
+      seeDetails:()=>this.go('txn')
+    }; }
+  newVals(){ const s=this.state, f=n=>this.f(n), K=this.K, cf=s.cf, num=cf.num, ok=num.length===16&&cf.exp.length===5&&cf.name.trim().length>1;
+    const ct=s.txns.filter(t=>t.src==='card'), ctSum=ct.reduce((a,t)=>a+t.amt,0), total=s.txns.reduce((a,t)=>a+t.amt,0);
+    const draft=parseInt(s.budDraft)||0, next=s.budEdit&&s.budFrom==='next', left=draft-total;
+    const seg=(cur,id)=>({bg:cur===id?'#fff':'transparent',fw:cur===id?500:400});
+    return {
+      hasCard:!!s.card, noCard:!s.card, cardName:'HDFC Bank Millennia ••4417', cardSub:`Credit card · ${ct.length} payments in Nov · ${f(ctSum)}`,
+      openCardList:()=>this.go('list',{filter:'card'}), openAddCard:()=>this.go('addcard',{cf:{num:'',name:'',exp:''}}),
+      cv:{numIn:num.replace(/(\d{4})(?=\d)/g,'$1 '), setNum:e=>{const v=e.target.value.replace(/\D/g,'').slice(0,16); this.setState(st=>({cf:{...st.cf,num:v}}));},
+        nameIn:cf.name, setName:e=>{const v=e.target.value; this.setState(st=>({cf:{...st.cf,name:v}}));},
+        expIn:cf.exp, setExp:e=>{let v=e.target.value.replace(/\D/g,'').slice(0,4); if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2); this.setState(st=>({cf:{...st.cf,exp:v}}));},
+        num:(num+'•'.repeat(16-num.length)).replace(/(.{4})(?=.)/g,'$1 '), name:cf.name.trim()||'Name on card', exp:cf.exp||'MM/YY',
+        net:({4:'VISA',5:'Mastercard',6:'RuPay'})[num[0]]||'', bank:num.length>=6?'HDFC Bank':'Your card',
+        boxBg:s.cardIn?'#0B57D0':'#fff', boxBorder:s.cardIn?'#0B57D0':'#C4C7C5', tick:s.cardIn?'check':'', toggle:()=>this.setState({cardIn:!s.cardIn}),
+        btnBg:ok?'#0B57D0':'#E3E3E3', btnInk:ok?'#fff':'#747775', next:()=>{ if(ok) this.go('cardotp',{otp:''}); }},
+      otpBoxes:[0,1,2,3,4,5].map(i=>({d:s.otp[i]||'',border:i===s.otp.length?'2px solid #0B57D0':s.otp[i]?'1.5px solid #747775':'1.5px solid #C4C7C5'})),
+      otpKeys:['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>({txt:k==='⌫'?'backspace':k,font:k==='⌫'?"'Material Symbols Rounded'":'inherit',press:()=>{ if(!k) return; this.setState(st=>({otp:k==='⌫'?st.otp.slice(0,-1):(st.otp.length<6?st.otp+k:st.otp)})); }})),
+      otpBtnBg:s.otp.length===6?'#0B57D0':'#E3E3E3', otpBtnInk:s.otp.length===6?'#fff':'#747775',
+      verifyCard:()=>{ if(s.otp.length!==6) return; this.setState(st=>({card:true,txns:st.txns.some(t=>t.src==='card')?st.txns:[...this.cardTxns(),...st.txns],screen:'cardok',stack:[],sheet:null,filter:'all'})); },
+      cok:{count:`${ct.length} card payments in November`,sumF:f(ctSum),rows:ct.map(t=>{const p=K.P[t.p],c=this.cat(t.cat);return {name:p.name,amtF:f(t.amt),date:t.d+' Nov',catName:c.name,icon:c.icon,cbg:c.bg,cink:c.ink,open:()=>this.go('txn',{selTxn:t.id})};})},
+      seeSpend:()=>this.setState({screen:'spend',stack:[{screen:'money',selPlace:null},{screen:'hub',selPlace:null}],sheet:null}),
+      editBudget:e=>{ if(e&&e.stopPropagation) e.stopPropagation(); this.setState({sheet:'budget',budEdit:!!s.budget,budDraft:String(s.budget||''),budFrom:'this'}); },
+      bud:{title:s.budEdit?'Change budget':'Set monthly budget', val:draft?draft.toLocaleString('en-IN'):'', set:e=>this.setState({budDraft:e.target.value.replace(/\D/g,'').slice(0,7)}),
+        hint:'You usually spend about ₹31,800 a month',
+        sugs:[30000,35000,40000].map(v=>{const on=draft===v;return {label:f(v),pick:()=>this.setState({budDraft:String(v)}),bg:on?'#D3E3FD':'#fff',border:on?'1px solid #D3E3FD':'1px solid #C4C7C5',ink:on?'#041E49':'#1F1F1F'};}),
+        alerts:[75,90,100].map(v=>({label:v+'%',bg:s.alertAt===v?'#fff':'transparent',ink:s.alertAt===v?'#0B57D0':'#444746',sh:s.alertAt===v?'0 1px 2px rgba(0,0,0,.15)':'none',pick:()=>this.setState({alertAt:v})})),
+        editing:!!s.budEdit, altLabel:s.budEdit?'Remove budget':'Cancel', altInk:s.budEdit?'#B3261E':'#0B57D0',
+        froms:[['this','This month'],['next','1 Dec']].map(([id,label])=>({label,bg:s.budFrom===id?'#fff':'transparent',ink:s.budFrom===id?'#0B57D0':'#444746',sh:s.budFrom===id?'0 1px 2px rgba(0,0,0,.15)':'none',pick:()=>this.setState({budFrom:id})})),
+        preview:!draft?'Enter an amount to see how it fits this month':next?`November stays at ${f(s.budget)}. ${f(draft)} starts on 1 Dec.`:left>=0?`${f(left)} left for the last 7 days of November`:`You've already spent ${f(-left)} more than this in November`,
+        pIcon:!draft?'info':next?'event':left>=0?'check_circle':'error', pInk:!draft||next?'#444746':left>=0?'#1E7F4F':'#8A4B00',
+        note:s.card?'Counts your UPI and card payments':'Counts all your UPI payments. Add a card to include card spends.',
+        btn:s.budEdit?'Save changes':'Set budget', btnBg:draft?'#0B57D0':'#E3E3E3', btnInk:draft?'#fff':'#8F9193',
+        save:()=>{ if(!draft) return; if(next){ this.setState({nextBudget:draft,sheet:null}); this.toast(`${f(draft)} budget starts on 1 Dec`); return; } this.setState({budget:draft,nextBudget:null,sheet:null}); this.toast(s.budEdit?`Budget changed to ${f(draft)}`:`Budget set to ${f(draft)} a month`); },
+        alt:()=>{ if(!s.budEdit){ this.setState({sheet:null}); return; } this.setState({budget:null,nextBudget:null,sheet:null}); this.toast('Budget removed'); }}
+    }; }
+  renderVals(){
+    const s=this.state, K=this.K, f=n=>this.f(n);
+    const sorted=[...s.txns].sort((a,b)=>(b.d-a.d)||(a.id-b.id));
+    const vm=t=>{ const p=K.P[t.p], c=this.cat(t.cat), pl=p.place?K.L[p.place]:null; return {id:t.id,name:p.name,init:p.init,color:p.color,amtF:f(t.amt),major:t.amt>=5000,date:t.d===23?'Today':t.d+' Nov',sub:c.name+(t.src==='card'?' · Card ••4417':pl?' · '+pl.area.split(',')[0]:' · online'),subIcon:t.src==='card'?'credit_card':pl?'location_on':'language',open:()=>this.go('txn',{selTxn:t.id})}; };
+    const total=s.txns.reduce((a,t)=>a+t.amt,0), maj=s.txns.filter(t=>t.amt>=5000).reduce((a,t)=>a+t.amt,0);
+    const fl=this.filtered();
+    const usedCats=K.C.filter(c=>s.txns.some(t=>t.cat===c.id));
+    const filters=[['all','All'],...(s.card?[['pm',(s.filter==='card'?'HDFC ••4417':s.filter==='upi'?'Kotak ••6850':'Payment method')]]:[]),['major','Major'],['untagged','Untagged'],...usedCats.map(c=>[c.id,c.name])].map(([id,label])=>{const on=s.filter===id; return {label,pick:()=>this.setState({filter:id,selPlace:null}),bg:on?'#D3E3FD':'#fff',border:on?'1px solid #D3E3FD':'1px solid #747775',ink:on?'#041E49':'#1F1F1F'};});
+    if(s.card){ const pf=filters[1], on=s.filter==='card'||s.filter==='upi'; pf.pick=()=>this.setState({sheet:'pm',pmK:s.filter==='upi',pmH:s.filter==='card'}); pf.bg=on?'#D3E3FD':'#fff'; pf.border=on?'1px solid #D3E3FD':'1px solid #747775'; pf.ink=on?'#041E49':'#1F1F1F'; pf.arrow=true; }
+    const days=[...new Set(fl.map(t=>t.d))].sort((a,b)=>b-a);
+    const groups=days.map(d=>{const rows=fl.filter(t=>t.d===d); return {label:d===23?'Today · 23 Nov':`${this.wd(d)} · ${d} Nov`,totalF:f(rows.reduce((a,t)=>a+t.amt,0)),rows:rows.map(vm)};});
+    // map
+    const byPlace={}; let off=0;
+    fl.forEach(t=>{const pk=K.P[t.p].place; if(!pk){off+=t.amt;return;} (byPlace[pk]=byPlace[pk]||[]).push(t);});
+    const pk=Object.keys(byPlace);
+    const mapTotal=pk.reduce((a,k)=>a+byPlace[k].reduce((x,t)=>x+t.amt,0),0);
+    const pins=pk.map(k=>{const L=K.L[k], tot=byPlace[k].reduce((x,t)=>x+t.amt,0), sel=s.selPlace===k, dim=s.selPlace&&!sel, major=byPlace[k].some(t=>t.amt>=5000);
+      return {x:L.x+'px',y:L.y+'px',label:f(tot),home:!!L.home,tf:sel?'translate(-50%,-100%) scale(1.15)':'translate(-50%,-100%)',z:sel?5:1,
+        bg:sel?'#1F1F1F':major?'#0B57D0':'#fff',ink:sel||major?'#fff':dim?'#5E5E5E':'#1F1F1F',border:sel?'1px solid #1F1F1F':major?'1px solid #0B57D0':'1px solid #E3E3E3',pick:()=>this.setState({selPlace:k})};});
+    const mapTop=pk.map(k=>({k,tot:byPlace[k].reduce((x,t)=>x+t.amt,0),n:byPlace[k].length})).sort((a,b)=>b.tot-a.tot).slice(0,2).map(o=>{const L=K.L[o.k],p=K.P[L.p];return {name:L.name,init:L.home?'H':p.init,color:L.home?'#16706F':p.color,sub:`${L.area.split(',')[0]} · ${o.n} payment${o.n>1?'s':''}`,totalF:f(o.tot),pick:()=>this.setState({selPlace:o.k})};});
+    let pv={pays:[]}, mapShift='translateY(0px)';
+    if(s.selPlace&&byPlace[s.selPlace]){ const L=K.L[s.selPlace], ts=byPlace[s.selPlace].slice().sort((a,b)=>b.d-a.d), p=K.P[L.p], tot=ts.reduce((x,t)=>x+t.amt,0), c=this.cat(ts[0].cat);
+      pv={name:L.name,init:L.home?'H':p.init,color:L.home?'#16706F':p.color,sub:`${c.name} · ${L.area}`,totalF:f(tot),visits:ts.length,visitsLabel:L.home?'deliveries':ts.length>1?'visits':'visit',perF:f(tot/ts.length),
+        pays:ts.slice(0,3).map(t=>({date:t.d===23?'Today':t.d+' Nov',extra:L.home?K.P[t.p].name:t.t,amtF:f(t.amt),open:()=>this.go('txn',{selTxn:t.id})}))};
+      mapShift=`translateY(${300-L.y}px)`; }
+    // txn
+    const t=s.txns.find(x=>x.id===s.selTxn)||s.txns[0], p=K.P[t.p], c=this.cat(t.cat), pl=p.place?K.L[p.place]:null;
+    const tx={name:p.name,init:p.init,color:p.color,amtF:f(t.amt),full:`${t.d} Nov 2026, ${t.t}`,icon:c.icon,cbg:c.bg,cink:c.ink,catName:c.name,catSub:t.cat?(t.user?'Category · set by you':'Category · set automatically'):'Not sorted yet',changeLabel:t.cat?'Change':'Add',
+      hasPlace:!!pl,online:!pl&&t.src!=='card',payIcon:t.src==='card'?'credit_card':'account_balance',payFrom:t.src==='card'?'HDFC Bank credit card 4417':'Kotak Mahindra Bank 6850',bankShort:t.src==='card'?'HDFC Bank':'Kotak Mahindra Bank',isHdfc:t.src==='card',isKotak:t.src!=='card',isUpi:false,payLogo:t.src==='card'?'data:image/png;base64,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':'../assets/e1032d4b1cec183a.png',justPaid:!!s.justPaid,notJustPaid:!s.justPaid,backFn:s.justPaid?()=>this.setState({screen:'home',stack:[],sheet:null,justPaid:false}):()=>this.back(),paySub:t.src==='card'?'Credit card':'From your account',refLabel:t.src==='card'?'Card reference':'UPI transaction ID',placeName:pl?(pl.home?'Delivered to home':pl.area):'',openPlace:()=>this.openMap(p.place),ref:String(532611047200+Math.abs(t.id)*37+(t.id<0?9000:0)),upper:p.name.toUpperCase(),amtNum:Math.round(t.amt).toLocaleString('en-IN'),doneDate:`${t.d} November 2026, ${t.t}`,doneTitle:t.cat?'Saved as '+c.name:'Add a category',doneSub:t.cat?(t.user?'You picked this. It counts in your spending summary.':'Same as your last payment here. It counts in your spending summary.'):'So this payment shows up in your spending summary',doneLink:t.cat?'Change category':'Choose category',upi:p.upi};
+    const pick=s.pick;
+    const catRows=K.C.map(cc=>({...cc,ring:pick===cc.id?'#0B57D0':'#C4C7C5',dot:pick===cc.id?'#0B57D0':'transparent',pick:()=>this.setState({pick:cc.id})}));
+    const labels={home:'Home',scan:'Scan QR',amount:'Pay · amount and category',confirm:'Pay · confirm',pin:'UPI PIN',done:'Payment done',spend:'Spending overview',money:'Money tab',hub:'Transaction history',list:'Transactions · list',map:s.selPlace?'Transactions · map · place':'Transactions · map',txn:'Payment detail',addcard:'Cards · add details',cardotp:'Cards · verify',cardok:'Cards · added',};
+    const order=[['home','Home'],['scan','Scan QR'],['amount','Amount + category'],['confirm','Confirm'],['pin','UPI PIN'],['done','Paid · change category'],['money','Money tab'],['spend','Spending overview'],['list','All transactions'],['map','Spending map'],['place','Place: total, visits, payments'],['txn','One payment, with its place'],['addcard','Add a card']];
+    const cur=s.screen==='map'&&s.selPlace?'place':(s.screen==='txn'&&s.justPaid)?'done':s.screen;
+    return {
+      is:{home:s.screen==='home',hub:s.screen==='hub'||s.screen==='list',scan:s.screen==='scan',amount:s.screen==='amount',confirm:s.screen==='confirm',amtArea:s.screen==='amount'||s.screen==='confirm',pin:s.screen==='pin',done:s.screen==='done',spend:s.screen==='spend',money:s.screen==='money',list:s.screen==='list',map:s.screen==='map',txn:s.screen==='txn',addcard:s.screen==='addcard',cardotp:s.screen==='cardotp',cardok:s.screen==='cardok',budget:s.screen==='budget'},
+      label:(s.screen==='txn'&&s.justPaid)?'Paid':labels[s.screen], statusBg:s.screen==='scan'?'#111':s.screen==='home'?'#CBE8FB':(s.screen==='money'||s.screen==='spend')?'#F0F4F9':'#fff', statusInk:s.screen==='scan'?'#fff':'#1F1F1F',
+      ...this.payVals(),
+      steps:order.map(([k,l],i)=>({code:String(i+1),label:l,bg:k===cur?'#0B57D0':'#fff',ink:k===cur?'#fff':'#1F1F1F'})),
+      reset:()=>this.setState(this.fresh()),
+      openSpend:()=>this.go('spend'),
+      openMajorList:()=>this.go('list',{filter:'major'}),
+      periods:[['week','Week'],['month','Month']].map(([id,label])=>({label,bg:(s.period||'month')===id?'#fff':'transparent',fw:(s.period||'month')===id?500:400,pick:()=>this.setState({period:id})})),
+      sp:(()=>{ const wk=(s.period||'month')==='week', pt=s.txns.filter(t=>wk?t.d>=17:true), tot=pt.reduce((a,t)=>a+t.amt,0), mj=pt.filter(t=>t.amt>=5000), mjT=mj.reduce((a,t)=>a+t.amt,0), ev=tot-mjT;
+        const prev=wk?s.txns.filter(t=>t.d>=10&&t.d<=16).reduce((a,t)=>a+t.amt,0):29350, diff=tot-prev;
+        const cats=K.C.map(c=>({c,amt:pt.filter(t=>t.cat===c.id).reduce((a,t)=>a+t.amt,0)})).filter(o=>o.amt>0).sort((a,b)=>b.amt-a.amt).map(o=>({...o.c,amtF:f(o.amt),pct:Math.round(o.amt/tot*100)+'%',open:()=>this.go('list',{filter:o.c.id})}));
+        const un=pt.filter(t=>!t.cat).reduce((a,t)=>a+t.amt,0); if(un) cats.push({id:'untagged',name:'Untagged',icon:'sell',bg:'#EEF1F5',ink:'#5E5E5E',amtF:f(un),pct:Math.round(un/tot*100)+'%',open:()=>this.go('list',{filter:'untagged'})});
+        return {sub:wk?'Last 7 days · 17–23 Nov':'November so far · 23 days',totalF:f(tot),cmp:`${f(Math.abs(diff))} ${diff>=0?'more':'less'} than ${wk?'the 7 days before':'October'}`,cmpIcon:diff>=0?'arrow_upward':'arrow_downward',
+          majF:f(mjT),majSub:mj.length?`${mj.length} payment${mj.length>1?'s':''} · ${Math.round(mjT/tot*100)}%`:'None',eveF:f(ev),eveSub:`${pt.length-mj.length} payments`,hasMajor:mj.length>0,
+          majRows:mj.sort((a,b)=>b.amt-a.amt).map(t=>{const p=K.P[t.p],c=this.cat(t.cat);return {name:p.name,amtF:f(t.amt),date:t.d===23?'Today':t.d+' Nov',catName:c.name,icon:c.icon,cbg:c.bg,cink:c.ink,open:()=>this.go('txn',{selTxn:t.id})};}),
+          cats,allLabel:`See all ${pt.length} payments`}; })(),
+      monthF:f(total), ...(()=>{ const budget=s.budget||0, bank=48210, scale=total+bank, inB=Math.min(total,budget), over=Math.max(0,total-budget), left=Math.max(0,budget-total), pct=v=>(v/scale*100).toFixed(2)+'%', far=over>budget*0.1;
+        return {isOver:over>0,overF:f(over),hasBudget:!!s.budget,noBudget:!s.budget,budNote:s.nextBudget?`${f(s.nextBudget)} from 1 Dec`:`Alerts at ${s.alertAt}% · resets 1 Dec`,barSpentW:pct(inB),barOverW:pct(over),barLeftW:pct(left),budgetX:pct(budget),budgetF:f(budget),bankF:f(bank),
+          budLine: over? `${f(over)} over budget · 7 days left` : `${f(left)} left in budget · 7 days left`,
+          budIcon: over?'error':'check_circle', budInk: over?(far?'#B3261E':'#8A4B00'):'#1E7F4F'}; })(),
+      recent:sorted.slice(0,3).map(vm),
+      openList:()=>this.go('hub'), bankOpen:!!s.bankOpen, bankRot:s.bankOpen?'180deg':'0deg', toggleBank:()=>this.setState(st=>({bankOpen:!st.bankOpen})), openHub:()=>this.go('hub'), showTop:(s.filter||'all')==='all', goHub:()=>this.setState({screen:'hub',stack:[{screen:'money',selPlace:null}],sheet:null,selPlace:null}), openMap:()=>this.openMap(), back:()=>this.back(),
+      mapToList:()=>{ const prev=s.stack[s.stack.length-1]; if(prev&&(prev.screen==='list'||prev.screen==='hub')) this.back(); else this.go('hub'); },
+      filters, groups,
+      pins:this.fixPins(pins), mapShift, mapTop, mapTotalF:f(mapTotal), mapCount:`at ${pk.length} place${pk.length===1?'':'s'}`, mapLabel:'On the map · November', mapOff:`${f(off)} paid online or with no place saved`,
+      noPlace:!s.selPlace, hasPlace:!!s.selPlace&&!!byPlace[s.selPlace], pv, closePlace:()=>this.setState({selPlace:null}), directions:()=>this.toast('Opens directions in your maps app'),
+      tx, openCat:()=>this.setState({sheet:'cat',catMode:null,pick:t.cat,always:true}), catRows,
+      catTitle:s.catMode==='pay'?'Choose category':'Change category', catHead:s.catMode==='pay'&&s.payee?`₹${s.amt||'0'} to ${K.P[s.payee].name}`:`${tx.amtF} to ${tx.name}`, catFor:s.catMode==='pay'&&s.payee?K.P[s.payee].name:tx.name,
+      boxBg:s.always?'#0B57D0':'#fff', boxBorder:s.always?'#0B57D0':'#C4C7C5', tick:s.always?'check':'', toggleAlways:()=>this.setState({always:!s.always}),
+      saveCat:()=>{ if(!s.pick){this.setState({sheet:null});return;}
+        if(s.catMode==='pay'){ const nm=K.P[s.payee].name, cn=this.cat(s.pick).name; this.setState(st=>({sheet:null,payCat:st.pick,payCatSrc:'user',defCat:st.always?{...st.defCat,[st.payee]:st.pick}:st.defCat})); this.toast(s.always?`${nm} will be ${cn} from now on.`:`This payment will be ${cn}.`); return; }
+        const pc=t.p; if(s.always) this.setState(st=>({defCat:{...st.defCat,[pc]:st.pick}})); this.setState(st=>({sheet:null,txns:st.txns.map(x=>(x.id===t.id||(st.always&&x.p===pc))?{...x,cat:st.pick,user:true}:x)})); this.toast(s.always?`Saved. ${p.name} will be ${this.cat(s.pick).name} from now on.`:`Saved as ${this.cat(s.pick).name}.`); },
+      openNewCat:()=>this.setState({sheet:'newcat',ncName:'',ncIcon:'pets',ncCol:0}), backToCat:()=>this.setState({sheet:'cat'}),
+      nc:(()=>{ const COLS=[['#EEE6FA','#6A3DB0'],['#FBE7D6','#A04F12'],['#D6F0EE','#16706F'],['#DCE8F7','#1F5FA8'],['#F8DDE7','#A8325C'],['#DDF0E2','#22743F']], ICONS=['pets','fitness_center','school','redeem','child_care','spa','sports_esports','local_hospital'];
+        const ci=s.ncCol||0, [bg,ink]=COLS[ci], icon='sell', name=(s.ncName||'').trim(), ok=name.length>0;
+        return {name:s.ncName||'', setName:e=>this.setState({ncName:e.target.value}), icon, bg, ink, preview:ok?`${name} · shows as a badge on payments`:'Type a name to preview',
+          icons:ICONS.map(ic=>({icon:ic,bg:ic===icon?bg:'#F0F4F9',ink:ic===icon?ink:'#444746',outline:ic===icon?`2px solid ${ink}`:'none',pick:()=>this.setState({ncIcon:ic})})),
+          colors:COLS.map(([b,k],i)=>({ink:k,tick:i===ci?'check':'',ring:i===ci?`0 0 0 2px #fff,0 0 0 4px ${k}`:'none',pick:()=>this.setState({ncCol:i})})),
+          btnBg:ok?'#0B57D0':'#E3E3E3', btnInk:ok?'#fff':'#747775',
+          save:()=>{ if(!ok) return; const id='u'+Date.now(); this.K.C.push({id,name,icon,bg,ink}); this.setState({sheet:'cat',pick:id}); this.toast(`“${name}” added`); }}; })(),
+      ...this.newVals(),
+      pm:{rows:[['K','Kotak Mahindra Bank ••••6850','../assets/e1032d4b1cec183a.png'],['H','HDFC Bank credit card ••••4417','data:image/png;base64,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']].map(([k,name,logo])=>{const on=!!s['pm'+k]; return {isKotak:k==='K',isHdfc:k==='H',isUpi:false,name,logo,boxBg:on?'#0B57D0':'#fff',boxBorder:on?'#0B57D0':'#444746',tick:on?'check':'',toggle:()=>this.setState({['pm'+k]:!on})};}),
+        btnBg:'#0B57D0',btnInk:'#fff',
+        apply:()=>{ const K2=!!s.pmK,H=!!s.pmH; this.setState({filter:H&&!K2?'card':K2&&!H?'upi':'all',sheet:null}); },
+        clear:()=>this.setState({pmK:false,pmH:false,filter:'all',sheet:null})},
+      anySheet:!!s.sheet, sh:{loc:s.sheet==='loc',cat:s.sheet==='cat',newcat:s.sheet==='newcat',budget:s.sheet==='budget',pm:s.sheet==='pm'}, closeSheet:()=>this.setState({sheet:null}),
+      allowLoc:()=>{ this.setState({locOn:true}); this.go('map',{selPlace:s.pendingPlace||null}); this.toast('Payment locations are on'); },
+      toastOn:!!s.toast, toastMsg:s.toast||''
+    };
+  }
+}
+</script>
+</body>
+</html>
