@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#34190e">
 <title>Digital Journal · Aayusha</title>
+<meta name="description" content="An archive of my previous work in Photoshop and Blender.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%23D9452B%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
@@ -27,14 +29,31 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 .zoom{position:fixed;z-index:2;inset:0;display:grid;place-items:center;padding:64px 16px 24px;background:#1c0c06f5;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;cursor:zoom-out}
 .zoom.show{opacity:1;visibility:visible}
 .zoom [hidden]{display:none}
-.zoom .btn.voice{position:absolute;left:50%;top:auto;right:auto;bottom:24px;transform:translateX(-50%);width:auto;height:44px;padding:0 22px;border-radius:22px}
+.zoom .btn.voice{position:absolute;left:50%;top:auto;right:auto;bottom:24px;transform:translateX(-50%);width:44px;height:44px;padding:0;border-radius:50%}
+.zoom .voice .waves{display:none}
+.zoom .voice.on .waves{display:inline}
+.zoom .voice.on .cross{display:none}
 .zoom .btn.voice[hidden]{display:none}
 .zoom video{width:min(100%,1100px,calc((100vh - 200px)*16/9));background:#fdfdfb}
 .zoom img{max-width:100%;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
 .zoom .btn{position:absolute;right:18px;top:max(14px,env(safe-area-inset-top))}
+.btn.pill{width:auto;padding:0 18px;white-space:nowrap;text-decoration:none}
+.btn.where{width:auto;min-width:172px;padding:0 16px;font-size:11px;color:#cdbfae}
+.where svg{width:11px;height:11px;transition:transform .6s}
+.where[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav [hidden]{display:none}
+.sections{position:fixed;z-index:1;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 54px);width:min(280px,calc(100vw - 32px));max-height:calc(100dvh - 150px);overflow:auto;padding:6px;border-radius:22px;background:#26110af7;border:1px solid #e8e1d52e;translate:-50% 8px;opacity:0;visibility:hidden;transition:opacity .4s,translate .4s,visibility 0s .4s}
+.sections.show{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .4s,translate .4s}
+.sections button{display:flex;gap:14px;width:100%;padding:12px 14px;border:0;border-radius:16px;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.sections button:hover,.sections button[aria-current=true]{background:#e8e1d516}
+.sections small{font:inherit;color:#a8957f}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-</head>
+<style id="__wrap">
+:where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
+:where(h1,h2,h3,h4){text-wrap-style:balance}
+@media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
+</style></head>
 <body>
 <h1 class="sr">Digital Journal: Aayusha's previous work in Photoshop and Blender</h1>
 <canvas id="desk" aria-label="A ring-bound archive. Use the arrow keys to turn pages and Enter to enlarge the artwork."></canvas>
@@ -43,10 +62,13 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 </div>
 <div class="nav">
   <button class="btn" id="prev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-  <div class="where" id="where" aria-live="polite"></div>
+  <button class="btn where" id="where" type="button" aria-haspopup="true" aria-expanded="false"><span id="here" aria-live="polite"></span><svg viewBox="0 0 16 16"><path d="M3.500 10 8 5.500l4.500 4.500"/></svg></button>
+  <button class="btn pill" id="again" type="button" hidden>Start over</button>
+  <a class="btn pill" id="home" href="../index.html" hidden>Back to home</a>
   <button class="btn" id="next" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
 </div>
-<div class="zoom" id="zoom" role="dialog" aria-label="Artwork"><button class="btn" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button><img alt=""><button class="btn voice" type="button" hidden>Play sound</button><video muted loop playsinline aria-label="Animated turnaround of three characters"></video></div>
+<div class="sections" id="sections" role="menu" aria-label="Sections"></div>
+<div class="zoom" id="zoom" role="dialog" aria-label="Artwork"><button class="btn" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button><img alt=""><button class="btn voice" type="button" aria-label="Play sound" hidden><svg viewBox="0 0 16 16"><path d="M2 6h2.5L8 3v10l-3.500-3H2Z"/><path class="waves" d="M10.500 5.500a3.500 3.500 0 0 1 0 5M12.500 3.500a6.300 6.300 0 0 1 0 9"/><path class="cross" d="m10.500 6 4 4m0-4-4 4"/></svg></button><video muted loop playsinline aria-label="Animated turnaround of three characters"></video></div>
 
 <script>
 const W=600,H=820,S=Math.min(innerWidth,innerHeight)<700?1.5:2;                       /* page size in drawing units */
@@ -132,37 +154,41 @@ const MOTION='Animation',FRAME={x:64,y:260,w:472,h:266};
 const FILMS={turn:'turnaround',octopus:'octopus',mushroom:'mushroom',cats:'cats',acting:'acting'};
 /* the clips with a voice track; they stay silent until asked */
 const SOUND=new Set(['cats','acting']);
-const PILL={x:190,y:540,w:220,h:40};
-function pill(g,on){
-  const {x,y,w,h}=PILL;
-  g.save();g.beginPath();g.roundRect(x,y,w,h,h/2);g.fillStyle=on?INK:'#e9e3d7';g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();
-  /* a little speaker, with waves when it is on and a cross when it is off */
-  const ink=on?'#e9e3d7':INK,sx=x+24,sy=y+h/2;
-  g.fillStyle=g.strokeStyle=ink;g.lineWidth=1.8;g.lineCap='round';
-  g.beginPath();g.moveTo(sx,sy-4);g.lineTo(sx+5,sy-4);g.lineTo(sx+11,sy-9);g.lineTo(sx+11,sy+9);g.lineTo(sx+5,sy+4);g.lineTo(sx,sy+4);g.closePath();g.fill();
+const KNOB={x:300,y:557,r:17};
+/* a round speaker button: waves when the sound is on, a cross when it is off */
+function knob(g,on){
+  const {x,y,r}=KNOB,ink=on?'#e9e3d7':INK;
+  g.save();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=on?INK:'#e9e3d7';g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();
+  g.fillStyle=g.strokeStyle=ink;g.lineWidth=1.6;g.lineCap='round';
+  const sx=x-9;
+  g.beginPath();g.moveTo(sx,y-3);g.lineTo(sx+4,y-3);g.lineTo(sx+9,y-7.5);g.lineTo(sx+9,y+7.5);g.lineTo(sx+4,y+3);g.lineTo(sx,y+3);g.closePath();g.fill();
   g.beginPath();
-  if(on){g.arc(sx+12,sy,5,-.9,.9);g.moveTo(sx+12+9*Math.cos(-.9),sy+9*Math.sin(-.9));g.arc(sx+12,sy,9,-.9,.9)}
-  else{g.moveTo(sx+15,sy-4);g.lineTo(sx+23,sy+4);g.moveTo(sx+23,sy-4);g.lineTo(sx+15,sy+4)}
+  if(on){g.arc(sx+10,y,4,-.9,.9);g.moveTo(sx+10+7.5*Math.cos(-.9),y+7.5*Math.sin(-.9));g.arc(sx+10,y,7.5,-.9,.9)}
+  else{g.moveTo(sx+12.5,y-3.5);g.lineTo(sx+18.5,y+3.5);g.moveTo(sx+18.5,y-3.5);g.lineTo(sx+12.5,y+3.5)}
   g.stroke();g.restore();
-  type(g,on?'Sound on':'Play sound',y+h/2+5,{size:11,color:ink,x:x+w/2+16});
 }
 const reel=(name,title,caption)=>(g,z)=>{paper(g);type(g,MOTION,92);
   g.strokeStyle='#4a392538';g.lineWidth=1;g.strokeRect(FRAME.x-.5,FRAME.y-.5,FRAME.w+1,FRAME.h+1);
   script(g,title,646,70);type(g,caption,H-80,{color:SOFT});z.push({...FRAME,name});
-  if(SOUND.has(name)){pill(g,false);z.push({x:PILL.x,y:PILL.y-8,w:PILL.w,h:PILL.h+16,name:'sound:'+name})}};
+  /* the tap area is wider than the icon so fingers can find it */
+  if(SOUND.has(name)){knob(g,false);z.push({x:KNOB.x-36,y:KNOB.y-30,w:72,h:60,name:'sound:'+name})}};
 
+/* number, title, first page */
+const SECTIONS=[['01',ILL,2],['02',DESIGN,7],['03',CONCEPT,11],['04',EXPLORE,13],['05',CHAR,15],['06',MOTION,17],['07','3D',21]];
 const PAGES=[
   /* cover */
   g=>{paper(g);type(g,'Aayusha',110);type(g,'Previous work in Photoshop and Blender',134,{size:12});
     art(g,[],'swan',160,236,280,300,[.08,.3,.86,.56]);
     script(g,'Digital Journal',652,86);type(g,'Illustration · Character · Animation · 3D',H-80,{size:12,color:SOFT});},
   /* contents */
-  g=>{paper(g);script(g,'Contents',190);
-    [['01',ILL],['02',DESIGN],['03',CONCEPT],['04',EXPLORE],['05',CHAR],['06',MOTION],['07','3D']].forEach(([n,t],k)=>{
+  (g,z)=>{paper(g);script(g,'Contents',190);
+    SECTIONS.forEach(([n,t,page],k)=>{
       const y=272+k*61;type(g,n,y,{x:132,align:'left',color:SOFT});type(g,t,y,{x:190,align:'left'});
       g.fillStyle='#4a392530';g.fillRect(132,y+23,336,1);
+      g.strokeStyle=SOFT;g.lineWidth=1.4;g.beginPath();g.moveTo(458,y-10);g.lineTo(464,y-4);g.lineTo(458,y+2);g.stroke();
+      z.push({x:132,y:y-32,w:336,h:56,name:'go:'+page});
     });
-    type(g,'Tap any piece to enlarge',H-80,{color:SOFT,size:11});},
+    type(g,'Tap a section to jump to it',H-80,{color:SOFT,size:11});},
   plate(ILL,'koi',380,538,'Colour key'),
   plate(ILL,'swan',380,538,'Value study'),
   duo('Background study','clouds','harbour'),
@@ -236,7 +262,7 @@ function setVoice(name){
   for(const m of movies){
     const on=m.box.name===name;m.video.muted=!on;
     if(!SOUND.has(m.box.name))continue;
-    const g=sheets[m.page].getContext('2d');g.setTransform(S,0,0,S,0,0);pill(g,on);g.setTransform(1,0,0,1,0,0);
+    const g=sheets[m.page].getContext('2d');g.setTransform(S,0,0,S,0,0);knob(g,on);g.setTransform(1,0,0,1,0,0);
     if(fit[m.page])shrink(m.page);
     /* start the line from the beginning so nothing is missed */
     if(on){if(!m.video.src)m.video.src=m.src;m.video.currentTime=0;m.video.play().catch(()=>{})}
@@ -393,18 +419,51 @@ const NAMES=['cover','illustration','illustration','illustration','character des
 const SINGLE=['cover','contents',...Array(5).fill('illustration'),...Array(4).fill('character design'),...Array(2).fill('concept art'),...Array(2).fill('exploration'),...Array(2).fill('character studies'),...Array(4).fill('animation'),'3D','3D','end'];
 const $=id=>document.getElementById(id);
 function status(){
-  $('where').textContent=two?NAMES[view]:SINGLE[view];
-  $('prev').disabled=view===0;$('next').disabled=view===views()-1;
+  $('here').textContent=two?NAMES[view]:SINGLE[view];
+  const end=view===views()-1;
+  $('prev').disabled=view===0;
+  $('next').hidden=$('where').hidden=end;
+  $('again').hidden=$('home').hidden=!end;
+  if(end)openSections(false);
 }
+/* sections: pick one and the pages riffle there */
+const sections=$('sections');
+const viewOf=page=>two?Math.ceil(page/2):page;
+function openSections(on){
+  sections.classList.toggle('show',on);$('where').setAttribute('aria-expanded',on);
+  if(!on)return;
+  const page=two?2*view:view;
+  const now=SECTIONS.filter(x=>x[2]<=page).pop();
+  [...sections.children].forEach((b,i)=>b.setAttribute('aria-current',SECTIONS[i]===now));
+}
+SECTIONS.forEach(([n,t,page])=>{
+  const b=sections.appendChild(document.createElement('button'));b.type='button';b.setAttribute('role','menuitem');
+  const num=b.appendChild(document.createElement('small'));num.textContent=n;b.append(t);
+  b.onclick=()=>{openSections(false);jump(viewOf(page))};
+});
+function jump(to){
+  if(turn||to===view||!ready)return;
+  const dir=to>view?1:-1,count=Math.abs(to-view);
+  const each=Math.max(85,Math.min(260,1100/count));
+  const step=()=>{
+    if(view===to)return;
+    turn={from:dir>0?view:view-1,p:dir>0?0:1};
+    settle(dir>0?1:0,false,each,step);
+  };
+  step();
+}
+$('where').onclick=()=>openSections(!sections.classList.contains('show'));
+$('again').onclick=()=>jump(0);
+addEventListener('pointerdown',e=>{if(!e.target.closest('#sections,#where'))openSections(false)},true);
 let anim=0;
-function settle(to,released){
-  const t=turn,from=t.p,ms=still?1:released?Math.max(300,800*Math.abs(to-from)):900;
+function settle(to,released,quick,then){
+  const t=turn,from=t.p,ms=still?1:quick||(released?Math.max(300,800*Math.abs(to-from)):900);
   let t0=null;
   t.settling=true;cancelAnimationFrame(anim);
   const step=now=>{
     t0??=now;const k=Math.min(1,(now-t0)/ms);t.p=from+(to-from)*(released?1-Math.pow(1-k,2.4):.5-Math.cos(Math.PI*k)/2);draw();
     if(k<1)anim=requestAnimationFrame(step);
-    else{view=to===1?t.from+1:t.from;turn=null;status();draw()}
+    else{view=to===1?t.from+1:t.from;turn=null;status();draw();then?.()}
   };
   anim=requestAnimationFrame(step);
 }
@@ -427,7 +486,7 @@ function under(x,y){
 }
 desk.onpointerdown=e=>{if(turn)return;desk.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,dir:0,last:e.clientX,v:0}};
 desk.onpointermove=e=>{
-  if(!down){const u=!turn&&ready&&under(e.clientX,e.clientY);desk.style.cursor=u&&u.art?(u.art.name.startsWith('sound:')?'pointer':'zoom-in'):'';return}
+  if(!down){const u=!turn&&ready&&under(e.clientX,e.clientY);desk.style.cursor=u&&u.art?(/^(sound|go):/.test(u.art.name)?'pointer':'zoom-in'):'';return}
   const dx=e.clientX-down.x;down.v=e.clientX-down.last;down.last=e.clientX;
   if(!down.dir&&Math.abs(dx)>8){
     const dir=dx<0?1:-1,from=dir>0?view:view-1;
@@ -446,7 +505,7 @@ desk.onpointerup=desk.onpointercancel=e=>{
   const u=under(e.clientX,e.clientY);
   if(u&&u.art){
     const [kind,clipName]=u.art.name.split(':');
-    if(kind==='sound')setVoice(voice===clipName?null:clipName);else enlarge(kind);
+    if(kind==='go')jump(viewOf(+clipName));else if(kind==='sound')setVoice(voice===clipName?null:clipName);else enlarge(kind);
     return;
   }
   if(view===0){flip(1);return}
@@ -455,7 +514,7 @@ desk.onpointerup=desk.onpointercancel=e=>{
 const zoom=$('zoom');
 const big=zoom.querySelector('video');
 const speak=zoom.querySelector('.voice');
-const label=()=>{speak.textContent=big.muted?'Play sound':'Mute'};
+const label=()=>{speak.classList.toggle('on',!big.muted);speak.setAttribute('aria-label',big.muted?'Play sound':'Mute')};
 speak.onclick=e=>{e.stopPropagation();big.muted=!big.muted;if(!big.muted){big.currentTime=0;big.play().catch(()=>{})}label()};
 function enlarge(name){
   /* sound carries over if it was already on for this clip */
@@ -468,9 +527,10 @@ function enlarge(name){
 zoom.onclick=()=>{zoom.classList.remove('show');big.pause();big.muted=true};
 addEventListener('keydown',e=>{
   if(zoom.classList.contains('show')){if(e.key==='Escape')zoom.onclick();return}
+  if(e.key==='Escape')openSections(false);
   if(e.key==='ArrowRight')flip(1);
   if(e.key==='ArrowLeft')flip(-1);
-  if(e.key==='Enter'&&e.target===document.body){const n=two?(right(view)??left(view)):view;const z=zones[n]&&zones[n][0];if(z)enlarge(z.name)}
+  if(e.key==='Enter'&&e.target===document.body){const n=two?(right(view)??left(view)):view;const z=zones[n]&&zones[n].find(z=>!z.name.includes(':'));if(z)enlarge(z.name)}
 });
 addEventListener('resize',()=>{size();status()});
 

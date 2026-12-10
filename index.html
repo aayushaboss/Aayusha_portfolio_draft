@@ -25,7 +25,7 @@ addEventListener("click", function (e) {
 });
 </script><title>Aayusha · Product Designer</title><meta name="description" content="Product designer with a background in 2D animation and film, designing products and building them in code."><meta property="og:title" content="Aayusha · Product Designer"><meta property="og:description" content="Product designer with a background in 2D animation and film, designing products and building them in code."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20fill%3D%22%23D9452B%22%2F%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22600%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%3EA%3C%2Ftext%3E%3C%2Fsvg%3E"><style id="__resp">
 @media (max-width:640px){
-[data-r-main]{padding-left:16px!important;padding-right:16px!important;padding-top:84px!important;gap:72px!important}
+[data-r-main]{padding-left:16px!important;padding-right:16px!important;padding-top:24px!important;gap:72px!important}
 [data-site-bar]{padding:0 16px!important}
 [data-rc=proto]{padding:18px 14px 20px!important;border-radius:20px!important}
 [data-r=stagewrap]{overflow:visible!important}
@@ -54,7 +54,23 @@ addEventListener("click", function (e) {
 [data-r=thp]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;padding:3px!important;border-radius:15px!important;margin-bottom:-56px}
 [data-r=thp] img{border-radius:12px!important}
 [data-r=th]>:nth-child(2),[data-r=th]>:nth-child(4){margin-top:20px}
-}</style><script>(function(){if(window.__respL)return;window.__respL=1;
+}</style><style id="__navmenu">
+.navbtn{display:none}
+@media (max-width:640px){
+.sitenav{position:relative;z-index:20}
+.sitenav .navbtn{display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px 0;padding:0;border:0;border-radius:50%;background:none;color:#141414;cursor:pointer}
+.sitenav .navbtn path{transition:d .35s ease}
+.navopen .sitenav .navbtn{background:#F4F4F4}
+.navopen .sitenav .navbtn path{d:path("M5 5l10 10M15 5 5 15")}
+.sitenav>div{position:absolute;right:-4px;top:44px;flex-direction:column;gap:0!important;min-width:180px;padding:6px;background:#fff;border:1px solid #EDEDED;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.22);font-size:15px;opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s}
+.navopen .sitenav>div{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s ease,translate .3s ease}
+.sitenav>div>a{padding:11px 14px;border-radius:12px}
+.sitenav>div>a:active{background:#F4F4F4}
+}
+</style><script>(function(){function set(on){document.documentElement.classList.toggle('navopen',on);var b=document.querySelector('.navbtn');if(b)b.setAttribute('aria-expanded',on)}
+document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('.navbtn')){set(!document.documentElement.classList.contains('navopen'));return}set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('scroll',function(){if(document.documentElement.classList.contains('navopen'))set(false)},{passive:true});})();</script><script>(function(){if(window.__respL)return;window.__respL=1;
 function fit(){var mob=innerWidth<=640;document.querySelectorAll('[data-fit]').forEach(function(el){el.style.zoom='';if(!mob)return;var p=el.parentElement;if(!p)return;var cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),n=el.offsetWidth;if(n>av&&av>0)el.style.zoom=(av/n).toFixed(4);});}
 function mark(){var d=document,m=d.querySelector('main');if(m)m.setAttribute('data-r-main','');
 d.querySelectorAll('[style]').forEach(function(el){var s=el.style,g=s.gridTemplateColumns;
@@ -67,7 +83,11 @@ if(s.width==='280px'){var t=/^(none|0 0 auto)$/.test(s.flex)?el:(el.parentElemen
 });fit();}
 var tm=0;function sch(){if(tm)return;tm=setTimeout(function(){tm=0;mark()},200)}
 function go(){mark();new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});addEventListener('resize',sch);}
-if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script></head>
+if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script><style id="__wrap">
+:where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
+:where(h1,h2,h3,h4){text-wrap-style:balance}
+@media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
+</style></head>
 <body>
 <x-dc>
 <helmet>
@@ -265,8 +285,9 @@ a:hover{color:#141414}
 <canvas ref="{{ pondRef }}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
 <main style="position:relative;z-index:1;max-width:640px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-direction:column;gap:96px">
 
-<nav style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px">
+<nav class="sitenav" style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px">
 <a href="#top" style="font-weight:500">Portfolio</a>
+<button type="button" class="navbtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 7h14M3 13h14"></path></svg></button>
 <div style="display:flex;gap:20px;color:#5E5E5E">
 <a href="#work" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Work</a>
 <a href="#playground" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Playground</a>
@@ -752,7 +773,7 @@ frame();return function(){cancelAnimationFrame(raf)}})(rg);
       clock: this.state.clock,
       exp: [
         ['Product Designer', 'Aerostar', 'Jun – Oct 2026', ['Designed a placement platform end to end along with 4 internal portals', 'Managed timelines and communication between the founder and tech team', 'Designed and built two sister websites in Next.js']],
-        ['Intern to Associate Visualiser', 'Fairycows Animation Studio', 'Jan 2025 – Apr 2026', ['Started as a pre-production intern, storyboarding the IPL 2025 opening title alongside character design, editing and motion graphics', 'Grew into a full-time role in Aug 2025 and set the visual direction for the IPL 2026 opening title', 'Led the 3D team in translating the visual direction into cinematic camera work and a cohesive final look', 'Created concepts and animatics for the original IP Moray Kaka']],
+        ['Intern to Associate Visualiser', 'Fairycows Animation Studio', 'Jan 2025 – Apr 2026', ['Started as a pre-production intern, storyboarding the IPL 2025 opening title alongside character design, editing and motion graphics', 'Grew into a full-time role in Aug 2025 and set the visual direction for the IPL 2026 opening title', 'Led the 3D team in translating the visual direction into cinematic camera work and a cohesive final look', 'Created concepts and animatics for the original IP Moray Kaka']],
       ].map(([role, org, date, points], i) => { const on = this.state.openExp === i; return { role, org, date, points, rows: on ? '1fr' : '0fr', op: on ? 1 : 0, dy: on ? '0px' : '-4px', chev: on ? 'rotate(180deg)' : 'rotate(0deg)', enter: () => { if (!window.matchMedia('(hover: hover)').matches) return; clearTimeout(this.expT); this.expT = setTimeout(() => this.setState({ openExp: i }), 140); }, leave: () => { if (!window.matchMedia('(hover: hover)').matches) return; clearTimeout(this.expT); this.expT = setTimeout(() => this.setState(s => s.openExp === i ? { openExp: -1 } : null), 180); }, toggle: () => { if (!window.matchMedia('(hover: hover)').matches) this.setState(s => ({ openExp: s.openExp === i ? -1 : i })); } }; }),
       cases: [
         { study: 'gpay', href: 'case-studies/gpay.html', eyebrow: 'GOOGLE PAY · CASE STUDY', accent: '#0B57D0', title: 'Designing budget tracking into Google Pay', meta: 'Solo · 3 weeks · Android' },

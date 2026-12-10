@@ -34,7 +34,23 @@
 [data-r=thp]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;padding:3px!important;border-radius:15px!important;margin-bottom:-56px}
 [data-r=thp] img{border-radius:12px!important}
 [data-r=th]>:nth-child(2),[data-r=th]>:nth-child(4){margin-top:20px}
-}</style><script>(function(){if(window.__respL)return;window.__respL=1;
+}</style><style id="__phoneTidy">
+@media (max-width:640px){
+[data-r=chips]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+[data-r=chips]>span:first-child{grid-column:1/-1;margin-bottom:2px!important}
+[data-r=chips]>button:nth-child(2):nth-last-child(odd){grid-column:1/-1}
+[data-r=chips]>button{position:relative;justify-content:center;height:40px!important;padding:0 10px!important;gap:0!important;border:1px solid #DDE0E4!important;border-radius:20px;background:#fff!important;overflow:hidden}
+[data-r=chips]>button>span:first-child{position:absolute;inset:0;width:auto!important;height:auto!important;border-radius:0!important;opacity:.16}
+.rstack{overflow:visible!important}
+.rstack>div{min-width:0!important}
+.rstack>div>div:first-child{display:none!important}
+.rstack>div>div:nth-child(2){border-top:0!important}
+.rstack>div>div{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:16px 18px!important}
+.rstack>div>div>span::before{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B7280}
+.rstack>div>div>span:nth-child(2)::before{content:var(--a)}
+.rstack>div>div>span:nth-child(3)::before{content:var(--b)}
+}
+</style><script>(function(){if(window.__respL)return;window.__respL=1;
 function fit(){var mob=innerWidth<=640;document.querySelectorAll('[data-fit]').forEach(function(el){el.style.zoom='';if(!mob)return;var p=el.parentElement;if(!p)return;var cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),n=el.offsetWidth;if(n>av&&av>0)el.style.zoom=(av/n).toFixed(4);});}
 function mark(){var d=document,m=d.querySelector('main');if(m)m.setAttribute('data-r-main','');
 d.querySelectorAll('[style]').forEach(function(el){var s=el.style,g=s.gridTemplateColumns;
@@ -47,7 +63,17 @@ if(s.width==='280px'){var t=/^(none|0 0 auto)$/.test(s.flex)?el:(el.parentElemen
 });fit();}
 var tm=0;function sch(){if(tm)return;tm=setTimeout(function(){tm=0;mark()},200)}
 function go(){mark();new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});addEventListener('resize',sch);}
-if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script></head>
+if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script><style id="__wrap">
+:where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
+:where(h1,h2,h3,h4){text-wrap-style:balance}
+@media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
+</style><style id="__rhero">
+@media (max-width:640px){
+.rhero{justify-content:flex-start!important;overflow-x:auto;padding:8px 6px 20px;scroll-snap-type:x proximity;scrollbar-width:none}
+.rhero::-webkit-scrollbar{display:none}
+.rhero>div{zoom:2.5;scroll-snap-align:center}
+}
+</style></head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
@@ -562,7 +588,7 @@ html,body{overflow-anchor:none}
 <div style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8A6100">RAPIDO • DESIGN CASE STUDY</div>
 <h1 style="font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance">Improving Women's Safety on Rapido</h1>
 <p style="font-size:17px;line-height:1.55;color:#3A424C;margin:0;max-width:800px;text-wrap:pretty">For women riding with Rapido, safety features matter most in moments when there's no time to find them. I redesigned the safety experience so protection is set up before the ride, each feature is clearly explained, and help is accessible without unlocking the phone.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 24px;padding-top:22px;margin-top:6px;border-top:1px solid #DDE1E6">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;padding-top:22px;margin-top:6px;border-top:1px solid #DDE1E6">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5B6470">ROLE</span><span style="font-size:14px">Product Designer (solo)</span></div>
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5B6470">TIMELINE</span><span style="font-size:14px">2 weeks</span></div>
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5B6470">TOOLS</span><span style="font-size:14px">Figma, Claude</span></div>
@@ -572,7 +598,7 @@ html,body{overflow-anchor:none}
 </div>
 <figure style="margin:0;display:flex;flex-direction:column;gap:14px">
 <div style="border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#FFF3CC 0%,#F6F7F9 65%);padding:40px 12px 44px">
-<div ref="{{ heroRef }}" style="display:flex;gap:12px;justify-content:center">
+<div class="rhero" ref="{{ heroRef }}" style="display:flex;gap:12px;justify-content:center">
 <sc-for list="{{ hero }}" as="h" hint-placeholder-count="7"><div style="flex:none;transform:translateY({{ h.y }});width:{{ phW }};height:{{ phH }};overflow:hidden;border-radius:9px;box-shadow:0 24px 40px -20px rgba(14,17,22,.35)"><div style="width:376px;height:816px;transform:scale({{ phS }});transform-origin:0 0"><dc-import name="Rapido Safety Redesign" start-screen="{{ h.key }}" bare="{{ true }}" auto-slide="{{ false }}" hint-size="376px,816px"></dc-import></div></div></sc-for>
 </div>
 </div>
@@ -592,7 +618,7 @@ html,body{overflow-anchor:none}
 <p style="font-size:15px;line-height:1.6;color:#3A424C;margin:0;text-wrap:pretty">On a late-night bike ride in Ahmedabad, the captain's behaviour was inappropriate but fell short of an emergency. It changed only after I called someone to say I was expected.</p>
 </div>
 </div>
-<p style="font-size:17px;line-height:1.45;font-weight:600;margin:0;text-wrap:pretty">Higher adoption means more incidents surfaced and resolved, and more women confident on bike and night rides, a high-value segment.</p>
+<p style="font-size:17px;line-height:1.45;font-weight:600;margin:0;text-wrap:pretty">Higher adoption means more incidents surfaced and resolved, and more women confident on bike and night rides, a high-value segment.</p>
 </section>
 
 <section id="scale" data-screen-label="03 Scale" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
@@ -606,7 +632,7 @@ html,body{overflow-anchor:none}
 <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#D93025"></span>Felt unsafe on a ride</span>
 <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#BDC1C6"></span>No incident</span>
 </div>
-<div style="background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:520px;font-size:14px;line-height:1.45">
+<div class="rstack" style="--a:'Incident';--b:'Response';background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:520px;font-size:14px;line-height:1.45">
 <div style="display:grid;grid-template-columns:72px 1fr 1fr;gap:14px;padding:12px 18px;font-size:11.5px;font-weight:600;color:#5B6470"><span>Participant</span><span>Incident</span><span>Response</span></div>
 <sc-for list="{{ riders }}" as="r" hint-placeholder-count="5"><div style="display:grid;grid-template-columns:72px 1fr 1fr;gap:14px;padding:11px 18px;border-top:1px solid #E3E6EA;align-items:start;color:{{ r.ink }}"><span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;flex:none;background:{{ r.dot }}"></span><b style="font-weight:600">{{ r.id }}</b></span><span>{{ r.moment }}</span><span>{{ r.did }}</span></div></sc-for>
 </div></div>
@@ -645,7 +671,7 @@ html,body{overflow-anchor:none}
 <div style="display:flex;flex-direction:column;gap:4px;background:#F6F7F9;border-radius:14px;padding:14px 16px"><b style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5B6470">PARTICIPANTS</b><span style="font-size:14px;line-height:1.5">6 women who use Rapido, Uber, Ola or BlaBla</span></div>
 <div style="display:flex;flex-direction:column;gap:4px;background:#F6F7F9;border-radius:14px;padding:14px 16px"><b style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5B6470">TIMEFRAME</b><span style="font-size:14px;line-height:1.5">1 week</span></div>
 </div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid #DDE1E6;border-radius:14px"><b style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5B6470">INITIAL HYPOTHESIS</b><span style="font-size:15px;line-height:1.55;color:#3A424C;text-wrap:pretty">Safety features are hard to find, rarely set up in advance, and hard to use discreetly mid-ride.</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid #DDE1E6;border-radius:14px"><b style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5B6470">INITIAL HYPOTHESIS</b><span style="font-size:15px;line-height:1.55;color:#3A424C;text-wrap:pretty">Safety features are hard to find, rarely set up in advance, and hard to use discreetly mid-ride.</span></div>
 </div>
 <div style="display:flex;flex-direction:column">
 <h3 style="font-size:18px;font-weight:700;margin:0 0 8px">Three key insights</h3>
@@ -661,7 +687,7 @@ html,body{overflow-anchor:none}
 </div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <h3 style="font-size:20px;font-weight:700;margin:0">Competitive audit</h3>
-<div style="background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:560px;font-size:14px;line-height:1.5">
+<div class="rstack" style="--a:'Strengths';--b:'Opportunities';background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:560px;font-size:14px;line-height:1.5">
 <div style="display:grid;grid-template-columns:.6fr 1.6fr 1.4fr;gap:16px;padding:14px 20px;font-size:12px;font-weight:600;color:#5B6470"><span>App</span><span>Strengths</span><span>Opportunities</span></div>
 <sc-for list="{{ comp }}" as="r" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:.6fr 1.6fr 1.4fr;gap:16px;padding:14px 20px;border-top:1px solid #E3E6EA"><b style="font-weight:600">{{ r.0 }}</b><span>{{ r.1 }}</span><span style="color:#3A424C">{{ r.2 }}</span></div></sc-for>
 </div></div>
@@ -749,19 +775,17 @@ html,body{overflow-anchor:none}
 <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
 <span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">WHAT RIDERS SAID</span>
 <h2 style="font-family:'Outfit',system-ui,sans-serif;font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance;color:#3C3C3C">Riders on the redesigned safety flow</h2>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">People I interviewed went through the prototype. This is what they had to say about it.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
 <blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I never knew what SOS would actually do. Now I know exactly who gets alerted, so I'd actually use it.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Ananya, 23</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Rider · usability test</span></figcaption>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
 <blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Setting up my contacts before the ride took a few seconds. I like that it's done before I need it.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Meera, 29</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Rider · usability test</span></figcaption>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
 <blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Being able to alert someone without unlocking my phone is the part that would make me book again at night.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Kavya, 26</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">Rider · usability test</span></figcaption>
 </figure>
 </div>
 </section>
@@ -875,7 +899,7 @@ class Component extends DCLogic {
         { n: 3, h: 'Riders want control over who sees their rides', assumed: 'Sharing every ride by default would help.', found: "P1 and P4 share on WhatsApp instead; P1 doesn't want constant parental monitoring.", quote: "I share on WhatsApp because I don't need my parents watching every ride.", by: 'P1', impl: 'Let riders set a sharing level per contact.' }
       ],
       comp: [
-        ['Bharat Taxi', 'Proactive setup prompts; clear feature explanations; check-ins on by default; ride-level sharing', 'In-app follow-up alongside phone calls, which are hard to take on a bike'],
+        ['Bharat Taxi', 'Proactive setup prompts; clear feature explanations; check-ins on by default; ride-level sharing', 'In-app follow-up alongside phone calls, which are hard to take on a bike'],
         ['Uber', 'Visible feature status; scheduled sharing and recording', 'Surface features beyond settings and prompt setup'],
         ['Rapido', 'One-tap trusted contacts', 'Setup prompts, saved sharing preferences, live location in SOS']
       ],
@@ -886,8 +910,8 @@ class Component extends DCLogic {
         { n: 3, key: 'toolkit', src: '../assets/b232b0dfe227fb54.jpg', ph: 'Rapido safety toolkit today', ins: 2, title: 'Shake-to-SOS with practice mode', what: 'Three shakes trigger SOS, even from the lock screen. Practice mode shows the full sequence without sending an alert.', why: 'It lowers interaction cost under stress and builds confidence.', rej: 'A single shake, which road vibration on bikes could trigger.' }
       ],
       also: [
-        { key: 'checkins', t: 'Ride check-ins', d: 'On by default, with opt-in trip recording.' },
-        { key: 'reached', t: 'Did you reach safely?', d: 'Asked after drop-off.' },
+        { key: 'checkins', t: 'Ride check-ins', d: 'On by default, with opt-in trip recording.' },
+        { key: 'reached', t: 'Did you reach safely?', d: 'Asked after drop-off.' },
         { key: 'report', t: 'Incident reporting', d: 'Structured reasons plus free text.' },
         { key: 'profile', t: 'Safety in Profile', d: 'A second entry with setup status.' }
       ],

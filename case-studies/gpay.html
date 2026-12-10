@@ -52,7 +52,23 @@
 [data-r=thp]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;padding:3px!important;border-radius:15px!important;margin-bottom:-56px}
 [data-r=thp] img{border-radius:12px!important}
 [data-r=th]>:nth-child(2),[data-r=th]>:nth-child(4){margin-top:20px}
-}</style><script>(function(){if(window.__respL)return;window.__respL=1;
+}</style><style id="__phoneTidy">
+@media (max-width:640px){
+[data-r=chips]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+[data-r=chips]>span:first-child{grid-column:1/-1;margin-bottom:2px!important}
+[data-r=chips]>button:nth-child(2):nth-last-child(odd){grid-column:1/-1}
+[data-r=chips]>button{position:relative;justify-content:center;height:40px!important;padding:0 10px!important;gap:0!important;border:1px solid #DDE0E4!important;border-radius:20px;background:#fff!important;overflow:hidden}
+[data-r=chips]>button>span:first-child{position:absolute;inset:0;width:auto!important;height:auto!important;border-radius:0!important;opacity:.16}
+.rstack{overflow:visible!important}
+.rstack>div{min-width:0!important}
+.rstack>div>div:first-child{display:none!important}
+.rstack>div>div:nth-child(2){border-top:0!important}
+.rstack>div>div{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;padding:16px 18px!important}
+.rstack>div>div>span::before{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B7280}
+.rstack>div>div>span:nth-child(2)::before{content:var(--a)}
+.rstack>div>div>span:nth-child(3)::before{content:var(--b)}
+}
+</style><script>(function(){if(window.__respL)return;window.__respL=1;
 function fit(){var mob=innerWidth<=640;document.querySelectorAll('[data-fit]').forEach(function(el){el.style.zoom='';if(!mob)return;var p=el.parentElement;if(!p)return;var cs=getComputedStyle(p),av=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),n=el.offsetWidth;if(n>av&&av>0)el.style.zoom=(av/n).toFixed(4);});}
 function mark(){var d=document,m=d.querySelector('main');if(m)m.setAttribute('data-r-main','');
 d.querySelectorAll('[style]').forEach(function(el){var s=el.style,g=s.gridTemplateColumns;
@@ -65,7 +81,13 @@ if(s.width==='280px'){var t=/^(none|0 0 auto)$/.test(s.flex)?el:(el.parentElemen
 });fit();}
 var tm=0;function sch(){if(tm)return;tm=setTimeout(function(){tm=0;mark()},200)}
 function go(){mark();new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});addEventListener('resize',sch);}
-if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script></head>
+if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script><style id="__wrap">
+:where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
+:where(h1,h2,h3,h4){text-wrap-style:balance}
+@media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
+</style><style id="__pt">
+@media (max-width:640px){[data-r=pt]{grid-template-columns:52px minmax(0,1fr) 62px!important}[data-r=pt]>:last-child{white-space:nowrap}}
+</style></head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
@@ -944,7 +966,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="font:500 11px/1 'Google Sans',sans-serif;letter-spacing:.12em;color:#0B57D0">GOOGLE PAY • DESIGN CASE STUDY</div>
 <h1 style="font-size:clamp(30px,4vw,42px);font-weight:500;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance">Designing Budget Tracking into Google Pay</h1>
 <p style="font-size:17px;line-height:1.55;color:#444746;margin:0;max-width:600px;text-wrap:pretty">Invisible spending created anxiety and drop-off risk for Google Pay, so I designed a spending view that categorises every payment automatically and adds a new engagement touchpoint outside the payment flow.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px 24px;padding-top:22px;margin-top:6px;border-top:1px solid #D9DBDE">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 24px;padding-top:22px;margin-top:6px;border-top:1px solid #D9DBDE">
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E">ROLE</span><span style="font-size:14px">Product Designer (solo)</span></div>
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E">TIMELINE</span><span style="font-size:14px">3 weeks</span></div>
 <div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E">TOOLS</span><span style="font-size:14px">Figma, Claude Design</span></div>
@@ -999,7 +1021,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>This is a clear opportunity for Google Pay.</b> Google Pay handles <a href="https://startuptalky.com/upi-transactions-september-2026/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(60,60,60,.35);transition:color .2s,text-decoration-color .2s" style-hover="color:#141414;text-decoration-color:#141414">32.3% of India's UPI transactions<span aria-hidden="true" style="font-size:.85em;margin-left:2px">›</span></a> <span style="font-size:12px;color:#5E5E5E">(StartupTalky, Aug 2026)</span>, so it already sees most of its users' everyday spending. Payment speed no longer sets apps apart, and the <a href="https://www.outlookmoney.com/personal-finance/the-next-upi-revolution-will-be-about-experiences-not-transactions" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(60,60,60,.35);transition:color .2s,text-decoration-color .2s" style-hover="color:#141414;text-decoration-color:#141414">next phase of UPI is about experiences, not transactions<span aria-hidden="true" style="font-size:.85em;margin-left:2px">›</span></a> <span style="font-size:12px;color:#5E5E5E">(Outlook Money)</span>. <a href="https://blog.google/intl/en-in/products/explore-communicate/introducing-ask-google-pay-and-expanding-everyday-credit/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(60,60,60,.35);transition:color .2s,text-decoration-color .2s" style-hover="color:#141414;text-decoration-color:#141414">Ask Google Pay<span aria-hidden="true" style="font-size:.85em;margin-left:2px">›</span></a> <span style="font-size:12px;color:#5E5E5E">(Google India blog)</span> is a first step, but it's opt-in. <b>The real opportunity is reaching users like P1, who would never opt in.</b></p>
 </div>
 <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
-<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#444746">
+<div class="stacklegend" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#444746">
 <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#D93025"></span>Underestimated by 25%+</span>
 <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#1E8E3E"></span>Close to actual</span>
 <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#BDC1C6"></span>Overestimated</span>
@@ -1056,7 +1078,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch;margin-top:8px">
 <div style="display:flex;flex-direction:column;gap:12px">
 <h3 style="font-size:20px;font-weight:500;margin:0">Competitive audit: other apps solve part of the problem</h3>
-<div style="background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:420px;font-size:14px;line-height:1.5">
+<div class="rstack" style="--a:'Gets right';--b:'Misses';background:#F6F7F9;border-radius:20px;overflow-x:auto"><div style="min-width:420px;font-size:14px;line-height:1.5">
 <div style="display:grid;grid-template-columns:.6fr 1.5fr 1.5fr;gap:16px;padding:14px 20px;font-size:12px;font-weight:500;color:#5E5E5E"><span>App</span><span>Gets right</span><span>Misses</span></div>
 <sc-for list="{{ comp }}" as="r" hint-placeholder-count="4"><div style="display:grid;grid-template-columns:.6fr 1.5fr 1.5fr;gap:16px;padding:14px 20px;border-top:1px solid #EFEFEF"><b>{{ r.0 }}</b><span>{{ r.1 }}</span><span style="color:#444746">{{ r.2 }}</span></div></sc-for>
 </div></div>
@@ -1148,19 +1170,17 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
 <span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">WHAT USERS SAID</span>
 <h2 style="font-family:'Outfit',system-ui,sans-serif;font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance;color:#3C3C3C">Users on the spending view</h2>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">People I interviewed went through the prototype. This is what they had to say about it.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
-<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I thought I spent maybe half of this. Seeing it by category was honestly a wake-up call.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Rohan, 28</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">User · usability test</span></figcaption>
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I thought I spent maybe half of this. Seeing it by category was honestly a wake-up call.”</blockquote>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
-<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I'd open GPay just to check this, even when I'm not paying anyone.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Aditi, 25</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">User · usability test</span></figcaption>
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I'd open GPay just to check this, even when I'm not paying anyone.”</blockquote>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
 <blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Setting a food budget took me less than a minute. The nudge when I'm close is exactly what I need.”</blockquote>
-<figcaption style="display:flex;flex-direction:column;gap:4px;font-family:'Outfit',system-ui,sans-serif"><span style="font-size:15px;font-weight:500;color:#3C3C3C">Karan, 32</span><span style="font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E5E5E;text-transform:uppercase">User · usability test</span></figcaption>
 </figure>
 </div>
 </section>
@@ -1181,7 +1201,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 </section>
 
-<footer style="width:100%;max-width:800px;margin:0 auto;border-top:1px solid #E3E3E3;padding-top:20px;font-size:13px;color:#5E5E5E;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span>Aayusha · Dec 2, 2026</span><span>Concept project. Not affiliated with Google.</span></footer>
+<footer style="width:100%;max-width:800px;margin:0 auto;border-top:1px solid #E3E3E3;padding-top:20px;font-size:13px;color:#5E5E5E;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span>Aayusha · December 2026</span><span>Concept project. Not affiliated with Google.</span></footer>
 </main>
 <div data-site-foot="" style="max-width:800px;margin:0 auto;padding:0 24px 64px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Outfit',system-ui,sans-serif;border-top:1px solid #EDEDED;padding-top:24px">
 <a href="../index.html#work" style="font-size:15px;color:#5E5E5E;text-decoration:none"><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' style='display:inline-block;vertical-align:-1px;margin-right:4px'><path d='M15 18l-6-6 6-6'/></svg>All work</a>
@@ -1273,7 +1293,7 @@ class Component extends DCLogic {
     ];
     const decisions=[
       {id:'amount',ph:'GPay amount screen today',src:'../assets/132df2a5bad340d8-r.jpg',init:{screen:'amount',...pay},title:'Category chip on the amount screen, pre-filled and optional',ins:'',why:'it captures the category inside the payment flow, with no added friction.',rej:'tagging on the Paid screen. Users dismiss it instantly.'},
-      {id:'details',ph:'GPay payment details today',src:'../assets/eae061b74a34ff10-r.jpg',init:{screen:'txn',selTxn:3},title:'Edit a category once, and the rule persists for that payee',ins:'#2',why:'editable categories build user trust in the data.',rej:'auto-tagging alone. It can\'t infer context like shared bills.'},
+      {id:'details',ph:'GPay payment details today',src:'../assets/eae061b74a34ff10-r.jpg',init:{screen:'txn',selTxn:3},title:'Edit a category once, and the rule persists for that payee',ins:'#2',why:'editable categories build user trust in the data.',rej:'auto-tagging alone. It can\'t infer context like shared bills.'},
       {id:'history',ph:'GPay history today',src:'../assets/c7c81df5075584a2-r.jpg',init:{screen:'spend'},title:'Major expenses grouped separately',ins:'#1',why:'it matches users\' mental model: one outlier explains the month.',rejLabel:'Parked for now:',rej:'a per-user “major” threshold. Fixed at ₹5,000 for consistent testing.'}
     ].map((d,i)=>({...d,n:i+1,rejLabel:d.rejLabel||'I rejected:'}));
     return {
@@ -1287,7 +1307,7 @@ class Component extends DCLogic {
       ivHigh:[['P2','59','₹30,000 › ₹51,000','+70%'],['P4','23','₹20,000 › ₹32,000','+60%'],['P1','36','₹45,000 › ~₹70,000','+56%'],['P6','21','₹28,000 › ₹40,000','+43%'],['P5','64','₹50,000 › ₹65,000','+30%'],['P3','58','₹12,000 › ₹15,000','+25%']].map(([id,age,spend,gap])=>({id,age,spend,gap,ink:'#1F1F1F',gapInk:'#B3261E',dot:'#D93025'})),
       ivLow:[['P7','25','₹1.17L › ₹1.17L','0%'],['P8','59','₹7–15k › ₹7,796','In range'],['P9','23','₹40–50k › ₹35,000','Over']].map(([id,age,spend,gap])=>({id,age,spend,gap,ink:'#5E5E5E',gapInk:'#5E5E5E',dot:(gap==='0%'||gap==='In range')?'#1E8E3E':'#BDC1C6'})),
       comp:[['Navi','Links cards and accounts, calendar view','Ignores payments outside Navi'],['Paytm','Auto-categories, monthly summary','Users can\'t correct a wrong category (Insight 2)'],['CRED','Big payments shown apart (#1)','No budget, premium-only'],['GPay','Full history, opt-in AI chat','Room to sort payments as people pay']],
-      goals:[['Users find their monthly total and set a budget unaided.','80%+ task success'],['Gap between guessed and actual spend shrinks.','Smaller perception gap'],['Payment completion time is unchanged.','No added friction']],
+      goals:[['Users find their monthly total and set a budget unaided.','80%+ task success'],['Gap between guessed and actual spend shrinks.','Smaller perception gap'],['Payment completion time is unchanged.','No added friction']],
       results:['Task success: found monthly total without help','Task success: set a budget without help','Guess vs actual gap','Time to complete a payment']
     };
   }
