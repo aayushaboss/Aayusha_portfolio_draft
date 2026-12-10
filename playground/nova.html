@@ -502,25 +502,20 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .full .recent .eyebrow{margin:0 4px 10px}.full.tight .phone .recent{display:none}
 .full:not(.short) .phone{padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 20px)}
 .full:not(.short) .phone.home,.full:not(.short) .phone.task{padding-top:calc(env(safe-area-inset-top) + 62px)}
-/* setup: the content sits in the middle, between the progress bar and the button */
-.full:not(.short) .ob>h1{margin-top:auto}
-.full:not(.short) .ob:first-child>.eyebrow{margin-top:auto;padding-top:34px}
-.full:not(.short) .ob:first-child>h1{margin-top:8px}
 .full .phone .ob h1{font-size:27px}
 .full .phone .ob:first-child h1{font-size:30px}
 .full .phone .ob p{font-size:14px}
 .full .phone .intro{font-size:15px;margin-top:14px}
-.full .phone .glass.choices{margin-top:28px}
 .full .phone .ob .choices .line{min-height:72px;font-size:14.5px}
 .full .phone .what small{font-size:12px;margin-top:4px}
 .full .phone .summary .line>small{font-size:14px}
 .full .phone .connect{font-size:12.5px;padding:10px 16px}
-.full .phone .glass.note-card{padding:20px 18px;font-size:14.5px;margin-top:30px}
+.full .phone .glass.note-card{padding:20px 18px;font-size:14.5px}
 .full .phone .ob .rank{width:26px;height:26px;font-size:12px}
 /* controls: easy to hit, not oversized */
 .full .phone .ob .next{height:56px;font-size:15px}
 .full .phone .auth .next{height:52px}
-.full .phone .ob .quiet{height:46px;font-size:14px}
+.full .phone .ob .quiet{height:44px;font-size:14px}
 .full .phone .slide{height:60px;font-size:12px}
 .full .phone .slide .knob{width:50px;height:50px;top:5px;left:5px}
 .full .phone .slide .trail{width:calc(var(--x) + 56px)}
@@ -546,7 +541,30 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .full .phone .ob .choices .line{min-height:62px}
 .full .phone .recent{display:none}
 .full .phone.task .sheet li{padding:11px 0}
-.full:not(.short) .ob:first-child>.eyebrow{padding-top:0}
+}
+</style>
+<style id="__onboard">
+/* standard onboarding: progress on top, title at a fixed height, content centred, actions anchored at the bottom */
+@media (min-height:521px){
+.phone{--btn:46px;--slot:38px}
+.full .phone{--btn:56px;--slot:44px}
+.phone .obsteps{flex:none;width:100%;height:24px;justify-content:center;margin:0;gap:0}
+.phone .obsteps>span{width:100%}
+.phone .obsteps i{height:3px}
+.phone .obsteps small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.full .phone .obsteps{padding:0 40px}
+.phone .ob:not(:first-child)>h1{margin:24px 0 8px}
+.full .phone .ob:not(:first-child)>h1{margin:40px 0 10px}
+.phone .ob>.glass.choices,.phone .ob>.glass.note-card{margin-top:auto;margin-bottom:auto}
+.phone .ob>.next,.phone .ob>.slide{margin:0 0 var(--slot)}
+.phone .ob>.next:has(+.quiet){margin-bottom:0}
+.phone .ob>.next.ghost{height:var(--slot);margin:var(--btn) 0 0;box-shadow:none;color:#9a9ca4;font-size:13px}
+.phone .ob>.quiet{height:var(--slot)}
+/* welcome: the visual takes the top, words sit just above the button */
+.phone .ob:first-child>.eyebrow{display:none}
+.phone .ob:first-child>canvas.face{order:-1;margin-top:auto!important;margin-bottom:auto!important}
+.phone .ob:first-child>h1{margin:0}
+.phone .ob:first-child>.intro{margin:10px 0 28px;padding:0}
 }
 </style>
 <style id="__wrap">
