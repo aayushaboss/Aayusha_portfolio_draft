@@ -496,6 +496,59 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .full .close,.full .back{width:32px;height:32px}
 .full .close::before,.full .back::before{content:"";position:absolute;inset:-6px}
 </style>
+<style id="__balance">
+.phone .recent{display:none}
+.full .phone .recent{display:block;margin-top:22px}
+.full .recent .eyebrow{margin:0 4px 10px}.full.tight .phone .recent{display:none}
+.full:not(.short) .phone{padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 20px)}
+.full:not(.short) .phone.home,.full:not(.short) .phone.task{padding-top:calc(env(safe-area-inset-top) + 62px)}
+/* setup: the content sits in the middle, between the progress bar and the button */
+.full:not(.short) .ob>h1{margin-top:auto}
+.full:not(.short) .ob:first-child>.eyebrow{margin-top:auto;padding-top:34px}
+.full:not(.short) .ob:first-child>h1{margin-top:8px}
+.full .phone .ob h1{font-size:27px}
+.full .phone .ob:first-child h1{font-size:30px}
+.full .phone .ob p{font-size:14px}
+.full .phone .intro{font-size:15px;margin-top:14px}
+.full .phone .glass.choices{margin-top:28px}
+.full .phone .ob .choices .line{min-height:72px;font-size:14.5px}
+.full .phone .what small{font-size:12px;margin-top:4px}
+.full .phone .summary .line>small{font-size:14px}
+.full .phone .connect{font-size:12.5px;padding:10px 16px}
+.full .phone .glass.note-card{padding:20px 18px;font-size:14.5px;margin-top:30px}
+.full .phone .ob .rank{width:26px;height:26px;font-size:12px}
+/* controls: easy to hit, not oversized */
+.full .phone .ob .next{height:56px;font-size:15px}
+.full .phone .auth .next{height:52px}
+.full .phone .ob .quiet{height:46px;font-size:14px}
+.full .phone .slide{height:60px;font-size:12px}
+.full .phone .slide .knob{width:50px;height:50px;top:5px;left:5px}
+.full .phone .slide .trail{width:calc(var(--x) + 56px)}
+.full .phone .confirm{height:56px;font-size:12px}
+.full .phone .dock{height:62px}
+.full .phone .dock button,.full .phone .dock button.on,.full .phone .dock button i{height:46px;min-width:46px}
+.full .phone .dock button i{width:46px;font-size:17px}
+/* home and task screens */
+.full .phone header h1{font-size:30px}
+.full .phone .count{padding:20px 22px 22px;margin-bottom:12px}
+.full .phone .count b{font-size:52px}
+.full .phone .count p{font-size:14px}
+.full .phone .cards{gap:10px}
+.full .phone .cards .glass{padding:15px 16px;font-size:14.5px}
+.full .phone .cards small{font-size:12px;margin-top:3px}
+.full .phone .line{min-height:56px;font-size:14px}
+.full .phone .recent .line{min-height:50px;font-size:13.5px}
+.full .phone .line small{font-size:12px}
+.full .phone.task .sheet{margin-top:24px;padding:20px 20px 10px}
+.full .phone.task .sheet li{font-size:14.5px;padding:16px 0}
+.full .phone.task .list{margin-top:12px}
+@media (max-height:700px){
+.full .phone .ob .choices .line{min-height:62px}
+.full .phone .recent{display:none}
+.full .phone.task .sheet li{padding:11px 0}
+.full:not(.short) .ob:first-child>.eyebrow{padding-top:0}
+}
+</style>
 <style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
 :where(h1,h2,h3,h4){text-wrap-style:balance}
@@ -575,6 +628,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
         <div class="glass" data-task="email" role="button" tabindex="0"><span class="ic">✉</span><div>Email replies<small>4 drafts</small></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></div>
         <div class="glass" data-task="report" role="button" tabindex="0"><span class="ic">▤</span><div>Weekly report<small>Due Friday</small></div><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></div>
       </div>
+      <div class="recent"><div class="eyebrow">Recent</div><div class="glass list"></div></div>
     </div>
     <div class="view" data-view="Activity">
       <div class="glass list">
@@ -714,7 +768,7 @@ document.querySelectorAll('.face').forEach(c=>{
     lookX+=(gx-lookX)*.016;lookY+=(gy-lookY)*.016;
     const yaw=1.05+lookX*.32,pitch=lookY*.2,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
     c.shown+=(c.wake-c.shown)*.07;
-    const loose=Math.max(0,1-c.shown),S=Math.min(h,w*1.12),U=S/2.55,mid=w/2,top=(h-S)/2+U*1.08,dash=Math.max(1,S/235);
+    const loose=Math.max(0,1-c.shown),S=Math.min(h,w*1.12),U=S/2.55,mid=w/2+S*.034,top=(h-S)/2+U*1.08,dash=Math.max(1,S/235);
     const talking=performance.now()<talkUntil||c.dataset.talk;
     const jaw=0;
     g.fillStyle='#f4f3ef';
@@ -960,8 +1014,8 @@ const fit=()=>{
   const tall=Math.min(844,innerHeight-56);
   stage.style.width=framed?Math.round(tall*390/844)+'px':'';stage.style.height=framed?tall+'px':'';
   const W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
-  const short=H<520&&W>H,s=framed?(short?Math.min(1.1,W/380):Math.min(W/300,H/620)):Math.min(1,W/(short?380:300),short?1:H/620);
-  full.classList.toggle('short',short);
+  const short=H<520&&W>H,s=Math.min(1,W/(short?380:300),short?1:H/620);
+  full.classList.toggle('short',short);full.classList.toggle('tight',H/s<740);
   figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=Math.min(W/s,framed?380:460)+'px';p.style.height=Math.max(620,H/s)+'px';p.style.transform='translateX(-50%) scale('+s+')'});
 };
 function openFull(){
@@ -1111,6 +1165,10 @@ const clearPick=()=>home.querySelector('.cards .on')?.classList.remove('on');
 let fresh=false;
 const listIn=name=>home.querySelector('.view[data-view="'+name+'"] .list');
 const entry=(name,note)=>{const x=el('div','','line');x.append(el('span',name),el('small',note));return x};
+/* Recent mirrors the latest three things in Activity */
+{const feed=listIn('Activity'),recent=home.querySelector('.recent .list');
+const mirror=()=>recent.replaceChildren(...[...feed.children].slice(0,2).map(n=>n.cloneNode(true)));
+new MutationObserver(mirror).observe(feed,{childList:true,subtree:true});mirror();}
 function firstDay(){
   if(fresh)return;fresh=true;
   home.querySelector('header .eyebrow').textContent='Your first day';
