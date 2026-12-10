@@ -572,10 +572,21 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .phone .ob .connect{flex:none;min-width:0;font-size:11px;padding:7px 12px}
 .full .phone .ob .connect{font-size:12.5px;padding:9px 15px}
 
-/* notifications: what will actually arrive */
-.phone .note-card time{flex:none;align-self:flex-start;margin-top:6px;font-size:10.5px;color:#6f727b}
-.phone .notes>.note-card:nth-child(2){opacity:.85}
-.phone .notes>.note-card:nth-child(3){opacity:.68}
+/* notifications: a picture of the lock screen, deliberately unlike the tappable cards */
+.phone .ob>.lockshot{flex:0 1 330px;min-height:0;overflow:hidden;align-self:center;width:84%;margin-top:var(--gap);padding:22px 10px 0;border:1px solid #ffffff2b;border-bottom:0;border-radius:36px 36px 0 0;background:linear-gradient(#ffffff0d,#ffffff03);text-align:center;pointer-events:none;user-select:none;-webkit-mask:linear-gradient(#000 68%,transparent);mask:linear-gradient(#000 68%,transparent)}
+.phone .lk-time{font-size:42px;font-weight:200;line-height:1;letter-spacing:-.02em;color:#f2f3f5}
+.full .phone .lk-time{font-size:52px}
+.phone .lk-date{margin:6px 0 18px;font-size:11px;color:#8b8e97}
+.phone .lk-note{display:flex;align-items:center;gap:9px;margin-top:6px;padding:9px 10px;border-radius:14px;background:#ffffff17;text-align:left}
+.phone .lk-note b{width:24px;height:24px;flex:none;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0d0e11;background:linear-gradient(158deg,#fff,#c3c7cf 55%,#eef0f3)}
+.phone .lk-note span{flex:1;min-width:0;font-size:11px;font-weight:400;line-height:1.35;color:#f2f3f5}
+.full .phone .lk-note span{font-size:12px}
+.phone .lk-note small{display:block;font-size:10.5px;font-weight:300;color:#a4a7af}
+.phone .lk-note time{flex:none;align-self:flex-start;font-size:9.5px;color:#8b8e97}
+.ob.on .lk-note{animation:lkin .8s cubic-bezier(.2,.8,.2,1) .5s both}
+.ob.on .lk-note+.lk-note{animation-delay:1.1s}
+@keyframes lkin{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.ob.on .lk-note{animation:none}}
 
 /* summary: one quiet list */
 .phone .ob>.summary{gap:0;padding:2px 14px 2px 12px;border-radius:20px;background:#ffffff09;box-shadow:inset 0 0 0 1px #ffffff17}
@@ -668,7 +679,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   </div>
   <div class="ob">
     <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3"><span><i class="done"></i><i class="done"></i><i class="done"></i><i></i></span><small>Step 3 of 4</small></div><h1>Turn on notifications</h1><p>Know when a draft needs you.</p>
-    <div class="notes"><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="what">Meeting brief is ready<small>Design review at 10:00</small></span><time>now</time></div><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></span><span class="what">4 replies drafted<small>Waiting for your approval</small></span><time>9:12</time></div><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V18a2.5 2.5 0 0 1-2.500 2.500h-8.500A2.5 2.5 0 0 1 4.500 18V6A2.500 2.500 0 0 1 7 3.500Z"/><path d="M8.500 15.500v-2M11.500 15.500v-4.500M14.500 15.500v-3"/></svg></span><span class="what">Weekly report due<small>Friday at 17:00</small></span><time>Mon</time></div></div>
+    <div class="lockshot" role="img" aria-label="Preview: Nova alerts on your lock screen"><div class="lk-time">9:41</div><div class="lk-date">Friday, 11 December</div><div class="lk-note"><b>N</b><span>Meeting brief is ready<small>Design review at 10:00</small></span><time>now</time></div><div class="lk-note"><b>N</b><span>4 replies drafted<small>Waiting for your approval</small></span><time>9:12</time></div></div>
     <button class="next notify" data-hold>Turn on</button>
     <button class="quiet later">Not now</button>
   </div>
