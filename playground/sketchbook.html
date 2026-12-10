@@ -27,7 +27,9 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 .zoom{position:fixed;z-index:2;inset:0;display:grid;place-items:center;padding:64px 16px 24px;background:#1c0c06f5;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;cursor:zoom-out}
 .zoom.show{opacity:1;visibility:visible}
 .zoom [hidden]{display:none}
-.zoom video{width:min(100%,1100px);background:#fdfdfb}
+.zoom .btn.voice{position:absolute;left:50%;top:auto;right:auto;bottom:24px;transform:translateX(-50%);width:auto;height:44px;padding:0 22px;border-radius:22px}
+.zoom .btn.voice[hidden]{display:none}
+.zoom video{width:min(100%,1100px,calc((100vh - 200px)*16/9));background:#fdfdfb}
 .zoom img{max-width:100%;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
 .zoom .btn{position:absolute;right:18px;top:max(14px,env(safe-area-inset-top))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -44,7 +46,7 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
   <div class="where" id="where" aria-live="polite"></div>
   <button class="btn" id="next" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
 </div>
-<div class="zoom" id="zoom" role="dialog" aria-label="Artwork"><button class="btn" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button><img alt=""><video muted loop playsinline aria-label="Animated turnaround of three characters"></video></div>
+<div class="zoom" id="zoom" role="dialog" aria-label="Artwork"><button class="btn" aria-label="Close"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button><img alt=""><button class="btn voice" type="button" hidden>Play sound</button><video muted loop playsinline aria-label="Animated turnaround of three characters"></video></div>
 
 <script>
 const W=600,H=820,S=Math.min(innerWidth,innerHeight)<700?1.5:2;                       /* page size in drawing units */
@@ -66,6 +68,10 @@ const ART={
   'turn-right':'Right profile sketches of the frog, capybara and duck',
   'turn-quarter':'Three-quarter view sketches of the frog, capybara and duck',
   turn:'Animated turnaround of the frog, capybara and duck',
+  octopus:'Animation of a red octopus crawling, leaping and landing',
+  mushroom:'Rough animation of a circle turning into a mushroom character',
+  cats:'Animated scene of three cat characters talking in a bedroom',
+  acting:'Line animation of a man in glasses talking with his hands',
   'home-plan':'Sketch of the exterior and floor plan of the hippo\u2019s studio apartment',
   'home-top':'Rough top view of the apartment interior',
   'home-value':'Greyscale value study of the apartment interior',
@@ -121,16 +127,39 @@ const duo=(heading,a,b)=>(g,z)=>{paper(g);type(g,heading,92);art(g,z,a,95,159,41
 const ILL='Illustration',DESIGN='Character design',CHAR='Character studies',THREE='3D · Blender';
 const CONCEPT='Concept art',EXPLORE='Character exploration';
 const TURN={x:45,y:250,w:510,h:281};
+const MOTION='Animation',FRAME={x:64,y:260,w:472,h:266};
+/* the pictures that play, and the film behind each one */
+const FILMS={turn:'turnaround',octopus:'octopus',mushroom:'mushroom',cats:'cats',acting:'acting'};
+/* the clips with a voice track; they stay silent until asked */
+const SOUND=new Set(['cats','acting']);
+const PILL={x:190,y:540,w:220,h:40};
+function pill(g,on){
+  const {x,y,w,h}=PILL;
+  g.save();g.beginPath();g.roundRect(x,y,w,h,h/2);g.fillStyle=on?INK:'#e9e3d7';g.fill();g.strokeStyle=INK;g.lineWidth=1.2;g.stroke();
+  /* a little speaker, with waves when it is on and a cross when it is off */
+  const ink=on?'#e9e3d7':INK,sx=x+24,sy=y+h/2;
+  g.fillStyle=g.strokeStyle=ink;g.lineWidth=1.8;g.lineCap='round';
+  g.beginPath();g.moveTo(sx,sy-4);g.lineTo(sx+5,sy-4);g.lineTo(sx+11,sy-9);g.lineTo(sx+11,sy+9);g.lineTo(sx+5,sy+4);g.lineTo(sx,sy+4);g.closePath();g.fill();
+  g.beginPath();
+  if(on){g.arc(sx+12,sy,5,-.9,.9);g.moveTo(sx+12+9*Math.cos(-.9),sy+9*Math.sin(-.9));g.arc(sx+12,sy,9,-.9,.9)}
+  else{g.moveTo(sx+15,sy-4);g.lineTo(sx+23,sy+4);g.moveTo(sx+23,sy-4);g.lineTo(sx+15,sy+4)}
+  g.stroke();g.restore();
+  type(g,on?'Sound on':'Play sound',y+h/2+5,{size:11,color:ink,x:x+w/2+16});
+}
+const reel=(name,title,caption)=>(g,z)=>{paper(g);type(g,MOTION,92);
+  g.strokeStyle='#4a392538';g.lineWidth=1;g.strokeRect(FRAME.x-.5,FRAME.y-.5,FRAME.w+1,FRAME.h+1);
+  script(g,title,646,70);type(g,caption,H-80,{color:SOFT});z.push({...FRAME,name});
+  if(SOUND.has(name)){pill(g,false);z.push({x:PILL.x,y:PILL.y-8,w:PILL.w,h:PILL.h+16,name:'sound:'+name})}};
 
 const PAGES=[
   /* cover */
   g=>{paper(g);type(g,'Aayusha',110);type(g,'Previous work in Photoshop and Blender',134,{size:12});
     art(g,[],'swan',160,236,280,300,[.08,.3,.86,.56]);
-    script(g,'Digital Journal',652,86);type(g,'Illustration · Character · Concept · 3D',H-80,{size:12,color:SOFT});},
+    script(g,'Digital Journal',652,86);type(g,'Illustration · Character · Animation · 3D',H-80,{size:12,color:SOFT});},
   /* contents */
   g=>{paper(g);script(g,'Contents',190);
-    [['01',ILL],['02',DESIGN],['03',CONCEPT],['04',EXPLORE],['05',CHAR],['06','3D']].forEach(([n,t],k)=>{
-      const y=278+k*64;type(g,n,y,{x:132,align:'left',color:SOFT});type(g,t,y,{x:190,align:'left'});
+    [['01',ILL],['02',DESIGN],['03',CONCEPT],['04',EXPLORE],['05',CHAR],['06',MOTION],['07','3D']].forEach(([n,t],k)=>{
+      const y=272+k*61;type(g,n,y,{x:132,align:'left',color:SOFT});type(g,t,y,{x:190,align:'left'});
       g.fillStyle='#4a392530';g.fillRect(132,y+23,336,1);
     });
     type(g,'Tap any piece to enlarge',H-80,{color:SOFT,size:11});},
@@ -165,35 +194,69 @@ const PAGES=[
     g.fillStyle='#4a392540';g.fillRect(88,570,426,1);
     script(g,'Faces',668,70);type(g,'Caricature · Shape exploration',H-80,{color:SOFT});},
   plate(CHAR,'portraits',420,420,'Portraits · Value and colour'),
+  /* animation */
+  reel('octopus','Leap','Creature animation · Colour'),
+  reel('mushroom','Morph','Transformation · Rough pass'),
+  reel('cats','Dialogue','Scene animation · Flat colour'),
+  reel('acting','Acting','Character performance · Tie-down'),
   plate(THREE,'plane',420,420,'Stylised aeroplane model',[.22,0,.52,1]),
   plate(THREE,'head',380,500,'Stylised sculpture in 3D',[.24,0,.44,1]),
   /* back cover */
   g=>{paper(g);script(g,'Thank you',440,96);}
 ];
-const MOVING=10;
 const sheets=[],zones=[];
 function paint(){
   PAGES.forEach((draw,n)=>{const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);g.imageSmoothingQuality='high';seed=11+n*97;zones[n]=[];draw(g,zones[n]);sheets[n]=c});
   const c=document.createElement('canvas');c.width=W*S;c.height=H*S;const g=c.getContext('2d');g.scale(S,S);paper(g);sheets.blank=c;
 }
 
-/* ---------- the turnaround plays on its page ---------- */
-const clip=document.createElement('video');
-clip.muted=true;clip.loop=true;clip.playsInline=true;clip.preload='auto';clip.src='sketchbook/turnaround.mp4';
-let plain=null,shown=-1;
-function frame(source){
-  const g=sheets[MOVING].getContext('2d'),{x,y,w,h}=TURN;
+/* ---------- animations play on their own pages ---------- */
+let movies=[];
+function frame(m,source){
+  const g=sheets[m.page].getContext('2d'),{x,y,w,h}=m.box;
   g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
-  g.drawImage(plain,x*S,y*S,w*S,h*S,x*S,y*S,w*S,h*S);
+  g.drawImage(m.plain,x*S,y*S,w*S,h*S,x*S,y*S,w*S,h*S);
   g.globalCompositeOperation='multiply';g.drawImage(source,x*S,y*S,w*S,h*S);
   g.globalCompositeOperation='source-over';
 }
+/* keeps a clean copy of each moving page, then shows the first picture on it */
+function setUpMovies(){
+  zones.forEach((list,page)=>list.filter(z=>FILMS[z.name]).forEach(box=>{
+    const plain=document.createElement('canvas');plain.width=W*S;plain.height=H*S;plain.getContext('2d').drawImage(sheets[page],0,0);
+    const video=document.createElement('video');video.muted=true;video.loop=true;video.playsInline=true;
+    const m={page,box,video,plain,src:'sketchbook/'+FILMS[box.name]+'.mp4',shown:-1};
+    if(img[box.name].naturalWidth)frame(m,img[box.name]);
+    movies.push(m);
+  }));
+}
+let voice=null;
+/* gives one clip its voice and silences the rest; null silences all */
+function setVoice(name){
+  if(voice===name)return;voice=name;
+  for(const m of movies){
+    const on=m.box.name===name;m.video.muted=!on;
+    if(!SOUND.has(m.box.name))continue;
+    const g=sheets[m.page].getContext('2d');g.setTransform(S,0,0,S,0,0);pill(g,on);g.setTransform(1,0,0,1,0,0);
+    if(fit[m.page])shrink(m.page);
+    /* start the line from the beginning so nothing is missed */
+    if(on){if(!m.video.src)m.video.src=m.src;m.video.currentTime=0;m.video.play().catch(()=>{})}
+  }
+  request();
+}
 function live(){
-  const open=ready&&!document.hidden&&(two?left(view)===MOVING||right(view)===MOVING:view===MOVING);
-  if(open&&!turn&&clip.readyState>=2){
-    if(open&&clip.paused&&!matchMedia('(prefers-reduced-motion:reduce)').matches)clip.play().catch(()=>{});
-    if(clip.currentTime!==shown){shown=clip.currentTime;frame(clip);if(fit[MOVING])shrink(MOVING);request()}
-  }else if(!open&&!turn&&!clip.paused&&!zoom.classList.contains('show'))clip.pause();
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  for(const m of movies){
+    const open=ready&&!document.hidden&&(two?left(view)===m.page||right(view)===m.page:view===m.page),v=m.video;
+    if(open&&!turn){
+      /* a film is only fetched once its page is opened */
+      if(!v.src){v.preload='auto';v.src=m.src}
+      if(v.paused&&!calm)v.play().catch(()=>{});
+      if(v.readyState>=2&&v.currentTime!==m.shown){m.shown=v.currentTime;frame(m,v);if(fit[m.page])shrink(m.page);request()}
+    }else if(!open&&!turn){
+      if(voice===m.box.name)setVoice(null);
+      if(!v.paused)v.pause();
+    }
+  }
   requestAnimationFrame(live);
 }
 
@@ -326,8 +389,8 @@ function draw(){
 const request=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
 
 /* ---------- turning ---------- */
-const NAMES=['cover','illustration','illustration','illustration','character design','character design','concept art','exploration','character studies','3D','end'];
-const SINGLE=['cover','contents',...Array(5).fill('illustration'),...Array(4).fill('character design'),...Array(2).fill('concept art'),...Array(2).fill('exploration'),...Array(2).fill('character studies'),'3D','3D','end'];
+const NAMES=['cover','illustration','illustration','illustration','character design','character design','concept art','exploration','character studies','animation','animation','3D','end'];
+const SINGLE=['cover','contents',...Array(5).fill('illustration'),...Array(4).fill('character design'),...Array(2).fill('concept art'),...Array(2).fill('exploration'),...Array(2).fill('character studies'),...Array(4).fill('animation'),'3D','3D','end'];
 const $=id=>document.getElementById(id);
 function status(){
   $('where').textContent=two?NAMES[view]:SINGLE[view];
@@ -364,7 +427,7 @@ function under(x,y){
 }
 desk.onpointerdown=e=>{if(turn)return;desk.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,dir:0,last:e.clientX,v:0}};
 desk.onpointermove=e=>{
-  if(!down){const u=!turn&&ready&&under(e.clientX,e.clientY);desk.style.cursor=u&&u.art?'zoom-in':'';return}
+  if(!down){const u=!turn&&ready&&under(e.clientX,e.clientY);desk.style.cursor=u&&u.art?(u.art.name.startsWith('sound:')?'pointer':'zoom-in'):'';return}
   const dx=e.clientX-down.x;down.v=e.clientX-down.last;down.last=e.clientX;
   if(!down.dir&&Math.abs(dx)>8){
     const dir=dx<0?1:-1,from=dir>0?view:view-1;
@@ -381,19 +444,28 @@ desk.onpointerup=desk.onpointercancel=e=>{
   }
   if(e.type==='pointercancel')return;
   const u=under(e.clientX,e.clientY);
-  if(u&&u.art){enlarge(u.art.name);return}
+  if(u&&u.art){
+    const [kind,clipName]=u.art.name.split(':');
+    if(kind==='sound')setVoice(voice===clipName?null:clipName);else enlarge(kind);
+    return;
+  }
   if(view===0){flip(1);return}
   const mid=two?spine():vw/2;flip(e.clientX<mid-(two?0:PW*.15)?-1:1);
 };
 const zoom=$('zoom');
 const big=zoom.querySelector('video');
+const speak=zoom.querySelector('.voice');
+const label=()=>{speak.textContent=big.muted?'Play sound':'Mute'};
+speak.onclick=e=>{e.stopPropagation();big.muted=!big.muted;if(!big.muted){big.currentTime=0;big.play().catch(()=>{})}label()};
 function enlarge(name){
-  const i=zoom.querySelector('img'),moving=name==='turn';
+  /* sound carries over if it was already on for this clip */
+  big.muted=voice!==name;setVoice(null);speak.hidden=!SOUND.has(name);label();
+  const i=zoom.querySelector('img'),moving=!!FILMS[name];
   i.hidden=moving;big.hidden=!moving;
-  if(moving){big.src=clip.src;big.play().catch(()=>{})}else{i.src=img[name].src;i.alt=ART[name]}
+  if(moving){big.src='sketchbook/'+FILMS[name]+'.mp4';big.setAttribute('aria-label',ART[name]);big.play().catch(()=>{})}else{i.src=img[name].src;i.alt=ART[name]}
   zoom.classList.add('show');setTimeout(()=>zoom.querySelector('button').focus(),60);
 }
-zoom.onclick=()=>{zoom.classList.remove('show');big.pause()};
+zoom.onclick=()=>{zoom.classList.remove('show');big.pause();big.muted=true};
 addEventListener('keydown',e=>{
   if(zoom.classList.contains('show')){if(e.key==='Escape')zoom.onclick();return}
   if(e.key==='ArrowRight')flip(1);
@@ -406,8 +478,7 @@ Promise.all(Object.keys(ART).map(load))
   .then(()=>Promise.race([Promise.all(['400 14px "Roboto Mono"','80px "Mrs Saint Delafield"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}))
   .then(()=>{
     paint();
-    plain=document.createElement('canvas');plain.width=W*S;plain.height=H*S;plain.getContext('2d').drawImage(sheets[MOVING],0,0);
-    if(img.turn.naturalWidth)frame(img.turn);
+    setUpMovies();
     ready=true;size();status();live();
   });
 </script>
