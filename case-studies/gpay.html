@@ -95,6 +95,100 @@ if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script
 </style><script id="__phonefit">
 (function(){function fit(){document.querySelectorAll('[data-pf]').forEach(function(e){var w=e.offsetWidth;if(!w)return;e.style.setProperty('--b',(w<100?3:5)+'px');e.style.setProperty('--r',Math.round(w*.13)+'px')})}
 setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)})();
+</script><style id="__pm">
+.pm-hint,.pm-actions,.pm-close,.pm-back{display:none}
+@media (max-width:700px){
+[data-pm]{padding:16px 14px!important;gap:12px!important;scroll-margin-top:60px!important}
+[data-pm]>*{order:5}
+[data-pm]>[data-pm-head]{order:1;gap:10px!important;justify-content:center!important}
+[data-pm-head]>:first-child{width:100%;align-items:center}
+[data-pm-head]>:first-child>:nth-child(2){display:none!important}
+[data-pm-head]>:last-child{width:100%}
+[data-pm-head]>:last-child>button{flex:1;justify-content:center}
+[data-pm]>.pm-hint{display:block;order:2;margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:#55585e}
+[data-pm]>[data-pm-stage]{order:3;gap:10px!important}
+[data-pm]>.pm-actions{display:flex;order:4;flex-direction:column;align-items:center;gap:2px}
+@media (max-height:680px){[data-pm]{padding:12px!important;gap:8px!important}[data-pm]>[data-pm-head]{gap:8px!important}[data-pm]>[data-pm-stage]{gap:8px!important}[data-pm-cap]{min-height:76px!important}.pm-full{height:42px!important}.pm-more{height:28px!important}}
+[data-pm-chips]{flex-wrap:nowrap!important;overflow-x:auto;column-gap:18px!important;scrollbar-width:none;justify-content:safe center}
+[data-pm-chips]>span:first-child{display:none!important}
+[data-pm-chips]>button{flex:none}
+[data-pm-line]{display:none!important}
+[data-pm-cap]{order:0!important;width:100%!important;min-height:88px;text-align:center;align-items:center;justify-content:center;gap:4px!important}
+[data-pm-cap]>span:first-child{font-size:14.5px!important}
+[data-pm-cap]>span:nth-child(2){font-size:13px!important;line-height:1.45!important}
+[data-pm-phone]{order:1!important;flex:none!important;transform:scale(var(--ps,.7))!important;transform-origin:top center;margin:0 auto calc(var(--ph,634px) * (var(--ps,.7) - 1))!important}
+[data-pm-info]{padding-top:0!important;max-width:none!important;flex-basis:100%!important;gap:12px!important}
+[data-pm-info]>:has(button){justify-content:center;flex-wrap:nowrap!important;gap:5px!important}
+[data-pm-info]>:has(button)>button{padding:0 9px!important;font-size:11.5px!important;white-space:nowrap}
+[data-pm]:not([data-pm-open])>[data-pm-stage]>[data-pm-info]>:not(:has(button)){display:none!important}
+[data-pm]:not([data-pm-open])>[data-pm-stage]>[data-pm-info]:not(:has(button)){display:none!important}
+[data-pm]:not([data-pm-open])>[data-pm-extra]{display:none!important}
+[data-pm-mode=guided]>[data-pm-extra]{display:none!important}
+.pm-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:23px;background:#17181b;color:#fff;font:500 15px/1 inherit;font-family:inherit;cursor:pointer}
+.pm-more{height:34px;border:0;background:none;color:#44474d;font-family:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+[data-pm-mode=guided] .pm-more{display:none}
+html.pm-fs,html.pm-fs body{overflow:hidden!important}
+html.pm-fs .pm-back{display:block;position:fixed;inset:0;background:#101113;z-index:2147483000}
+html.pm-fs [data-pm-phone]{position:fixed!important;left:50%!important;top:calc(50% + 24px)!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--fs,1))!important;transform-origin:center;z-index:2147483001!important;box-shadow:none!important}
+html.pm-fs .pm-close{display:flex;position:fixed;top:10px;right:12px;z-index:2147483002;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:14px;cursor:pointer}
+}
+</style><script id="__pmjs">
+(function(){
+var small=matchMedia('(max-width:700px)'),card,fitted='';
+var ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
+function byText(t){return [].filter.call(document.querySelectorAll('main button'),function(b){return b.textContent.indexOf(t)>-1&&b.textContent.length<40})[0]}
+function tag(el,name){if(el&&!el.hasAttribute(name))el.setAttribute(name,'')}
+function make(tagName,cls,html){var e=document.createElement(tagName);e.className=cls;if(html)e.innerHTML=html;if(tagName==='button')e.type='button';return e}
+function setup(){
+  var b=byText('Explore yourself');if(!b)return false;
+  card=b.parentElement.parentElement.parentElement;tag(card,'data-pm');
+  var head=card.children[0];tag(head,'data-pm-head');
+  var stage=[].filter.call(card.children,function(c){return c!==head&&!/^pm-/.test(c.className||'')})[0];if(!stage)return false;
+  tag(stage,'data-pm-stage');
+  var guided=stage.children.length===1,mode=guided?'guided':'explore';
+  var phone;
+  if(guided){var s=stage.firstElementChild,k=s.children;if(k.length<4)return false;tag(k[0],'data-pm-chips');phone=k[1];tag(k[2],'data-pm-line');tag(k[k.length-1],'data-pm-cap')}
+  else{phone=stage.children[0];tag(stage.children[1],'data-pm-info')}
+  tag(phone,'data-pm-phone');
+  [].forEach.call(card.children,function(c){if(c!==head&&c!==stage&&!/^pm-/.test(c.className||''))tag(c,'data-pm-extra')});
+  var hint=card.querySelector(':scope>.pm-hint');
+  if(!hint){hint=make('p','pm-hint');card.appendChild(hint)}
+  var text=guided?'':'Tap the phone to use it, just like the real app.';
+  if(hint.textContent!==text)hint.textContent=text;
+  hint.style.display=guided?'none':'';
+  var act=card.querySelector(':scope>.pm-actions');
+  if(!act){act=make('div','pm-actions');var full=make('button','pm-full',ICON+'<span>Try it full screen</span>'),more=make('button','pm-more');more.textContent='What to try';
+    full.onclick=openFull;more.onclick=function(){var o=card.toggleAttribute('data-pm-open');more.textContent=o?'Hide tips':'What to try'};
+    act.appendChild(full);act.appendChild(more);card.appendChild(act)}
+  if(card.getAttribute('data-pm-mode')!==mode){card.setAttribute('data-pm-mode',mode);card.removeAttribute('data-pm-open');act.querySelector('.pm-more').textContent='What to try';fitted=''}
+  if(!document.querySelector('body>.pm-back')){var back=make('div','pm-back'),x=make('button','pm-close','Close &#10005;');x.onclick=closeFull;document.body.appendChild(back);document.body.appendChild(x)}
+  return true;
+}
+function fit(){
+  if(!small.matches||!setup())return;
+  var phone=card.querySelector('[data-pm-phone]');if(!phone||!phone.offsetHeight)return;
+  var ph=phone.offsetHeight,pw=phone.offsetWidth;
+  phone.style.setProperty('--ph',ph+'px');
+  phone.style.setProperty('--fs',Math.min((innerWidth-12)/pw,(innerHeight-64)/ph).toFixed(4));
+  if(document.documentElement.classList.contains('pm-fs')||card.hasAttribute('data-pm-open'))return;
+  var cur=parseFloat(card.style.getPropertyValue('--ps'))||.7;
+  var rest=card.offsetHeight-ph*cur;
+  var next=Math.max(.36,Math.min(1,(innerHeight-56-14-rest)/ph));
+  if(Math.abs(next-cur)>.008||!fitted){card.style.setProperty('--ps',next.toFixed(4));fitted='y'}
+}
+function openFull(){
+  var explore=byText('Explore yourself');
+  if(card.getAttribute('data-pm-mode')==='guided'&&explore)explore.click();
+  var tries=0;(function go(){setup();if(card.getAttribute('data-pm-mode')!=='explore'&&tries++<20)return setTimeout(go,60);fit();document.documentElement.classList.add('pm-fs');history.pushState({pmfs:1},'')})();
+}
+function hide(){document.documentElement.classList.remove('pm-fs')}
+function closeFull(){if(history.state&&history.state.pmfs)history.back();else hide()}
+addEventListener('popstate',hide);
+addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('pm-fs'))closeFull()});
+addEventListener('resize',function(){if(!small.matches)hide();fitted='';fit()});
+document.addEventListener('click',function(){setTimeout(fit,80);setTimeout(fit,500)});
+setInterval(fit,500);
+})();
 </script></head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
