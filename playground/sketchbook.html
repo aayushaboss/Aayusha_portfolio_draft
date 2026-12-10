@@ -189,7 +189,7 @@ const reel=(name,title,caption)=>(g,z)=>{paper(g);type(g,MOTION,92);
   if(SOUND.has(name)){knob(g,false);z.push({x:KNOB.x-36,y:KNOB.y-30,w:72,h:60,name:'sound:'+name})}};
 
 /* number, title, first page */
-const SECTIONS=[['01',ILL,2],['02',DESIGN,7],['03',CONCEPT,11],['04',EXPLORE,13],['05',CHAR,15],['06',MOTION,17],['07','3D',21]];
+const SECTIONS=[['01',ILL,2],['02',DESIGN,7],['03',CONCEPT,9],['04',EXPLORE,11],['05',CHAR,13],['06',MOTION,15],['07','3D',19]];
 const PAGES=[
   /* cover */
   g=>{paper(g);type(g,'Aayusha',110);type(g,'Previous work in Photoshop and Blender',134,{size:12});
@@ -212,10 +212,6 @@ const PAGES=[
   /* character design */
   (g,z)=>{paper(g);type(g,DESIGN,92);lines(g,z,'lineup',45,235,510);
     script(g,'Lineup',600,70);type(g,'Size comparison · Colour pass',H-80,{color:SOFT});},
-  (g,z)=>{paper(g);type(g,DESIGN,92);lines(g,z,'turn-left',70,135,460);lines(g,z,'turn-right',60,440,480);
-    type(g,'Turnaround · Profile views',H-80,{color:SOFT});},
-  (g,z)=>{paper(g);type(g,DESIGN,92);lines(g,z,'turn-quarter',50,235,500);
-    script(g,'Roughs',630,70);type(g,'Three-quarter view · Line',H-80,{color:SOFT});},
   (g,z)=>{paper(g);type(g,DESIGN,92);script(g,'Turnaround',630,70);type(g,'360° rotation · Line test',H-80,{color:SOFT});
     z.push({...TURN,name:'turn'});},
   /* concept art: where they all live */
@@ -442,8 +438,8 @@ function draw(){
 const request=()=>{if(!queued){queued=true;requestAnimationFrame(draw)}};
 
 /* ---------- turning ---------- */
-const NAMES=['cover','illustration','illustration','illustration','character design','character design','concept art','exploration','character studies','animation','animation','3D','end'];
-const SINGLE=['cover','contents',...Array(5).fill('illustration'),...Array(4).fill('character design'),...Array(2).fill('concept art'),...Array(2).fill('exploration'),...Array(2).fill('character studies'),...Array(4).fill('animation'),'3D','3D','end'];
+const NAMES=['cover','illustration','illustration','illustration','character design','concept art','exploration','character studies','animation','animation','3D','end'];
+const SINGLE=['cover','contents',...Array(5).fill('illustration'),...Array(2).fill('character design'),...Array(2).fill('concept art'),...Array(2).fill('exploration'),...Array(2).fill('character studies'),...Array(4).fill('animation'),'3D','3D','end'];
 const $=id=>document.getElementById(id);
 function status(){
   $('here').textContent=two?NAMES[view]:SINGLE[view];
