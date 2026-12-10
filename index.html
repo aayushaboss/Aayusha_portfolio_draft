@@ -58,15 +58,25 @@ addEventListener("click", function (e) {
 .navbtn{display:none}
 @media (max-width:640px){
 .sitenav{position:relative;z-index:20}
+.sitenav>a,.sitenav .navbtn{position:relative;z-index:3;transition:color .45s ease,background .45s ease}
 .sitenav .navbtn{display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px 0;padding:0;border:0;border-radius:50%;background:none;color:#141414;cursor:pointer}
-.sitenav .navbtn path{transition:d .35s ease}
-.navopen .sitenav .navbtn{background:#F4F4F4}
-.navopen .sitenav .navbtn path{d:path("M5 5l10 10M15 5 5 15")}
-.sitenav>div{position:absolute;right:-4px;top:44px;flex-direction:column;gap:0!important;min-width:180px;padding:6px;background:#fff;border:1px solid #EDEDED;border-radius:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.22);font-size:15px;opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .3s ease,translate .3s ease,visibility 0s .3s}
-.navopen .sitenav>div{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s ease,translate .3s ease}
-.sitenav>div>a{padding:11px 14px;border-radius:12px}
-.sitenav>div>a:active{background:#F4F4F4}
+.navopen,.navopen body{overflow:hidden}
+.navopen .sitenav .navbtn{background:#fff}
+.sitenav .navbtn path{transform-origin:10px 10px;transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .25s ease}
+.navopen .sitenav .navbtn path:nth-child(1){transform:rotate(45deg) translateY(4.5px)}
+.navopen .sitenav .navbtn path:nth-child(2){opacity:0}
+.navopen .sitenav .navbtn path:nth-child(3){transform:rotate(-45deg) translateY(-4.5px)}
+/* the menu: a soft light sheet that sweeps out from the button */
+.sitenav>div{position:fixed;inset:0;z-index:2;flex-direction:column;justify-content:center;gap:0!important;padding:0 28px;background:#F4F4F4;counter-reset:menu;visibility:hidden;clip-path:circle(0 at calc(100% - 36px) 54px);transition:clip-path .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.navopen .sitenav>div{visibility:visible;clip-path:circle(150% at calc(100% - 36px) 54px);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+.sitenav>div>a{display:flex;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid #E1E1E1;color:#141414!important;font-size:36px;font-weight:400;letter-spacing:-.025em;line-height:1.1;counter-increment:menu;opacity:0;translate:0 42px;transition:opacity .2s ease,translate .2s ease}
+.sitenav>div>a::before{content:"0" counter(menu);width:18px;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.04em;color:#D9482B}
+.sitenav>div>a::after{content:"";width:9px;height:9px;margin:0 4px 0 auto;border:solid #14141466;border-width:1.5px 1.5px 0 0;rotate:45deg}
+.sitenav>div>a:active{color:#D9482B!important}
+.navopen .sitenav>div>a{opacity:1;translate:0 0;transition:opacity .5s ease var(--d),translate .75s cubic-bezier(.16,1,.3,1) var(--d)}
+.sitenav>div>a:nth-child(1){--d:.26s}.sitenav>div>a:nth-child(2){--d:.33s}.sitenav>div>a:nth-child(3){--d:.4s}.sitenav>div>a:nth-child(4){--d:.47s}
 }
+@media (max-width:640px) and (prefers-reduced-motion:reduce){.sitenav>div,.sitenav>div>a{transition:none!important}}
 </style><script>(function(){function set(on){document.documentElement.classList.toggle('navopen',on);var b=document.querySelector('.navbtn');if(b)b.setAttribute('aria-expanded',on)}
 document.addEventListener('click',function(e){var t=e.target;if(t.closest&&t.closest('.navbtn')){set(!document.documentElement.classList.contains('navopen'));return}set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
@@ -287,7 +297,7 @@ a:hover{color:#141414}
 
 <nav class="sitenav" style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px">
 <a href="#top" style="font-weight:500">Portfolio</a>
-<button type="button" class="navbtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 7h14M3 13h14"></path></svg></button>
+<button type="button" class="navbtn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5.5h14"/><path d="M3 10h14"/><path d="M3 14.5h14"/></svg></button>
 <div style="display:flex;gap:20px;color:#5E5E5E">
 <a href="#work" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Work</a>
 <a href="#playground" style="color:#5E5E5E;transition:color .35s ease" style-hover="color:#141414">Playground</a>
@@ -300,7 +310,7 @@ a:hover{color:#141414}
 <img data-reveal="" src="assets/0dbd9b55dc694fad.webp" alt="Aayusha" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#F4F4F4">
 <h1 data-reveal="" style="margin:0;font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1">Hi, I'm Aayusha</h1>
 <p data-reveal="" style="margin:0;font-size:15px;color:#5E5E5E">Product Designer</p>
-<p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#444746;text-wrap:pretty">With a background in 2D animation, where I worked on the IPL opening titles two years running, I bring motion and storytelling into product design. I've shipped <span style="white-space:nowrap">end-to-end</span> designs for a placement platform and two websites at Aerostar, using Claude Code to prototype, test early and ship faster.</p>
+<p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#444746;text-wrap:wrap">With a background in 2D animation, where I worked on the IPL opening titles two years running, I bring motion and storytelling into product design. I've shipped <span style="white-space:nowrap">end-to-end</span> designs for a placement platform and two websites at Aerostar, using Claude Code to prototype, test early and&nbsp;ship&nbsp;faster.</p>
 <div data-reveal="" style="display:flex;gap:8px;font-size:15px;flex-wrap:wrap">
 <a href="mailto:aayusha71102@gmail.com" style="border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a>
 </div>

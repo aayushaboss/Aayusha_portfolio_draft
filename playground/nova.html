@@ -358,7 +358,7 @@ body.locked{overflow:hidden}
 /* ---------- same page language as the case studies ---------- */
 html{background:#fff}
 body.case{font-family:Outfit,system-ui,sans-serif;color:#3C3C3C;background:#fff}
-.topbar{display:flex;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid #EDEDED;font-size:13px}
+.topbar{display:flex;justify-content:space-between;gap:16px;padding:8px 24px;border-bottom:1px solid #EDEDED;font-size:13px}
 .topbar a{display:flex;align-items:center;gap:6px;color:#5E5E5E;text-decoration:none}
 .topbar a:hover{color:#3C3C3C}
 .intro{max-width:848px;margin:0 auto;padding:56px 24px 0}
@@ -411,10 +411,69 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   body.case .screens{padding-left:20px!important;padding-right:20px!important;scroll-padding:0 20px;justify-content:flex-start}
   body.case .screens figure{scroll-snap-align:start}
 }
+.obsteps{width:100%;flex-direction:column;align-items:center;gap:8px;margin:2px 0 18px}
+.obsteps>span{display:flex;gap:6px;width:112px}
+.obsteps small{font-size:10.5px;color:#9a9ca4;letter-spacing:.04em}
+.phone .ob h1{font-size:26px}
+.ob .choices .line{min-height:64px;width:100%}
+.ob button.line{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.ob button.line+button.line{border-top:1px solid #ffffff12}
+.ob .what{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:13px;min-width:0}
+.ob .what small{white-space:normal}
+.ob .rank{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:500;color:#0d0e11;box-shadow:inset 0 0 0 1px #ffffff38;transition:background var(--move)}
+.ob [aria-pressed=true] .rank,.connect.on,.sw:not(.off),.ob .note-card .dot{background:linear-gradient(158deg,#fff 0%,#e6e8ec 26%,#c3c7cf 46%,#f7f8fa 60%,#d3d6dd 80%,#eef0f3 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #9aa0aa;color:#0b0b0c}
+/* switches: a white metal track with a dark knob */
+.sw:not(.off)::after{background:linear-gradient(165deg,#3a3c42,#0d0e11 70%)}
+.sw:not(.off)::before{opacity:0}
+.ob .next:disabled{opacity:.35;cursor:default}
+.ob .next.ghost{background:none;color:#e6e7ea;box-shadow:inset 0 0 0 1px #ffffff30}
+.ob .quiet{background:none;border:0;color:#9a9ca4;font:inherit;font-size:13px;height:42px;flex:none;cursor:pointer;width:100%}
+.ob .linked{min-height:18px}
+.ob .line[data-off]{display:none!important}
+.ob .choices .line:not([data-off]){border-top:1px solid #ffffff12}
+.ob .choices .line.top,.ob .choices .line:first-child{border-top:0}
+.cards .glass[data-off],.count .bar i[data-off]{display:none!important}
+.phone .glass.note-card{width:100%;margin-top:26px;padding:16px;display:flex;gap:12px;align-items:center;text-align:left;flex:none}
+.ob .note-card .dot{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-weight:500}
+.ob .notify{margin-top:auto}
+.ob .summary small{white-space:normal;text-align:right;color:#e6e7ea;font-size:12px}
+/* connecting a tool: account, permission, sync */
+.scrim{position:absolute;inset:-60px -20px -22px;background:#000a;opacity:0;visibility:hidden;transition:opacity var(--move),visibility 0s .7s;z-index:8}
+.auth{position:absolute;left:-10px;right:-10px;bottom:-12px;z-index:9;background:#17181c;border-radius:28px;padding:18px 18px 14px;box-shadow:inset 0 1px 0 #ffffff1c,0 -18px 40px #0009;translate:0 108%;visibility:hidden;transition:translate var(--move),visibility 0s .7s;text-align:left}
+.ob.linking .scrim{opacity:1;visibility:visible;transition:opacity var(--move)}
+.ob.linking .auth{translate:0 0;visibility:visible;transition:translate var(--move)}
+.auth-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.auth-top b{font-weight:500;font-size:15px}
+.auth-top small{font-size:10.5px;color:#9a9ca4}
+.auth .pane{display:none;flex-direction:column;gap:8px;min-height:208px}
+.auth .pane.on{display:flex;animation:rise var(--move) both}
+.account{background:#ffffff0d;border:0;border-radius:16px;color:inherit;font:inherit;padding:12px 14px;cursor:pointer;display:flex}
+.auth ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:4px 0 8px;font-size:13px}
+.auth li::before{display:inline-block;width:20px}
+.auth li.yes::before{content:"✓"}
+.auth li.no{color:#9a9ca4}
+.auth li.no::before{content:"✕"}
+.auth .next{margin-top:auto;height:48px}
+.auth [data-pane=sync]{align-items:center;justify-content:center;text-align:center}
+.spin{width:38px;height:38px;border-radius:50%;border:2px solid #ffffff22;border-top-color:#fff;animation:spin360 .9s linear infinite;display:grid;place-items:center}
+@keyframes spin360{to{rotate:360deg}}
+.auth.finished .spin{animation:none;border:0;background:linear-gradient(158deg,#fff,#c3c7cf 55%,#eef0f3)}
+.auth.finished .spin::after{content:"✓";color:#0b0b0c;font-size:18px}
+.auth .meter{width:150px;height:3px;border-radius:3px;background:#ffffff1f;overflow:hidden}
+.auth .meter i{display:block;height:100%;width:0;background:#fff;transition:width .9s ease}
 /* first day: tasks arrive one at a time */
 .cards .glass{transition:background .6s ease,color .6s ease,opacity var(--move),translate var(--move)}
 .cards .glass.waiting{opacity:0;visibility:hidden;translate:0 8px}
 .phone .empty{padding:22px 4px;text-align:center}
+</style>
+<style id="__hierarchy">
+/* one bright line per row; everything supporting it sits back */
+.phone .what small,.phone .account small,.phone .note-card small{color:#7d808a!important;font-weight:300}
+.phone .what small{margin-top:3px}
+.phone .obsteps small,.phone .auth-top small{color:#6f727b}
+.phone .ob p,.phone .auth .pane>p{color:#8b8e97}
+.phone .summary .line>span{color:#8b8e97;font-weight:300}
+.phone .summary .line>small{color:#f2f3f5!important;font-size:13px}
 </style>
 <style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
@@ -424,8 +483,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 <body class="case">
 
 <nav class="topbar">
-  <a href="../index.html#playground"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Back</a>
-  <a href="ramen.html">Next: Order Up!<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+  <a href="../index.html#playground" aria-label="Back" style="display:grid;place-items:center;width:40px;height:40px;margin-left:-12px;"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;width:18px;height:18px;flex:none"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></a>
 </nav>
 
 <header class="intro">
@@ -449,23 +507,35 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   <div class="ob on">
     <div class="eyebrow">Work agent</div><h1>Meet Nova</h1>
     <canvas class="face" id="meet" style="width:300px;height:310px;margin:4px 0 0" data-wake="0.9"></canvas>
-    <p class="intro">Hand off the busywork.<br>You just approve.</p>
+    <p class="intro">Your AI assistant<br>for everyday work.</p>
     <button class="next">Get started</button>
   </div>
   <div class="ob">
-    <div class="obsteps" aria-label="Step 1 of 3"><i class="done"></i><i></i><i></i></div><h1>What should Nova handle?</h1><p>Pick the work you want off your plate.</p>
-    <div class="glass list choices"><div class="line"><span>Meeting briefs</span><span class="sw"></span></div><div class="line"><span>Email replies</span><span class="sw"></span></div><div class="line"><span>Weekly reports</span><span class="sw"></span></div><div class="line"><span>Travel booking</span><span class="sw off"></span></div></div>
-    <button class="next">Continue</button>
+    <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span><i class="done"></i><i></i><i></i><i></i></span><small>Step 1 of 4</small></div><h1>Your priorities</h1><p>Tap in order of importance.</p>
+    <div class="glass list choices jobs"><button class="line" data-job="brief" aria-pressed="false"><span class="what">Be ready for meetings<small>Meeting briefs</small></span><span class="rank"></span></button><button class="line" data-job="email" aria-pressed="false"><span class="what">Clear my inbox<small>Email replies</small></span><span class="rank"></span></button><button class="line" data-job="report" aria-pressed="false"><span class="what">Report on time<small>Weekly reports</small></span><span class="rank"></span></button></div>
+    <button class="next" disabled>Continue</button>
   </div>
   <div class="ob">
-    <div class="obsteps" aria-label="Step 2 of 3"><i class="done"></i><i class="done"></i><i></i></div><h1>Connect your tools</h1><p>Nova only reads what you allow.</p>
-    <div class="glass list choices"><div class="line"><span>Calendar</span><button class="connect" aria-pressed="false">Connect</button></div><div class="line"><span>Email</span><button class="connect" aria-pressed="false">Connect</button></div><div class="line"><span>Documents</span><button class="connect" aria-pressed="false">Connect</button></div></div>
-    <button class="next">Continue</button>
+    <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2"><span><i class="done"></i><i class="done"></i><i></i><i></i></span><small>Step 2 of 4</small></div><h1>Connect your tools</h1><p class="linked" aria-live="polite">0 connected</p>
+    <div class="glass list choices"><div class="line" data-for="brief" data-tool="Google Calendar" data-note="Finds your meetings" data-scope="View your events" data-count="12 events"><span class="what">Google Calendar<small>Finds your meetings</small></span><button class="connect">Connect</button></div><div class="line" data-for="email" data-tool="Gmail" data-note="Drafts your replies" data-scope="Read mail and save drafts" data-count="4 threads"><span class="what">Gmail<small>Drafts your replies</small></span><button class="connect">Connect</button></div><div class="line" data-for="report" data-tool="Google Drive" data-note="Pulls report data" data-scope="View your files" data-count="8 files"><span class="what">Google Drive<small>Pulls report data</small></span><button class="connect">Connect</button></div></div>
+    <button class="next ghost">Skip for now</button>
+    <div class="scrim"></div>
+    <div class="auth" role="dialog" aria-modal="true" aria-label="Connect tool">
+      <div class="auth-top"><b class="auth-name"></b><small class="auth-step" aria-live="polite"></small></div>
+      <div class="pane" data-pane="account"><p>Choose an account</p><button class="account"><span class="what">alex@work.example<small>Work</small></span></button><button class="account"><span class="what">alex@home.example<small>Personal</small></span></button><button class="quiet cancel">Cancel</button></div>
+      <div class="pane" data-pane="allow"><p>Nova will be able to</p><ul><li class="yes"></li><li class="no">Never send or delete anything</li></ul><button class="next allow" data-hold>Allow</button><button class="quiet cancel">Cancel</button></div>
+      <div class="pane" data-pane="sync" aria-live="polite"><span class="spin"></span><b class="sync-title"></b><p class="sync-note"></p><span class="meter"><i></i></span></div>
+    </div>
   </div>
   <div class="ob">
-    <div class="obsteps" aria-label="Step 3 of 3"><i class="done"></i><i class="done"></i><i class="done"></i></div><h1>How should Nova sound?</h1><p>You can change this any time.</p>
-    <div class="pills"><button class="on">Brief</button><button>Balanced</button><button>Detailed</button></div>
-    <div class="glass sample"><div class="eyebrow">Preview</div><p aria-live="polite">Design review at 10. Agenda ready.</p></div>
+    <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3"><span><i class="done"></i><i class="done"></i><i class="done"></i><i></i></span><small>Step 3 of 4</small></div><h1>Turn on notifications</h1><p>Know when a draft needs you.</p>
+    <div class="glass note-card"><span class="dot">N</span><span class="what">Meeting brief is ready<small>Design review at 10:00. Tap to approve.</small></span></div>
+    <button class="next notify" data-hold>Turn on</button>
+    <button class="quiet later">Not now</button>
+  </div>
+  <div class="ob">
+    <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4"><span><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></span><small>Step 4 of 4</small></div><h1>Nova is ready</h1><p>Nothing sends until you approve.</p>
+    <div class="glass list choices summary"><div class="line"><span>Top priority</span><small data-sum="top"></small></div><div class="line"><span>Connected</span><small data-sum="tools"></small></div><div class="line"><span>Notifications</span><small data-sum="notify"></small></div></div>
     <div class="slide" id="slide"><span class="trail"></span><span class="words">Slide to start</span><span class="knob" role="slider" aria-label="Slide to start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div>
   </div>
 </div>
@@ -547,7 +617,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
       </div>
     </div></div>
   </div>
-  <div class="credit"><span>3D head: "<a href="https://sketchfab.com/3d-models/female-head-sculpt-19a3001d053948d982126692396115c3">Female head sculpt</a>" by riceart, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, redrawn as dots.</span><a href="../index.html#playground">Back to portfolio</a></div>
+  <div class="credit"><span>3D head: "<a href="https://sketchfab.com/3d-models/female-head-sculpt-19a3001d053948d982126692396115c3">Female head sculpt</a>" by riceart, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, redrawn as dots.</span><a href="ramen.html">Next: Order Up!</a></div>
 </section>
 
 <div class="full" id="full" role="dialog" aria-label="Nova full screen">
@@ -894,14 +964,83 @@ const obs=[...document.querySelectorAll('.ob')];
 function obGo(n){
   obAt=Math.max(0,Math.min(obs.length-1,n));
   obs.forEach((o,i)=>o.classList.toggle('on',i===obAt));
+  closeSheet();
+  if(obAt===obs.length-1)summary();
   full.classList.toggle('deep',step>0||obAt>0);
 }
-document.querySelectorAll('.ob .next').forEach(b=>b.addEventListener('click',()=>obGo(obAt+1)));
-document.querySelectorAll('.connect').forEach(b=>b.onclick=()=>{
-  const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.textContent=on?'Connected':'Connect';
+document.querySelectorAll('.ob .next:not([data-hold])').forEach(b=>b.addEventListener('click',()=>obGo(obAt+1)));
+/* priorities: tap order is the ranking */
+const jobRows=[...document.querySelectorAll('.jobs .line')];
+let ranked=[],notifyOn=false;
+const jobs=()=>ranked;
+function carry(){
+  jobRows.forEach(r=>{const n=ranked.indexOf(r.dataset.job);r.setAttribute('aria-pressed',n>-1);r.querySelector('.rank').textContent=n>-1?n+1:''});
+  jobRows[0].closest('.ob').querySelector('.next').disabled=!ranked.length;
+  /* later steps list only what was picked, most important first */
+  document.querySelectorAll('.ob .choices').forEach(list=>{
+    const rows=[...list.querySelectorAll('[data-for]')];if(!rows.length)return;
+    rows.forEach(r=>r.toggleAttribute('data-off',!ranked.includes(r.dataset.for)));
+    ranked.forEach(j=>{const r=rows.find(x=>x.dataset.for===j);list.appendChild(r)});
+    rows.forEach(r=>r.classList.toggle('top',r.dataset.for===ranked[0]));
+  });
+  status();
+}
+jobRows.forEach(r=>r.addEventListener('click',()=>{const j=r.dataset.job;ranked=ranked.includes(j)?ranked.filter(x=>x!==j):[...ranked,j];carry()}));
+
+/* connecting a tool takes three clear steps */
+const auth=document.querySelector('.auth'),linkPage=auth.closest('.ob'),skip=linkPage.querySelector('.next.ghost');
+const toolRows=()=>[...linkPage.querySelectorAll('[data-tool]:not([data-off])')];
+const linkedTools=()=>toolRows().filter(r=>r.querySelector('.connect.on'));
+let linking=null,authTimers=[];
+function status(){
+  const all=toolRows().length,n=linkedTools().length;
+  linkPage.querySelector('.linked').textContent=n+' of '+all+' connected';
+  skip.textContent=n?'Continue':'Skip for now';skip.classList.toggle('ghost',!n);
+}
+function pane(name,label){
+  auth.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
+  auth.querySelector('.auth-step').textContent=label;
+}
+function closeSheet(){authTimers.forEach(clearTimeout);authTimers=[];linking=null;linkPage.classList.remove('linking')}
+linkPage.querySelectorAll('[data-tool]').forEach(r=>r.querySelector('.connect').addEventListener('click',()=>{
+  const b=r.querySelector('.connect');
+  if(b.classList.contains('on'))return;
+  linking=r;auth.classList.remove('finished');
+  auth.querySelector('.auth-name').textContent=r.dataset.tool;
+  auth.querySelector('li.yes').textContent=r.dataset.scope;
+  pane('account','1 of 3');linkPage.classList.add('linking');
+}));
+auth.querySelectorAll('.account').forEach(a=>a.addEventListener('click',()=>pane('allow','2 of 3')));
+auth.querySelectorAll('.cancel').forEach(c=>c.addEventListener('click',closeSheet));
+auth.querySelector('.allow').addEventListener('click',()=>{
+  const r=linking,title=auth.querySelector('.sync-title'),note=auth.querySelector('.sync-note'),bar=auth.querySelector('.meter i');
+  title.textContent='Connecting…';note.textContent='Signing in to '+r.dataset.tool;
+  bar.style.width='0';pane('sync','3 of 3');
+  authTimers.push(setTimeout(()=>bar.style.width='45%',60));
+  authTimers.push(setTimeout(()=>{title.textContent='Syncing…';note.textContent='Reading '+r.dataset.count;bar.style.width='100%'},1100));
+  authTimers.push(setTimeout(()=>{
+    auth.classList.add('finished');title.textContent='Connected';note.textContent=r.dataset.count+' synced';
+    const b=r.querySelector('.connect');b.classList.add('on');b.textContent='Connected';
+    r.querySelector('.what small').textContent=r.dataset.count+' synced';status();
+  },2300));
+  authTimers.push(setTimeout(closeSheet,3400));
 });
-const SAMPLES={Brief:'Design review at 10. Agenda ready.',Balanced:'You have a design review at 10. I have the agenda and four replies ready for you.',Detailed:'Good morning. Your design review starts at 10 with five people. I prepared the agenda, drafted four replies and started your weekly report.'};
-document.querySelectorAll('.ob .pills button').forEach(b=>b.addEventListener('click',()=>document.querySelector('.sample p').textContent=SAMPLES[b.textContent]));
+
+/* notifications, then a summary of what was set up */
+const bell=document.querySelector('.notify'),bellPage=bell.closest('.ob');
+function summary(){
+  const sum=n=>document.querySelector('[data-sum="'+n+'"]');
+  const top=jobRows.find(r=>r.dataset.job===ranked[0]);
+  sum('top').textContent=top?top.querySelector('.what').firstChild.textContent:'None';
+  sum('tools').textContent=linkedTools().map(r=>r.dataset.tool.replace('Google ','')).join(', ')||'None yet';
+  sum('notify').textContent=notifyOn?'On':'Off';
+}
+bell.addEventListener('click',()=>{
+  if(bell.disabled)return;notifyOn=true;bell.textContent='Notifications on ✓';bell.disabled=true;summary();
+  setTimeout(()=>{if(bellPage.classList.contains('on'))obGo(obAt+1);bell.disabled=false;bell.textContent='Turn on'},900);
+});
+bellPage.querySelector('.later').addEventListener('click',()=>{notifyOn=false;obGo(obAt+1)});
+carry();
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeFull()});
 /* leaving the browser's full screen closes the prototype too */
@@ -927,14 +1066,15 @@ function openTask(id){
   if(done.has(id))approve.dataset.done='1';else delete approve.dataset.done;
   approve.say(done.has(id)?'Approved':'Hold to approve');
 }
+const mine=()=>[...home.querySelectorAll('.cards .glass:not([data-off])')];
 function markDone(id){
   done.add(id);approve.dataset.done='1';
   const card=home.querySelector('[data-task="'+id+'"]');
   card.classList.add('done');card.querySelector('.ic').textContent='✓';card.querySelector('small').textContent='Approved';
-  const left=3-done.size;
+  const left=mine().filter(c=>!done.has(c.dataset.task)).length;
   home.querySelector('.count b').textContent=left||'✓';
   home.querySelector('.count p').textContent=left?(left===1?'task to approve':'tasks to approve'):'All caught up';
-  home.querySelectorAll('.bar i').forEach((i,n)=>i.classList.toggle('done',n<done.size));
+  home.querySelectorAll('.bar i').forEach((i,n)=>i.classList.toggle('done',n<mine().length-left));
 }
 /* move to a screen: swap in full screen, slide the row on a phone-width page */
 function goTo(n){
@@ -949,15 +1089,20 @@ const entry=(name,note)=>{const x=el('div','','line');x.append(el('span',name),e
 function firstDay(){
   if(fresh)return;fresh=true;
   home.querySelector('header .eyebrow').textContent='Your first day';
-  const tools=[...document.querySelectorAll('.connect.on')].map(b=>b.previousElementSibling.textContent+' connected');
+  [...home.querySelectorAll('[data-view=Settings] .line')].find(l=>l.textContent.includes('Notifications')).querySelector('.sw').classList.toggle('off',!notifyOn);
+  const tools=linkedTools().map(r=>r.dataset.tool+' connected');
   listIn('Activity').replaceChildren(...['Setup complete',...tools].map(t=>entry(t,'Just now')));
   listIn('Files').replaceChildren(el('p','No files yet. What Nova prepares for you will appear here.','empty'));
-  const cards=[...home.querySelectorAll('.cards .glass')],num=home.querySelector('.count b'),note=home.querySelector('.count p');
+  const picked=jobs();
+  home.querySelectorAll('.cards .glass').forEach(c=>c.toggleAttribute('data-off',!picked.includes(c.dataset.task)));
+  home.querySelectorAll('.bar i').forEach((i,n)=>i.toggleAttribute('data-off',n>=picked.length));
+  picked.forEach(j=>{const c=home.querySelector('.cards [data-task="'+j+'"]');c.parentNode.appendChild(c)});
+  const cards=mine(),num=home.querySelector('.count b'),note=home.querySelector('.count p');
   cards.forEach(c=>c.classList.add('waiting'));
   num.textContent='0';note.textContent='Nova is preparing your first tasks';
   cards.forEach((c,i)=>setTimeout(()=>{
     c.classList.remove('waiting');
-    const left=i+1-done.size;
+    const left=cards.slice(0,i+1).filter(x=>!done.has(x.dataset.task)).length;
     num.textContent=left;
     if(i===cards.length-1)note.textContent=left===1?'task to approve':'tasks to approve';
   },1500+i*750));

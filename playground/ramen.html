@@ -12,7 +12,10 @@
 html,body{height:100%;overflow:hidden}
 body{background:#FFCE2E;background-image:radial-gradient(circle at 50% 30%,#FFE15A,#FFC21F 75%);font-family:'Silkscreen',ui-monospace,monospace;color:#5A1632;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
-header{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+header{width:100%;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:13px}
+header>:first-child{justify-self:start}
+a.onward{color:#fff;font-weight:700;font-size:3.2cqw;text-decoration:none;text-shadow:2px 2px 0 #171316;padding:.9cqw 2cqw 0}
+@media (max-width:360px){header{font-size:11.5px}#count{font-size:11px}}
 a.back{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-items:center;padding:8px 4px}
 .wrap{width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4.500vh,40px)}
 .console{background:#FF5C8D;border-radius:26px;padding:clamp(10px,2vh,18px);box-shadow:0 9px 0 #D93668,0 22px 40px -12px rgba(120,40,0,.35)}
@@ -42,8 +45,8 @@ a.back{color:inherit;text-decoration:none;display:inline-flex;gap:6px;align-item
 .dish{width:28%;background:#fff;border:3px solid #171316;box-shadow:0 5px 0 #171316;font:inherit;font-size:3cqw;color:#171316;padding:2cqw 0 1.500cqw;display:flex;flex-direction:column;align-items:center;gap:1cqw;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .dish:hover{transform:translateY(-3px);box-shadow:0 8px 0 #171316;background:#FFF6C8}
 .dish:active{transform:translateY(4px);box-shadow:0 1px 0 #171316}
-.dish canvas{width:84%;image-rendering:pixelated}
-#end{gap:2.200cqw;padding-top:4%}
+.dish canvas{width:92%;height:auto}
+#end{gap:1.1cqw;padding-top:2%}
 .stars{font-size:7cqw;color:#FFE15A;letter-spacing:8px;text-shadow:2px 2px 0 #171316;min-height:1.200em}
 .again{font:inherit;font-weight:700;font-size:3.600cqw;background:#FFF36B;border:3px solid #171316;box-shadow:0 4px 0 #171316;color:#171316;padding:1.500cqw 3cqw;cursor:pointer}
 .again:active{transform:translateY(3px);box-shadow:0 1px 0 #171316}
@@ -62,7 +65,7 @@ button:focus-visible,a:focus-visible{outline:3px dashed #5A1632;outline-offset:4
 </style></head>
 <body>
 <div class="app">
-  <header><a class="back" href="../index.html#playground"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3.500 5.500 8l4.500 4.500" stroke="currentColor" stroke-width="2.600"/></svg>Back</a><button id="count" disabled>ORDER UP!</button></header>
+  <header><a class="back" href="../index.html#playground" aria-label="Back" style="display:grid;place-items:center;width:40px;height:40px;margin-left:-12px;"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;width:20px;height:20px;flex:none"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></a><button id="count" disabled>ORDER UP!</button></header>
   <div class="wrap" id="wrap">
     <div class="console">
       <div class="screen" id="screen">
@@ -76,12 +79,12 @@ button:focus-visible,a:focus-visible{outline:3px dashed #5A1632;outline-offset:4
           <div class="tag">CHEF'S CHOICE</div>
           <div class="sub">WHAT ARE WE COOKING?</div>
           <div class="menu">
-            <button class="dish" data-r="ramen"><canvas width="64" height="44"></canvas>RAMEN</button>
-            <button class="dish" data-r="omelette"><canvas width="64" height="44"></canvas>OMELETTE</button>
-            <button class="dish" data-r="cake"><canvas width="64" height="44"></canvas>CAKE</button>
+            <button class="dish" data-r="ramen"><canvas width="432" height="300"></canvas>RAMEN</button>
+            <button class="dish" data-r="omelette"><canvas width="432" height="300"></canvas>OMELETTE</button>
+            <button class="dish" data-r="cake"><canvas width="432" height="300"></canvas>CAKE</button>
           </div>
         </div>
-        <div class="cover" id="end"><div class="big">YAY!</div><div class="stars" id="stars"></div><div class="sub" id="score"></div><button class="again" id="more">COOK SOMETHING ELSE</button></div>
+        <div class="cover" id="end"><div class="big">YAY!</div><div class="stars" id="stars"></div><div class="sub" id="score"></div><button class="again" id="more">COOK SOMETHING ELSE</button><a class="onward" href="sketchbook.html">NEXT PROJECT: JOURNAL &rsaquo;</a></div>
       </div>
     </div>
     <div class="btns">
@@ -113,6 +116,52 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let ac,sound=true;
 function tone(f,d=.1,type='triangle',vol=.04,to,delay=0){if(!sound)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),n=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);n.gain.setValueAtTime(vol*.6,t);n.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(n).connect(ac.destination);o.start(t);o.stop(t+d)}
 const jingle=()=>[523,659,784].forEach((f,i)=>tone(f,.7,'sine',.04,null,i*.22));
+/* filtered noise: the crunch, splash, hiss and whoosh that beeps can't do */
+let hiss;
+function noise(d,vol,type,f,to,delay=0,q=1){if(!sound)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const c=hiss.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+  const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),n=ac.createGain(),t=ac.currentTime+delay;src.buffer=hiss;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+d);
+  n.gain.setValueAtTime(.0001,t);n.gain.exponentialRampToValueAtTime(vol,t+Math.min(.015,d*.25));n.gain.exponentialRampToValueAtTime(.0001,t+d);src.connect(fl).connect(n).connect(ac.destination);src.start(t,Math.random()*.3);src.stop(t+d+.02)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const SFX={
+  // knife through the veg, into the wooden board
+  chop(){noise(.04,.16,'bandpass',3200,1400,0,1.2);tone(rnd(140,170),.09,'triangle',.16,55,.012)},
+  // eggshell: a dry knock, more splintery each time
+  tap(n){tone(900-n*90,.035,'square',.045,300);for(let i=0;i<n;i++)noise(.018,.09,'highpass',rnd(2800,5200),null,.012+i*.022)},
+  crack(){for(let i=0;i<7;i++)noise(.022,.12,'highpass',rnd(2500,6000),null,i*.018);tone(420,.2,'sine',.11,70,.18);noise(.22,.12,'lowpass',900,200,.2)},
+  // noodle dough: a rubbery pull that snaps back
+  stretch(n){const f=150+n*45;tone(f,.24,'sawtooth',.035,f*2.6);tone(f*2.8,.07,'sine',.08,f*1.7,.23);tone(f*2,.09,'sine',.06,f*2.4,.3)},
+  bubble(){const f=rnd(240,420);tone(f,.07,'sine',.07,f*2.5);if(Math.random()<.6)tone(f*1.4,.05,'sine',.045,f*3,.1);noise(.25,.012,'highpass',5000)},
+  // topping dropping into broth
+  plop(n){tone(700+n*60,.12,'sine',.13,130);noise(.14,.07,'lowpass',1800,300,.06);tone(300,.06,'sine',.05,620+n*60,.13)},
+  // seasoning shaker
+  shake(){noise(.055,.085,'highpass',rnd(5500,7500));noise(.035,.05,'bandpass',rnd(3500,4500),null,.03,3)},
+  // whisk through eggs
+  swish(p){noise(.2,.085,'bandpass',600+p*500,2200+p*900,0,2.5);for(let i=0;i<3;i++)tone(rnd(2400,3200),.012,'square',.012,null,.03+i*.05)},
+  froth(){for(let i=0;i<6;i++)tone(rnd(500,900),.045,'sine',.05,rnd(1400,2000),i*.035)},
+  whoosh(){noise(.45,.14,'bandpass',250,2400,0,1.6);tone(260,.4,'sine',.045,760)},
+  // pancake lands back in a hot pan
+  sizzle(){tone(150,.12,'triangle',.16,60);noise(.65,.1,'highpass',4200,6500,.03);for(let i=0;i<9;i++)noise(.015,.07,'bandpass',rnd(2000,6000),null,.07+Math.random()*.45,4)},
+  glug(){const f=rnd(170,260);tone(f,.1,'sine',.1,f*2.2);noise(.16,.03,'bandpass',rnd(900,1500),null,0,2)},
+  // oven door and flame catching
+  oven(){tone(110,.08,'square',.06,70);noise(.5,.1,'lowpass',200,1100,.07)},
+  tick(h){tone(1100+h*600,.025,'square',.03)},
+  ding(){[[1760,.1],[3520,.035],[2637,.025]].forEach(([f,v])=>tone(f,1.1,'sine',v))},
+  // soft icing spread
+  spread(n){noise(.15,.1,'lowpass',500+n*70,1500+n*70,0,6);tone(190+n*22,.1,'sine',.04,260+n*28)},
+  sparkle(n){const f=1250+n*90;[f,f*1.25,f*1.5].forEach((v,i)=>tone(v,.14,'sine',.05,null,i*.045))},
+  pick(k){tone(520+k*140,.05,'square',.035);tone(780+k*180,.07,'sine',.05,null,.045)},
+  // service bell as the plate goes out
+  bell(){noise(.3,.05,'bandpass',500,1800);[0,.2].forEach(at=>[[2093,.09],[4186,.025],[3136,.02]].forEach(([f,v])=>tone(f,.55,'sine',v,null,.15+at)))}
+};
+/* the dish is done: a short 8-bit victory fanfare, ta-ta-ta-TAAA */
+function victory(){
+  const play=(notes,type,vol)=>notes.forEach(([f,at,len])=>tone(f,len,type,vol,null,at));
+  play([[523,0,.12],[659,.11,.12],[784,.22,.12],[1047,.33,.24],[784,.58,.12],[1047,.72,1.1]],'square',.055);
+  play([[262,.33,.24],[196,.58,.12],[523,.72,1.2],[659,.72,1.2],[784,.72,1.2]],'triangle',.06);
+  play([[131,0,.3],[131,.33,.24],[131,.72,1.1]],'triangle',.09);
+  play([[1568,1.05,.14],[2093,1.15,.14],[2637,1.25,.3]],'sine',.035);
+}
 
 /* ---------- little effects ---------- */
 let parts=[];
@@ -180,7 +229,7 @@ function splashScreen(t){
   [[14,72,3],[132,22,2],[134,52,3],[16,114,1],[112,106,2]].forEach(([x,y,r],i)=>{const k=Math.sin(t*2+i*2);if(k>-.5)sparkle(x,y,k>.5?r:r-1,i%2?'#fff':'#FFF36B')});
   // pink ringed planet, striped orange planet
   const b=Math.sin(t*1.1)*1.5;
-  oell(9,17+b,13,13,'#FF77B0');[-6,1,7].forEach(o=>rect(-3,17+b+o,24,2,'#FFB4D2'));line(-6,25+b,28,10+b,'#fff',2);
+  oell(12,50+b,11,11,'#FF77B0');[-5,1,6].forEach(o=>rect(3,50+b+o,19,2,'#FFB4D2'));line(-3,57+b,27,44+b,'#fff',2);
   oell(145,112-b,16,16,'#FF9E2C');[-8,0,8].forEach(o=>rect(132,112-b+o,16,3,'#FFC45C'));
   // comet drifting past
   const c=(t*.16)%1.6,cx=-20+c*130,cy=104-c*26;
@@ -193,9 +242,9 @@ function splashScreen(t){
   g.restore();
   const hop=Math.sin(t*.9)*1.2;
   
-  duck(70,106-hop,t*.55,false,Math.sin(t*.9)>.5);
-  logo('ORDER',10,3,'#FFD83D','#FFAE1F',t);
-  logo('UP!',41,3,'#FF4F86','#D92A66',t+1);
+  duck(70,108-hop,t*.55,false,Math.sin(t*.9)>.5);
+  logo('ORDER',6,3,'#FFD83D','#FFAE1F',t);
+  logo('UP!',34,3,'#FF4F86','#D92A66',t+1);
 }
 
 /* ---------- dishes ---------- */
@@ -338,7 +387,7 @@ chop:{
   total:()=>recipe==='omelette'?5:6,
   cut(x){if(doneAt||P.cool>0)return;P.cool=.14;P.cuts++;P.knife=.2;P.kx=clamp(x,26,112);
     for(let n=0;n<(recipe==='omelette'?2:1);n++){const k=P.bits.length;P.bits.push({x:this.left()+n*6,y:96,vy:-40,land:123+(k%2)*10,tx:recipe==='omelette'?32+k*9:44+k*12})}
-    tone(150,.07,'triangle',.07,60);burst(P.kx,96,3,recipe==='omelette'?['#FF6A55','#FFB0A0']:['#8BE36B','#D9FFC4'],40,1);pop('CHOP',P.kx,72);progress(P.cuts/this.total());if(P.cuts>=this.total())complete()},
+    SFX.chop();burst(P.kx,96,3,recipe==='omelette'?['#FF6A55','#FFB0A0']:['#8BE36B','#D9FFC4'],40,1);pop('CHOP',P.kx,72);progress(P.cuts/this.total());if(P.cuts>=this.total())complete()},
   down(x,y){P.last=[x,y];this.cut(x)},
   move(x,y,held){if(held&&P.last&&Math.abs(x-P.last[0])+Math.abs(y-P.last[1])>14){this.cut(x);P.last=[x,y]}else if(!held)P.kx=clamp(x,34,112)},
   act(){this.cut(this.left())},
@@ -355,8 +404,8 @@ chop:{
 crack:{
   name:()=>'CRACK',hint:()=>'Tap the egg until it breaks',
   init:()=>({hits:0,wob:0,open:0}),
-  hit(){if(doneAt||P.open)return;P.hits++;P.wob=.45;progress(P.hits/4);tone(500-P.hits*60,.08,'triangle',.07,120);burst(72,66,2+P.hits,['#fff','#F7E7CF'],40,1);
-    if(P.hits<4)pop(['TAP!','CRACK','ALMOST'][P.hits-1],102,58);else{P.open=.001;tone(300,.25,'sine',.08,70)}},
+  hit(){if(doneAt||P.open)return;P.hits++;P.wob=.45;progress(P.hits/4);SFX.tap(P.hits);burst(72,66,2+P.hits,['#fff','#F7E7CF'],40,1);
+    if(P.hits<4)pop(['TAP!','CRACK','ALMOST'][P.hits-1],102,58);else{P.open=.001;SFX.crack()}},
   down(){this.hit()},move(){},act(){this.hit()},
   draw(t,dt){
     P.wob=Math.max(0,P.wob-dt);if(P.open)P.open+=dt;
@@ -381,7 +430,7 @@ crack:{
 pull:{
   name:()=>'NOODLES',hint:()=>'Drag down to stretch the dough',
   init:()=>({n:0,len:0,y0:null,drag:0}),
-  stretch(){if(doneAt)return;P.n++;P.drag=0;P.len=1;tone(220+P.n*90,.28,'sine',.07,420+P.n*130);pop(['STREEETCH','LONGER!','SO LONG','NOODLES!'][P.n-1],72,60);progress(P.n/4);if(P.n>=4)complete()},
+  stretch(){if(doneAt)return;P.n++;P.drag=0;P.len=1;SFX.stretch(P.n);pop(['STREEETCH','LONGER!','SO LONG','NOODLES!'][P.n-1],72,60);progress(P.n/4);if(P.n>=4)complete()},
   down(x,y){P.y0=y},
   move(x,y,held){if(!held||P.y0===null||doneAt)return;P.drag=clamp((y-P.y0)/30,0,1);if(P.drag>=1){P.y0=null;this.stretch()}},
   up(){P.y0=null;P.drag=0},
@@ -411,7 +460,7 @@ boil:{
     if(!doneAt){
       progress(p);
       const dots=Math.floor(now*2.5)%4;if(dots!==P.dots){P.dots=dots;hintEl.textContent='Your noodles are cooking'+'.'.repeat(dots)}
-      P.blub-=dt;if(P.blub<0){P.blub=.42;tone(160+Math.random()*140,.1,'sine',.035,340)}
+      P.blub-=dt;if(P.blub<0){P.blub=.42;SFX.bubble()}
       if(p>=1){hintEl.textContent='Ready!';complete()}
     }
     // flames, pot, handles
@@ -433,7 +482,7 @@ boil:{
 toppings:{
   name:()=>'TOPPINGS',hint:()=>'Drag each one into the bowl',
   init:()=>({items:[0,1,2,3].map(k=>({k,hx:[18,40,104,126][k],hy:[120,132,132,120][k],x:[18,40,104,126][k],y:[120,132,132,120][k],in:false})),held:null}),
-  put(it){if(it.in||doneAt)return;it.in=true;it.x=72+SPOTS[it.k][0];it.y=100+SPOTS[it.k][1];const n=P.items.filter(i=>i.in).length;tone(380+n*130,.16,'sine',.08,600+n*150);burst(it.x,it.y,5,['#fff','#FFE15A'],40,2);pop(['PLOP!','NICE!','SO PRETTY','PERFECT!'][n-1],72,60);progress(n/4);if(n===4)complete()},
+  put(it){if(it.in||doneAt)return;it.in=true;it.x=72+SPOTS[it.k][0];it.y=100+SPOTS[it.k][1];const n=P.items.filter(i=>i.in).length;SFX.plop(n);burst(it.x,it.y,5,['#fff','#FFE15A'],40,2);pop(['PLOP!','NICE!','SO PRETTY','PERFECT!'][n-1],72,60);progress(n/4);if(n===4)complete()},
   down(x,y){P.held=P.items.find(i=>!i.in&&Math.hypot(x-i.x,y-i.y)<13)||null},
   move(x,y,held){if(held&&P.held&&!P.held.in){P.held.x=x;P.held.y=y}},
   up(){const i=P.held;P.held=null;if(i&&!i.in&&Math.hypot(i.x-72,i.y-100)<34)this.put(i)},
@@ -447,7 +496,7 @@ toppings:{
 sprinkle:{
   name:()=>'SPRINKLE',hint:()=>'Shake side to side',
   init:()=>({prog:0,x:72,dir:0,tilt:0,n:0}),
-  shake(x){if(doneAt)return;const d=x-P.x;P.x=clamp(x,32,112);if(Math.abs(d)>1.5){const dir=Math.sign(d);if(P.dir&&dir!==P.dir){P.tilt=dir;P.prog=Math.min(1,P.prog+.11);tone(1300+Math.random()*500,.05,'triangle',.03);for(let i=0;i<4;i++)parts.push({x:P.x+(Math.random()-.5)*14,y:86,vx:(Math.random()-.5)*16,vy:20+Math.random()*15,g:80,life:.6,c:['#fff','#FF5A3D','#5BC24A','#FFE15A'][i],s:2});progress(P.prog);if(++P.n%4===0)pop('SHAKA',P.x,46);if(P.prog>=1)complete()}P.dir=dir}},
+  shake(x){if(doneAt)return;const d=x-P.x;P.x=clamp(x,32,112);if(Math.abs(d)>1.5){const dir=Math.sign(d);if(P.dir&&dir!==P.dir){P.tilt=dir;P.prog=Math.min(1,P.prog+.11);SFX.shake();for(let i=0;i<4;i++)parts.push({x:P.x+(Math.random()-.5)*14,y:86,vx:(Math.random()-.5)*16,vy:20+Math.random()*15,g:80,life:.6,c:['#fff','#FF5A3D','#5BC24A','#FFE15A'][i],s:2});progress(P.prog);if(++P.n%4===0)pop('SHAKA',P.x,46);if(P.prog>=1)complete()}P.dir=dir}},
   down(x){P.x=x},move(x,y,held,mouse){if(held||mouse)this.shake(x)},
   act(){this.k=!this.k;if(!P.dir)this.shake(this.k?52:92);this.shake(this.k?92:52);this.shake(this.k?52:92)},
   draw(t,dt){
@@ -460,7 +509,7 @@ sprinkle:{
 whisk:{
   name:()=>'WHISK',hint:()=>'Draw circles to whisk',
   init:()=>({prog:0,ang:null,spin:0,rot:0,n:0}),
-  swirl(x,y){if(doneAt)return;const a=Math.atan2((y-92)*1.8,x-72);if(P.ang!==null){let d=a-P.ang;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)<2.2){P.spin=clamp(P.spin+d*2.5,-7,7);const before=Math.floor(P.prog*4);P.prog=Math.min(1,P.prog+Math.abs(d)/(Math.PI*2*4));if(Math.floor(P.prog*4)>before){tone(250+P.prog*400,.16,'sine',.07,500+P.prog*400);pop(['SWIRL','FROTHY','FLUFFY','READY!'][Math.floor(P.prog*4)-1]||'READY!',108,62)}progress(P.prog);if(P.prog>=1)complete()}}P.ang=a;P.px=x;P.py=y},
+  swirl(x,y){if(doneAt)return;const a=Math.atan2((y-92)*1.8,x-72);if(P.ang!==null){let d=a-P.ang;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;if(Math.abs(d)<2.2){P.spin=clamp(P.spin+d*2.5,-7,7);const before=Math.floor(P.prog*4);P.prog=Math.min(1,P.prog+Math.abs(d)/(Math.PI*2*4));P.turned=(P.turned||0)+Math.abs(d);if(P.turned>2.6){P.turned=0;SFX.swish(P.prog)}if(Math.floor(P.prog*4)>before){SFX.froth();pop(['SWIRL','FROTHY','FLUFFY','READY!'][Math.floor(P.prog*4)-1]||'READY!',108,62)}progress(P.prog);if(P.prog>=1)complete()}}P.ang=a;P.px=x;P.py=y},
   down(x,y){P.ang=null;this.swirl(x,y)},
   move(x,y,held,mouse){if(held||mouse)this.swirl(x,y)},
   up(){P.ang=null},
@@ -480,12 +529,12 @@ whisk:{
 flip:{
   name:()=>'FLIP',hint:()=>'Swipe up to flip it',
   init:()=>({n:0,air:0,y0:null}),
-  toss(){if(doneAt||P.air>0)return;P.air=.001;tone(300,.35,'sine',.07,800);pop('WHEE!',108,56)},
+  toss(){if(doneAt||P.air>0)return;P.air=.001;SFX.whoosh();pop('WHEE!',108,56)},
   down(x,y){P.y0=y},
   move(x,y,held){if(held&&P.y0!==null&&P.y0-y>16){P.y0=null;this.toss()}},
   act(){this.toss()},
   draw(t,dt){
-    if(P.air>0){P.air+=dt*1.15;if(P.air>=1){P.air=0;P.n++;tone(180,.15,'triangle',.08,80);burst(68,92,6,['#FFE680','#fff'],40,1);progress(P.n/3);if(P.n>=3)complete()}}
+    if(P.air>0){P.air+=dt*1.15;if(P.air>=1){P.air=0;P.n++;SFX.sizzle();burst(68,92,6,['#FFE680','#fff'],40,1);progress(P.n/3);if(P.n>=3)complete()}}
     for(let i=0;i<9;i++)rect(44+i*6,119+Math.sin(t*10+i*2)*2,3,6,i%2?'#FF7A1F':'#FFD21F');
     const kick=P.air>0&&P.air<.2?-6:0;
     box(102,100+kick,38,6,'#8A4B2A');oell(68,102+kick,40,11,'#4A5570');ell(68,100+kick,35,8,'#6C7A99');
@@ -503,11 +552,11 @@ pour:{
   move(x,y,held){if(held&&P.y0!==null)P.want=clamp(.15+(P.y0-y)/30,0,1)},
   up(){P.y0=null;P.want=0},
   add(v){if(doneAt)return;P.fill=Math.min(1,P.fill+v);progress(P.fill);if(P.fill>.35&&!P.said){P.said=1;pop('GLUG GLUG',46,60)}if(P.fill>=1)complete()},
-  act(){P.tilt=1;this.add(.26);tone(260,.3,'sine',.07,150)},
+  act(){P.tilt=1;this.add(.26);SFX.glug()},
   draw(t,dt){
     P.tilt+=(P.want-P.tilt)*Math.min(1,dt*7);
     const flowing=P.tilt>.55&&!doneAt;
-    if(flowing){this.add(dt*.34*P.tilt);P.blub-=dt;if(P.blub<0){P.blub=.2;tone(180+Math.random()*120,.12,'sine',.05,320)}}
+    if(flowing){this.add(dt*.34*P.tilt);P.blub-=dt;if(P.blub<0){P.blub=.2;SFX.glug()}}
     // round cake tin filling up
     box(26,105,54,18,'#B9C4D6');rect(30,108,4,13,'#E6EEF5');
     const h=Math.round(14*P.fill);rect(28,121-h,50,h,'#FFD98A');
@@ -520,11 +569,11 @@ pour:{
 bake:{
   name:()=>'BAKE',hint:()=>'Hold to bake. Let go in the green!',
   init:()=>({heat:0,hold:false,warned:false}),
-  down(){if(!doneAt){P.hold=true;tone(200,.2,'sine',.05,320)}},move(){},
-  up(){if(!P.hold||doneAt)return;P.hold=false;if(P.heat>=.68){toast=0;complete();pop('GOLDEN!',72,62)}else pop('NOT YET',72,62)},
-  act(){if(doneAt)return;P.heat=Math.min(.82,P.heat+.28);progress(P.heat);tone(300+P.heat*300,.12);if(P.heat>=.68){toast=0;complete()}},
+  down(){if(!doneAt){P.hold=true;SFX.oven()}},move(){},
+  up(){if(!P.hold||doneAt)return;P.hold=false;if(P.heat>=.68){toast=0;SFX.ding();complete();pop('GOLDEN!',72,62)}else pop('NOT YET',72,62)},
+  act(){if(doneAt)return;P.heat=Math.min(.82,P.heat+.28);progress(P.heat);SFX.tick(P.heat);if(P.heat>=.68){toast=0;SFX.ding();complete()}},
   draw(t,dt){
-    if(P.hold&&!doneAt){P.heat+=dt*.3;progress(P.heat);if(P.heat>=1){P.hold=false;toast=1;complete();pop('A BIT TOASTY',72,62)}}
+    if(P.hold&&!doneAt){P.tk=(P.tk||0)+dt;if(P.tk>.3){P.tk=0;SFX.tick(P.heat)}P.heat+=dt*.3;progress(P.heat);if(P.heat>=1){P.hold=false;toast=1;complete();pop('A BIT TOASTY',72,62)}}
     box(32,62,80,58,'#E6EEF5');rect(36,66,72,8,'#C9D3E0');[46,58,86,98].forEach(x=>oell(x,70,2,2,'#FF5C8D'));
     box(42,80,60,34,P.hold?'#7A2E10':'#2A2440');
     if(P.hold){g.globalAlpha=.35+Math.sin(t*14)*.12;ell(72,108,26,8,'#FF9A1F');g.globalAlpha=1}
@@ -536,7 +585,7 @@ bake:{
 frost:{
   name:()=>'FROST',hint:()=>'Drag across to spread the icing',
   init:()=>({done:Array(10).fill(false),x:72,last:null,n:0}),
-  strip(i){if(P.done[i]||doneAt)return;P.done[i]=true;P.n++;tone(400+P.n*55,.1,'sine',.05,500+P.n*60);if(P.n===4)pop('SMOOTH',72,56);if(P.n===7)pop('CREAMY',72,56);progress(P.n/8);if(P.n>=8){P.done.fill(true);complete()}},
+  strip(i){if(P.done[i]||doneAt)return;P.done[i]=true;P.n++;SFX.spread(P.n);if(P.n===4)pop('SMOOTH',72,56);if(P.n===7)pop('CREAMY',72,56);progress(P.n/8);if(P.n>=8){P.done.fill(true);complete()}},
   paint(x){if(doneAt)return;P.x=clamp(x,38,106);const i=clamp(Math.floor((P.x-36)/7.3),0,9),from=P.last===null?i:P.last;for(let j=Math.min(i,from);j<=Math.max(i,from);j++)this.strip(j);P.last=i},
   down(x){P.last=null;this.paint(x)},
   move(x,y,held,mouse){if(held)this.paint(x);else if(mouse)P.x=clamp(x,38,106)},
@@ -553,9 +602,9 @@ decorate:{
   name:()=>'DECORATE',hint:()=>'Pick a topping, then tap the cake',
   init:()=>{toppings=[];return {k:0}},
   free(){return SLOTS.map((s,i)=>i).filter(i=>!toppings.some(p=>p.slot===i))},
-  add(slot){if(doneAt||slot===undefined)return;const [dx,dy]=SLOTS[slot];toppings.push({slot,dx,dy,k:P.k,age:0});toppings.sort((a,b)=>a.dy-b.dy);const n=toppings.length;tone(600+n*80,.12,'sine',.06,900+n*80);burst(72+dx,76+dy,5,['#fff','#FFE15A'],34,2);if(n===3)pop('CUTE!',72,54);if(n===5)pop('SO FANCY',72,54);progress(n/SLOTS.length);if(n>=SLOTS.length)complete()},
+  add(slot){if(doneAt||slot===undefined)return;const [dx,dy]=SLOTS[slot];toppings.push({slot,dx,dy,k:P.k,age:0});toppings.sort((a,b)=>a.dy-b.dy);const n=toppings.length;SFX.sparkle(n);burst(72+dx,76+dy,5,['#fff','#FFE15A'],34,2);if(n===3)pop('CUTE!',72,54);if(n===5)pop('SO FANCY',72,54);progress(n/SLOTS.length);if(n>=SLOTS.length)complete()},
   down(x,y){
-    if(y>118){P.k=x<58?0:x<86?1:2;tone(520+P.k*140,.1,'sine',.06);return}
+    if(y>118){P.k=x<58?0:x<86?1:2;SFX.pick(P.k);return}
     const near=this.free().sort((a,b)=>Math.hypot(72+SLOTS[a][0]-x,80+SLOTS[a][1]-y)-Math.hypot(72+SLOTS[b][0]-x,80+SLOTS[b][1]-y));
     this.add(near[0]);
   },
@@ -572,8 +621,8 @@ decorate:{
 serve:{
   name:()=>'SERVE',hint:()=>'Drag it to the duck',
   init:()=>({x:38,y:98,held:false,since:0,done:false,yay:false,hearts:0}),
-  give(){if(P.done)return;P.done=true;P.held=false;P.fromX=P.x;P.fromY=P.y;hud.style.display='none';tone(660,.2,'sine',.07,990)},
-  down(x,y){if(!P.done){P.held=true;P.x=x;P.y=y;tone(520,.08)}},
+  give(){if(P.done)return;P.done=true;P.held=false;P.fromX=P.x;P.fromY=P.y;hud.style.display='none';SFX.bell()},
+  down(x,y){if(!P.done){P.held=true;P.x=x;P.y=y;SFX.pick(0)}},
   move(x,y){if(P.held){P.x=x;P.y=y;if(x>96)this.give()}},
   up(){if(P.held){P.held=false;if(P.x>76)this.give()}},
   act(){this.give()},
@@ -608,16 +657,23 @@ function start(r){flakes=0;recipe=r;state='cook';total=0;toast=0;toppings=[];$('
 function topButton(on){countEl.disabled=!on;countEl.className=on?'pill':''}
 function toMenu(){state='menu';$('splash').classList.remove('show');idx=-1;parts=[];hud.style.display='none';$('end').classList.remove('show');$('menu').classList.add('show');screen.querySelectorAll('.pop').forEach(e=>e.remove());topButton(false);countEl.textContent='ORDER UP!';$('bMenu').hidden=true;tone(500,.12,'sine',.05,760)}
 function finish(){if(state!=='cook')return;state='end';screen.querySelectorAll('.pop').forEach(e=>e.remove());hud.style.display='none';countEl.textContent='ALL DONE';topButton(true);
-  const n=total<40?3:total<70?2:1,st=$('stars');st.textContent='';for(let i=0;i<n;i++)setTimeout(()=>{st.textContent+='★';tone(700+i*220,.2,'sine',.05)},350+i*320);
+  const n=total<40?3:total<70?2:1,st=$('stars');st.textContent='';for(let i=0;i<n;i++)setTimeout(()=>{st.textContent+='★';tone([1047,1319,1568][i],.18,'sine',.025)},350+i*320);
+  victory();
   $('score').textContent={ramen:'ONE HAPPY RAMEN DUCK',omelette:'FLUFFIEST OMELETTE EVER',cake:toast?'CRUNCHY! STILL LOVED IT':'SWEETEST CAKE EVER'}[recipe];
   $('end').classList.add('show');$('bMenu').hidden=true}
 document.querySelectorAll('.dish').forEach(b=>{
   b.onclick=e=>{e.stopPropagation();start(b.dataset.r)};
   // draw each menu picture with the same pixels the game uses
-  g=b.querySelector('canvas').getContext('2d');
+  const art=document.createElement('canvas');art.width=72;art.height=50;g=art.getContext('2d');
   if(b.dataset.r==='cake')toppings=[{dx:-9,dy:0,k:0},{dx:1,dy:1,k:1},{dx:11,dy:0,k:0}];
-  DISH[b.dataset.r](32,b.dataset.r==='cake'?27:18);
+  DISH[b.dataset.r](36,{ramen:20,omelette:18,cake:27}[b.dataset.r]);
   toppings=[];g=main;
+  // one unbroken outline around the whole dish, so it stays crisp at any size
+  const rim=document.createElement('canvas');rim.width=72;rim.height=50;const r=rim.getContext('2d');
+  r.drawImage(art,0,0);r.globalCompositeOperation='source-in';r.fillStyle=K;r.fillRect(0,0,72,50);
+  const out=b.querySelector('canvas').getContext('2d');out.imageSmoothingEnabled=false;
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(([x,y])=>out.drawImage(rim,x*5,y*5,432,300));
+  out.drawImage(art,0,0,432,300);
 });
 $('more').onclick=e=>{e.stopPropagation();toMenu()};
 $('splash').onclick=()=>{$('splash').classList.remove('show');[523,659,784].forEach((f,i)=>tone(f,.2,'sine',.05,null,i*.09));toMenu()};

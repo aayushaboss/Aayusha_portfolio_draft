@@ -49,6 +49,21 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 .sections small{font:inherit;color:#a8957f}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
+<style id="__quiet">
+.top a,.btn{height:34px;border-color:#e8e1d51f;gap:6px}
+.btn{width:34px;position:relative}
+.btn::before{content:"";position:absolute;inset:-6px}
+.top{padding-top:max(12px,env(safe-area-inset-top));padding-left:12px}
+.top a{border-color:transparent;padding:0 10px 0 6px;font-size:10.5px;color:#cdbfae}
+.nav{gap:6px;bottom:max(14px,env(safe-area-inset-bottom))}
+.btn.where{border-color:transparent;min-width:128px;padding:0 10px;font-size:10px;color:#cdbfae}
+.btn.pill{width:auto;padding:0 14px;font-size:10px}
+.nav svg,.top svg{width:13px;height:13px;stroke-width:1.3}
+.where svg{width:9px;height:9px}
+.zoom .btn{position:absolute}
+.zoom .btn.voice{width:38px;height:38px}
+.sections{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 44px)}
+</style>
 <style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
 :where(h1,h2,h3,h4){text-wrap-style:balance}
@@ -58,7 +73,7 @@ svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke
 <h1 class="sr">Digital Journal: Aayusha's previous work in Photoshop and Blender</h1>
 <canvas id="desk" aria-label="A ring-bound archive. Use the arrow keys to turn pages and Enter to enlarge the artwork."></canvas>
 <div class="top">
-  <a href="../index.html#playground"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Back</a>
+  <a href="../index.html#playground" aria-label="Back" style="width:40px;padding:0;border-color:transparent"><svg viewBox="0 0 16 16" style="width:18px;height:18px"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></a>
 </div>
 <div class="nav">
   <button class="btn" id="prev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
@@ -361,8 +376,9 @@ function flat(n,x,side){
   }
 }
 /* one leaf in mid air: sliced into strips along a curve so the paper bends */
+const sheetOver=document.createElement('canvas');
 function leaf(front,back,p,sx){
-  const n=40,ds=PW/n,phi=p*Math.PI,stiff=front===0||back===LAST,k=stiff?0:1.25*Math.sin(phi),D=PW*3.6,parts=[];
+  const n=Math.min(220,Math.max(80,Math.round(PW*dpr/3))),ds=PW/n,phi=p*Math.PI,stiff=front===0||back===LAST,k=stiff?0:1.25*Math.sin(phi),D=PW*3.6,parts=[];
   let x=0,z=0;
   for(let i=0;i<n;i++){
     const u=(i+.5)/n,a=Math.max(0,Math.min(Math.PI,phi+k*(.38-u)));
@@ -373,23 +389,34 @@ function leaf(front,back,p,sx){
   const g=ctx.createLinearGradient(sx+reach-PW*.22,0,sx+reach+PW*.22,0);
   g.addColorStop(0,'#0000');g.addColorStop(.5,`rgba(20,10,0,${.34*lift})`);g.addColorStop(1,'#0000');
   ctx.fillStyle=g;ctx.fillRect(Math.max(sx-(two?PW:0),sx+reach-PW*.22),cy-PH/2,PW*.44,PH);
-  ctx.save();
-  if(!two)ctx.globalAlpha=Math.max(0,Math.min(1,(1-p)/.35));
+  const fade=two?1:Math.max(0,Math.min(1,(1-p)/.35));
+  if(sheetOver.width!==ctx.canvas.width||sheetOver.height!==ctx.canvas.height){sheetOver.width=ctx.canvas.width;sheetOver.height=ctx.canvas.height}
+  const o=sheetOver.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,sheetOver.width,sheetOver.height);o.setTransform(dpr,0,0,dpr,0,0);
+  o.save();
   const edge=(x,z)=>{const k=D/(D-z);return [sx+x*k,PH*k/2]};
   const points=[edge(0,0),...parts.map(t=>edge(t.x1,t.z1))];
-  ctx.beginPath();
-  points.forEach(([px,half])=>ctx.lineTo(px,cy-half));
-  for(let i=points.length-1;i>=0;i--)ctx.lineTo(points[i][0],cy+points[i][1]);
-  ctx.closePath();ctx.clip();
+  o.beginPath();
+  points.forEach(([px,half])=>o.lineTo(px,cy-half));
+  for(let i=points.length-1;i>=0;i--)o.lineTo(points[i][0],cy+points[i][1]);
+  o.closePath();o.clip();
+  const bend=parts.map(t=>t.a),at=i=>bend[Math.max(0,Math.min(n-1,i))];
   parts.sort((a,b)=>(a.z0+a.z1)-(b.z0+b.z1));
   for(const t of parts){
     const [a,h0]=edge(t.x0,t.z0),[b,h1]=edge(t.x1,t.z1),faceUp=b>=a,h=Math.max(h0,h1)*2+1;
     const sheet=fit[faceUp?front:back],src=sheet.width/n;
     const from=faceUp?t.i*src:sheet.width-(t.i+1)*src,dx=Math.round(Math.min(a,b)*dpr)/dpr,dw=Math.round(Math.max(a,b)*dpr)/dpr-dx;
-    ctx.drawImage(sheet,from,0,src,sheet.height,dx,cy-h/2,dw+1/dpr,h);
-    ctx.fillStyle=`rgba(30,16,4,${Math.sin(t.a)*(faceUp?.24:.17)})`;ctx.fillRect(dx,cy-h/2,dw+1/dpr,h);
+    /* the 1px overlap takes a matching extra sliver of the picture, so nothing stretches */
+    const grow=dw>0?(dw*dpr+1)/(dw*dpr):1,sw=Math.min(sheet.width-from,src*grow);
+    o.drawImage(sheet,from,0,sw,sheet.height,dx,cy-h/2,sw<src*grow?dw:dw+1/dpr,h);
+    /* shading runs smoothly from slice to slice, never doubled where they meet */
+    if(dw>0){
+      const dark=a=>`rgba(30,16,4,${Math.sin(a)*(faceUp?.24:.17)})`,inner=dark((at(t.i-1)+t.a)/2),outer=dark((at(t.i+1)+t.a)/2);
+      const sh=o.createLinearGradient(dx,0,dx+dw,0);sh.addColorStop(0,faceUp?inner:outer);sh.addColorStop(1,faceUp?outer:inner);
+      o.fillStyle=sh;o.fillRect(dx,cy-h/2,dw+1/dpr,h);
+    }
   }
-  ctx.restore();
+  o.restore();
+  ctx.save();ctx.globalAlpha=fade;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(sheetOver,0,0);ctx.restore();
 }
 function draw(){
   queued=false;if(!ready)return;
