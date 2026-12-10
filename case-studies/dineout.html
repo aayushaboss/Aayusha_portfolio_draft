@@ -45,25 +45,20 @@ header#overview ol{display:grid!important;grid-template-columns:repeat(2,minmax(
 header#overview li{display:flex!important;flex-direction:column;gap:6px!important;padding:0!important;border:0!important;font-size:14px!important}
 header#overview li>span:first-child{display:none}
 header#overview li>span:nth-child(2){font:500 11px/1 'JetBrains Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase}
-main h1{font-size:30px!important}
-main h2{font-size:26px!important}
-main h3{font-size:19px!important}
-main [style*="font-size: 24px"]{font-size:20px!important}
-main [style*="font-size: 22px"]{font-size:18px!important}
-main [style*="font-size: 20px"]{font-size:17px!important}
-main [style*="font-size: 19px"]{font-size:17px!important}
-main [style*="font-size: 17px"]{font-size:15px!important}
-main [style*="font-size: 15px"]{font-size:14px!important}
-main [style*="font-size: clamp(24px"]{font-size:20px!important}
-main [style*="font-size: clamp(20px"]{font-size:17px!important}
+main h1:not([style*="scale("] *){font-size:30px!important}
+main h2:not([style*="scale("] *){font-size:26px!important}
+main h3:not([style*="scale("] *){font-size:19px!important}
+main [style*="font-size: 24px"]:not([style*="scale("] *){font-size:20px!important}
+main [style*="font-size: 22px"]:not([style*="scale("] *){font-size:18px!important}
+main [style*="font-size: 20px"]:not([style*="scale("] *){font-size:17px!important}
+main [style*="font-size: 19px"]:not([style*="scale("] *){font-size:17px!important}
+main [style*="font-size: 17px"]:not([style*="scale("] *){font-size:15px!important}
+main [style*="font-size: 15px"]:not([style*="scale("] *){font-size:14px!important}
+main [style*="font-size: clamp(24px"]:not([style*="scale("] *){font-size:20px!important}
+main [style*="font-size: clamp(20px"]:not([style*="scale("] *){font-size:17px!important}
 }
 </style><style id="__phoneTidy">
 @media (max-width:640px){
-[data-r=chips]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
-[data-r=chips]>span:first-child{grid-column:1/-1;margin-bottom:2px!important}
-[data-r=chips]>button:nth-child(2):nth-last-child(odd){grid-column:1/-1}
-[data-r=chips]>button{position:relative;justify-content:center;height:40px!important;padding:0 10px!important;gap:0!important;border:1px solid #DDE0E4!important;border-radius:20px;background:#fff!important;overflow:hidden}
-[data-r=chips]>button>span:first-child{position:absolute;inset:0;width:auto!important;height:auto!important;border-radius:0!important;opacity:.16}
 .rstack{overflow:visible!important}
 .rstack>div{min-width:0!important}
 .rstack>div>div:first-child{display:none!important}
@@ -79,6 +74,7 @@ function mark(){var d=document,m=d.querySelector('main');if(m)m.setAttribute('da
 d.querySelectorAll('[style]').forEach(function(el){var s=el.style,g=s.gridTemplateColumns;
 if(s.aspectRatio&&/16\s*\/\s*10/.test(s.aspectRatio)&&el.parentElement&&getComputedStyle(el.parentElement).containerType==='inline-size'){el.dataset.r='th';[].forEach.call(el.children,function(c,i){c.dataset.r=i?'thp':'tht'});return;}
 if(!m||!m.contains(el))return;
+if(el.closest('[style*="scale("]'))return;
 if(g){if(/^repeat\(6,/.test(g))el.dataset.r='g6';else if(/^repeat\(4, ?minmax\(0(px)?, ?1fr\)\)/.test(g))el.dataset.r='g4';else if(/^repeat\(3, ?minmax\(0(px)?, ?1fr\)\)/.test(g))el.dataset.r='g3';else if(/^96px 40px/.test(g))el.dataset.r='pt';else if(/^minmax\(0(px)?, ?200px\)/.test(g))el.dataset.r='c2';}
 if((s.minWidth==='600px'||s.minWidth==='640px')&&s.position==='relative'){el.dataset.r='stage';[].forEach.call(el.children,function(c){var q=c.style;if(q.right==='0px'&&q.top==='0px')c.dataset.r='chips';else if(q.height==='0px')c.dataset.r='line';else if(q.left==='318px')c.dataset.r='ann';else if(q.left==='0px'){c.dataset.r='ph';c.setAttribute('data-fit','')}});var w=el.parentElement;if(w&&w.style.overflowX==='auto'){w.dataset.r='stagewrap';var k=w.parentElement;while(k&&k!==m&&!(k.style.borderRadius&&k.style.padding))k=k.parentElement;if(k&&k!==m)k.dataset.rc='proto';}}
 if(s.display==='flex'&&/^(none|0 0 auto)$/.test(s.flex)&&el.children.length===3&&el.children[1].textContent==='V/S'){el.setAttribute('data-fit','');el.parentElement.dataset.rc='dec';}
@@ -89,6 +85,7 @@ function go(){mark();new MutationObserver(sch).observe(document.body,{childList:
 if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script><style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
 :where(h1,h2,h3,h4){text-wrap-style:balance}
+[style*="scale("],[style*="scale("] *{text-wrap-style:auto}
 @media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
 </style><style id="__facts">
 header#overview{gap:40px!important}
@@ -105,7 +102,18 @@ header#overview{gap:28px!important}
 header#overview>div:last-of-type{margin-top:0}
 header#overview ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-</style></head>
+</style><style id="__phones">
+[data-pf]{--b:5px;--r:22px;box-sizing:border-box!important;padding:var(--b)!important;background:#161618!important;border:0!important;border-radius:var(--r)!important;box-shadow:0 18px 34px -22px rgba(15,18,25,.4)!important}
+[data-pf]>:first-child{border-radius:calc(var(--r) - var(--b))!important;overflow:hidden!important;background:#161618!important;isolation:isolate}
+[data-pf]>:first-child [data-ps],[data-pf] img{border-radius:0!important}
+[data-ps]{overflow:hidden}
+[data-ps]>img{display:block;width:100%;height:100%;object-fit:cover}
+[data-ps]>div{display:none}
+[data-pf]>[title]>div:not([data-ps]){display:none}
+</style><script id="__phonefit">
+(function(){function fit(){document.querySelectorAll('[data-pf]').forEach(function(e){var w=e.offsetWidth;if(!w)return;e.style.setProperty('--b',(w<100?3:5)+'px');e.style.setProperty('--r',Math.round(w*.13)+'px')})}
+setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)})();
+</script></head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
@@ -409,7 +417,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <figure style="margin:0">
 <div style="position:relative;overflow:hidden;border-radius:28px;background:#F4F4F4;padding:44px 0 48px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)">
 <div style="display:flex;width:max-content;align-items:center;animation:heroScroll 70s linear infinite" style-hover="animation-play-state:paused">
-<sc-for list="{{ heroShots }}" as="h" hint-placeholder-count="6"><div style="flex:none;margin-right:28px;transform:translateY({{ h.y }})"><div style="padding:6px;background:#141414;border-radius:30px;box-shadow:0 1px 0 1px #3A3A3A inset,0 30px 60px -20px rgba(40,30,10,.35),0 12px 24px -12px rgba(40,30,10,.25)"><div title="{{ h.alt }}" style="position:relative;width:200px;height:444px;border-radius:24px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.5556);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ h.init }}" hint-size="360px,800px"></dc-import></div><div style="position:absolute;top:5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#3C3C3C"></div></div></div></div></sc-for>
+<sc-for list="{{ heroShots }}" as="h" hint-placeholder-count="6"><div style="flex:none;margin-right:28px;transform:translateY({{ h.y }})"><div data-pf style="padding:6px;background:#141414;border-radius:30px;box-shadow:0 1px 0 1px #3A3A3A inset,0 30px 60px -20px rgba(40,30,10,.35),0 12px 24px -12px rgba(40,30,10,.25)"><div title="{{ h.alt }}" style="position:relative;width:200px;height:444px;border-radius:24px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div data-ps style="width:100%;height:100%"><img src="../assets/screens/dineout-{{ h.shot }}.jpg" alt="" draggable="false"></div><div style="position:absolute;top:5px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#3C3C3C"></div></div></div></div></sc-for>
 </div>
 </div>
 </figure>
@@ -455,7 +463,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 <div style="background:#F4F4F4;border-radius:28px;padding:36px 28px"><div style="display:grid;grid-template-columns:{{ g4 }};gap:36px 24px">
 <sc-for list="{{ journey }}" as="t" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:16px;align-items:center;min-width:0">
-<div sc-camel-on-click="{{ t.zoom }}" style="width:100%;max-width:168px;padding:4px;background:#141414;border-radius:16px;cursor:zoom-in;box-sizing:border-box"><div style="width:100%;aspect-ratio:360/800;border-radius:12px;overflow:hidden;position:relative;background:#EDEDED"><image-slot id="dc-v3-j-{{ t.id }}" src="{{ t.src }}" shape="rect" fit="cover" placeholder="{{ t.ph }}"></image-slot></div></div>
+<div sc-camel-on-click="{{ t.zoom }}" data-pf style="width:100%;max-width:168px;padding:4px;background:#141414;border-radius:16px;cursor:zoom-in;box-sizing:border-box"><div data-ps style="width:100%;aspect-ratio:360/800;border-radius:12px;overflow:hidden;position:relative;background:#EDEDED"><image-slot id="dc-v3-j-{{ t.id }}" src="{{ t.src }}" shape="rect" fit="cover" placeholder="{{ t.ph }}"></image-slot></div></div>
 <div style="display:flex;flex-direction:column;gap:4px;text-align:center"><b style="font-size:14px">{{ t.n }}. {{ t.h }}</b><span style="font-size:13px;line-height:1.45;color:#5E5E5E;text-wrap:balance">{{ t.d }}</span></div>
 </div></sc-for>
 </div></div>
@@ -506,7 +514,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">{{ v.desc }}</p>
 </div>
 <div data-dec="{{ v.i }}" style="position:relative;background:#F4F4F4;border-radius:28px;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:32px 56px;align-items:flex-start">
-<div style="display:flex;flex-direction:column;gap:12px;align-items:center;flex:none"><div data-shot="1" style="padding:5px;background:#141414;border-radius:20px"><div style="width:200px;height:444px;border-radius:15px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.5556);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ v.init }}" hint-size="360px,800px"></dc-import></div></div></div><div style="display:flex;flex-direction:column;gap:2px;text-align:center;max-width:200px"><b style="font-size:13px">Redesign</b><span style="font-size:12px;color:#5E5E5E">{{ v.capB }}</span></div></div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center;flex:none"><div data-shot="1" data-pf style="padding:5px;background:#141414;border-radius:20px"><div style="width:200px;height:444px;border-radius:15px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div data-ps style="width:100%;height:100%"><img src="../assets/screens/dineout-dec{{ v.i }}.jpg" alt="" draggable="false"></div></div></div><div style="display:flex;flex-direction:column;gap:2px;text-align:center;max-width:200px"><b style="font-size:13px">Redesign</b><span style="font-size:12px;color:#5E5E5E">{{ v.capB }}</span></div></div>
 <div data-cards="1" style="flex:1;min-width:220px;max-width:300px;position:relative;align-self:stretch;min-height:{{ v.colH }}">
 <sc-for list="{{ v.changes }}" as="c" hint-placeholder-count="3"><div data-card="1" style="position:absolute;left:{{ v.cardLeft }};right:0;top:{{ c.top }};display:flex;flex-direction:column;gap:6px;padding:2px 0 2px 14px;border-left:1.5px solid #9E9E9E;transition:top .3s ease"><b style="font-size:16px;font-weight:500;line-height:1.3;color:#3C3C3C">{{ c.what }}</b><span style="font-size:14px;line-height:1.5;color:#5E5E5E;text-wrap:pretty">{{ c.why }}</span></div></sc-for>
 </div>
@@ -572,7 +580,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 <div style="background:#F4F4F4;border-radius:28px;padding:40px 24px"><div style="display:grid;grid-template-columns:{{ g3 }};gap:40px 24px">
 <sc-for list="{{ edgeShots }}" as="x" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:16px;align-items:center">
-<div style="padding:5px;background:#141414;border-radius:18px"><div style="width:160px;height:356px;border-radius:13px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div style="width:360px;height:800px;transform:scale(.4444);transform-origin:top left"><dc-import name="RSVP Prototype" bare="{{ true }}" init="{{ x.init }}" hint-size="360px,800px"></dc-import></div></div></div>
+<div data-pf style="padding:5px"><div style="width:160px;height:356px;border-radius:13px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div data-ps style="width:100%;height:100%"><img src="../assets/screens/dineout-edge{{ x.shot }}.jpg" alt="" draggable="false"></div></div></div>
 <div style="display:flex;flex-direction:column;gap:4px;text-align:center;max-width:200px"><b style="font-size:14px;line-height:1.3">{{ x.title }}</b><span style="font-size:13px;line-height:1.45;color:#5E5E5E;text-wrap:balance">{{ x.d }}</span></div>
 </div></sc-for>
 </div></div>
@@ -639,6 +647,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 class Component extends DCLogic {
   state={flow:'all',k:0,vis:true,m:null,active:'overview',exFlow:'host',showP:false,w:typeof window!=='undefined'?window.innerWidth:1400};
   NAV=[['problem','Problem'],['research','Research'],['design','Design'],['prototype','Prototype'],['impact','Impact'],['testing','Testimonials']];
+  DEC_AT=[[[0.6612,0.7164],[0.429,0.7695],[0.6087,0.8434]],[[0.9556,0.5303],[0.2388,0.5935]],[[0.4396,0.3616],[0.3848,0.4386],[0.233,0.9535]]];
   DEC_FIND=[['NEW ON DINEOUT','Invite your guests','Add guests'],['Edit','Occasion'],['Maybe','Select guests to remind','selected']];
   screenRef=React.createRef(); lbRef=React.createRef(); lbImgRef=React.createRef();
   componentDidUpdate(){const i=this.lbImgRef.current; if(i&&this.state.lbSrc&&i.getAttribute('src')!==this.state.lbSrc) i.setAttribute('src',this.state.lbSrc);}
@@ -687,10 +696,8 @@ class Component extends DCLogic {
       const cards=[...box.querySelectorAll('[data-card]')];
       const dots=[], paths=[], pts=[];
       d.forEach((find,j)=>{
-        const tw=document.createTreeWalker(shot,NodeFilter.SHOW_TEXT); let n,hit=null,node=null;
-        while((n=tw.nextNode())){const t=n.nodeValue.trim(); if(t&&t.indexOf(find)===0){const r=document.createRange();r.selectNodeContents(n);const b=r.getBoundingClientRect(); if(b.width>0){hit=b;node=n;break;}}}
-        if(hit&&(hit.bottom>sr.bottom-8||hit.top<sr.top+8)&&j===0){let el=node.parentElement;while(el&&el!==shot){const cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight){el.scrollTop+=(hit.top-sr.top-sr.height*.35)/0.5556;break;}el=el.parentElement;}}
-        const sx=hit?Math.min(hit.right+8,sr.right-14):sr.right-14, sy=hit?Math.max(sr.top+14,Math.min(sr.bottom-14,hit.top+hit.height/2)):sr.top+sr.height/2;
+        const ir=shot.firstElementChild.getBoundingClientRect(), at=this.DEC_AT[i][j];
+        const sx=Math.min(ir.left+at[0]*ir.width+8,sr.right-14), sy=Math.max(sr.top+14,Math.min(sr.bottom-14,ir.top+at[1]*ir.height));
         pts.push({j,x:sx-br.left,y:sy-br.top});
       });
       const col=box.querySelector('[data-cards]'); const cr0=col.getBoundingClientRect();
@@ -752,7 +759,7 @@ class Component extends DCLogic {
       nav, wide, mainPad, g4, g3, g2, gIns, gOv,
       lb:!!s.lb, lbSrc:s.lbSrc||'', lbW:Math.round((s.lbZ||1)*420)+'px', lbPct:Math.round((s.lbZ||1)*100)+'%', lbRef:this.lbRef, lbImgRef:this.lbImgRef, lbDown:this.lbDown,
       lbClose:()=>this.setState({lb:false}), lbIn:()=>this.setState(p=>({lbZ:Math.min(4,(p.lbZ||1)+.4)})), lbOut:()=>this.setState(p=>({lbZ:Math.max(1,(p.lbZ||1)-.4)})),
-      heroShots:[...hero,...hero], journey, insights, decisions,
+      heroShots:[...hero,...hero].map((h,i)=>({...h,shot:'hero'+(i%hero.length)})), journey, insights, decisions,
       people:P.map(x=>({...x,idInk:x.r?'#3C3C3C':x.bg==='#E3E3E3'?'#9E9E9E':'#3C3C3C'})),
       showP:!!s.showP, toggleP:()=>this.setState(p=>({showP:!p.showP})), pLabel:s.showP?'Hide':'Show all 7', pIcon:s.showP?'expand_less':'expand_more',
       overview:[['Team','Aayusha (Product design) + Tirtha (Product)'],['Timeline','1 month'],['Platform','Mobile · Swiggy Dineout India'],['Tools','Figma, Claude Design']].map(([k,v],i)=>({n:i+1,k,v})),
@@ -762,7 +769,7 @@ class Component extends DCLogic {
       comp:[['Swiggy Dineout','Offers, area filters','No guests or occasion'],['Zomato / District','Discovery, map view','Planning stays on WhatsApp'],['EasyDiner','Simple booking','Dated design'],['Magicpin','Deals','Drop-off before booking']],
       goals:[['New users','Guests who install after an invite'],['Occasion data','Bookings tagged with an occasion'],['Repeat hosts','Hosts who book a group table again'],['Fast booking','No added time if skipped']],
       scope:[['Host · new booking','Book table › Special request › Review › Booked › Add guests'],['Host · returning','“6 of 11 confirmed” › Guest list › Remind'],['Guest · invite','WhatsApp invite › RSVP › You\'re in › Get the app']],
-      edgeShots:[{title:'Booking in the next 2 hours',d:'Hosts share a quick link',init:{screen:'booked',lastMinute:true}},{title:'Cake unavailable',d:'Greyed out, or refunded',init:{sheet:'special',moreCakes:true}},{title:'Guest not on WhatsApp',d:'Invite goes by SMS',init:{screen:'booked',sheet:'add'}}],
+      edgeShots:[{title:'Booking in the next 2 hours',d:'Hosts share a quick link',init:{screen:'booked',lastMinute:true}},{title:'Cake unavailable',d:'Greyed out, or refunded',init:{sheet:'special',moreCakes:true}},{title:'Guest not on WhatsApp',d:'Invite goes by SMS',init:{screen:'booked',sheet:'add'}}].map((x,i)=>({...x,shot:i})),
       edgeText:[['Guest already on Swiggy','Opens in the app'],['Guest says no','A friendly note, no app prompt']],
       impact:[{k:'Every invite brings in a new user',v:'Guests reply without the app, download it for updates, and later book a table of their own.'},{k:'Every booking carries an occasion',v:'Swiggy can recommend restaurants, time offers and help venues prepare.'},{k:'Hosts book again',v:'Easier planning makes Swiggy the first choice for the next plan.'}],
       lessons:[{k:'Give value before asking.',v:'Guests reply first and download later, so the app feels earned, not forced.'},{k:'Design for the person who brings the table.',v:'One host brings ten guests. Make planning easier for them, and Swiggy reaches everyone.'},{k:'Let research cut scope.',v:'Dropping diets led us to the occasion, a stronger signal for restaurants and Swiggy.'}],

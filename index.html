@@ -441,10 +441,38 @@ class Component extends DCLogic {
     };
     fit();
 
+    // phones have no room to wander: one koi circles the open space beside the name
+    let orb = null;
+    const findOrbit = () => {
+      orb = null;
+      const h = document.querySelector('h1'); if (W >= 700 || !h) return;
+      const range = document.createRange(); range.selectNodeContents(h);
+      const t = range.getBoundingClientRect(); if (!t.width) return;
+      const sy = window.scrollY, left = t.right + 14, right = W - 12, top = Math.max(70, t.top + sy - 130), bottom = t.bottom + sy + 42;
+      const rx = Math.min(62, (right - left) / 2 - 12), ry = Math.min(76, (bottom - top) / 2 - 12);
+      if (rx >= 30 && ry >= 40) orb = { x: (left + right) / 2, y: (top + bottom) / 2, rx, ry };
+    };
+    const onOrbit = th => [orb.x + Math.cos(th) * orb.rx, orb.y + Math.sin(th) * orb.ry];
+    const glide = (f, dt) => {
+      if (!orb) { f.al = 0; return; }
+      if (f.th == null) { f.th = -1.2; f.pts = Array.from({ length: N }, (_, i) => onOrbit(f.th - i * ST / ((orb.rx + orb.ry) / 2))); }
+      f.phase += (reduce ? .025 : .07) * dt;
+      f.al = Math.min(1, f.al + .025 * dt);
+      if (!reduce) f.th += BASE * dt / Math.hypot(orb.rx * Math.sin(f.th), orb.ry * Math.cos(f.th));
+      [f.x, f.y] = onOrbit(f.th);
+      f.a = Math.atan2(orb.ry * Math.cos(f.th), -orb.rx * Math.sin(f.th));
+      f.pts[0] = [f.x, f.y];
+      for (let i = 1; i < N; i++) {
+        const p = f.pts[i], q = f.pts[i - 1], dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 1;
+        f.pts[i] = [q[0] - dx / d * ST, q[1] - dy / d * ST];
+      }
+    };
+
     // ---- no-swim field (page coords) ----
     let cols = 0, rows = 0, D = new Float32Array(0), docH = 0;
     const SEL = 'nav a, nav, h1, h2, h3, p, li, img, button, a, [data-reveal], footer > div';
     const build = () => {
+      findOrbit();
       docH = Math.max(document.documentElement.scrollHeight, H); cols = Math.ceil(W / G); rows = Math.ceil(docH / G);
       const blk = new Uint8Array(cols * rows), sy = window.scrollY;
       for (let c = 0; c < cols; c++) { blk[c] = 1; blk[(rows - 1) * cols + c] = 1; }
@@ -507,6 +535,12 @@ class Component extends DCLogic {
         col: (i, j) => cache[i + ',' + j] || (cache[i + ',' + j] = KINDS[k](i, j, seed)) };
     };
     const sync = () => {
+      if (W < 700) {
+        fish.length = Math.min(fish.length, 1);
+        if (!fish.length) { const f = makeFish(0); f.pts = []; f.x = f.y = -999; f.a = 0; f.sp = BASE; f.mode = 'wander'; fish.push(f); }
+        return;
+      }
+      fish.forEach(f => { if (f.th != null) { f.th = null; f.hidden = true; } });
       for (let i = fish.length - 1; i >= 0; i--) if (fish[i].hidden) fish.splice(i, 1);
       const room = roomInView();
       const want = room < 6 ? 0 : narrow ? (room < 40 ? 1 : 2) : room < 120 ? 2 : 3;
@@ -540,7 +574,7 @@ class Component extends DCLogic {
     };
 
     const onClick = e => {
-      if (reduce || e.defaultPrevented || !fish.length) return;
+      if (reduce || W < 700 || e.defaultPrevented || !fish.length) return;
       if (e.target.closest && e.target.closest('a,button,input,textarea,select,label,[data-reveal],nav,img,p,h1,h2,h3,li')) return;
       const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
       feed(e.clientX, e.clientY + window.scrollY);
@@ -576,6 +610,7 @@ class Component extends DCLogic {
     };
 
     const update = (f, dt, now) => {
+      if (W < 700) { glide(f, dt); return; }
       f.phase += (reduce ? .025 : .05 + f.sp * .06 + f.flick * .12) * dt;
       f.flick *= Math.pow(.965, dt);
       f.al = Math.max(0, Math.min(1, f.al + f.fade * .025 * dt));
