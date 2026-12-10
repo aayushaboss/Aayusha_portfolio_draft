@@ -247,7 +247,7 @@
 </div>
 </sc-if>
 
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;z-index:5;left:16px;right:16px;bottom:84px;background:#D9F4E5;border:1px solid #A5DEBF;color:#17985F;border-radius:10px;padding:12px 14px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.08)"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#17985F;font-variation-settings:'FILL' 1">check_circle</span>{{ toast }}</div></sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><style>@keyframes toastFade{0%{opacity:0;transform:translateY(8px)}12%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4px)}}</style><div style="animation:toastFade 1.8s ease both;position:absolute;z-index:5;left:16px;right:16px;bottom:84px;background:#D9F4E5;border:1px solid #A5DEBF;color:#17985F;border-radius:10px;padding:12px 14px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.08)"><span style="font-family:'Material Symbols Rounded';font-size:18px;color:#17985F;font-variation-settings:'FILL' 1">check_circle</span>{{ toast }}</div></sc-if>
 </div>
 <sc-if value="{{ chrome }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#9A9A9A">Click through the screen — every button is live</div></sc-if>
 </div>
@@ -261,7 +261,7 @@ class Component extends DCLogic {
       decor:{Balloons:true,Candles:false,Banner:false}, reqAdded:false, contacts:{'Ananya Dutta':true,'Vedant Bhalerao':false,'Aryan Chowdhary':true},
       q:'', rq:'', filter:'All', remind:{'Rutwik Tambat':true}, more:false, rsvp:'yes', note:'', toast:null };
   }
-  flash(t){ clearTimeout(this._t); this.setState({toast:t}); this._t=setTimeout(()=>this.setState({toast:null}),2200); }
+  flash(t){ clearTimeout(this._t); this.setState({toast:null}); this._t=setTimeout(()=>{ this.setState({toast:t}); this._t=setTimeout(()=>this.setState({toast:null}),1800); },30); }
   sendMsg(){ const t=(this.state.msg||'').trim(); if(!t) return; this.setState(p=>({sent:[...(p.sent||[]),{t}],msg:''})); }
   go(flow, screen, sheet=null){ this.setState({flow, screen, sheet, toast:null}); }
   renderVals() {

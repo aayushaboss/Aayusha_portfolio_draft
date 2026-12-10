@@ -464,7 +464,7 @@ a{color:#0B57D0;text-decoration:none}a:hover{color:#0842A0;text-decoration:under
 </sc-if>
 
 <sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}">
-<div style="position:absolute;left:12px;right:12px;bottom:16px;z-index:30;background:#2B2D35;color:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:500"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#8FE0B4;font-variation-settings:'FILL' 1">check_circle</span><span style="flex:1">{{ toastMsg }}</span></div>
+<style>@keyframes toastFade{0%{opacity:0;transform:translateY(8px)}12%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4px)}}</style><div style="animation:toastFade 1.8s ease both;position:absolute;left:12px;right:12px;bottom:16px;z-index:30;background:#2B2D35;color:#fff;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.25);font-weight:500"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#8FE0B4;font-variation-settings:'FILL' 1">check_circle</span><span style="flex:1">{{ toastMsg }}</span></div>
 </sc-if>
 </div>
 </div>
@@ -531,7 +531,7 @@ class Component extends DCLogic {
   wd(d){ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(d-1)%7]; }
   go(screen, patch){ this.setState(s=>({screen, stack:[...s.stack,{screen:s.screen,selPlace:s.selPlace}], sheet:null, ...(patch||{})})); }
   back(){ this.setState(s=>{ if(!s.stack.length) return null; const p=s.stack[s.stack.length-1]; return {screen:p.screen, selPlace:p.selPlace, stack:s.stack.slice(0,-1), sheet:null}; }); }
-  toast(msg){ clearTimeout(this._t); this.setState({toast:msg}); this._t=setTimeout(()=>this.setState({toast:null}),3200); }
+  toast(msg){ clearTimeout(this._t); this.setState({toast:null}); this._t=setTimeout(()=>{ this.setState({toast:msg}); this._t=setTimeout(()=>this.setState({toast:null}),1800); },30); }
   componentWillUnmount(){ clearTimeout(this._t); }
   openMap(place){ const s=this.state; const patch={selPlace:place||null}; if(!s.locOn) { if(s.screen!=='list'&&s.screen!=='txn') this.go('list',{sheet:'loc',pendingPlace:place||null}); else this.setState({sheet:'loc',pendingPlace:place||null}); return; } this.go('map',patch); }
   filtered(){ const s=this.state; return s.txns.filter(t=> s.filter==='all'||(s.filter==='card'?t.src==='card':s.filter==='upi'?t.src!=='card':s.filter==='major'?t.amt>=5000: s.filter==='untagged'? !t.cat : t.cat===s.filter)); }
