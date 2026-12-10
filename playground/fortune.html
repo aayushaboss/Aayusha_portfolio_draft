@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fortune Tide, a cookie for your day · Aayusha</title>
+<meta name="description" content="Crack a pixel fortune cookie and find out how your day will go.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D9452B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:#fff;color:#14357A;font-family:'DotGothic16',ui-monospace,monospace;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#sea{position:fixed;inset:0;width:100%;height:100%}
+.app{position:relative;height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;padding:14px 16px calc(18px + env(safe-area-inset-bottom));pointer-events:none}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+header>*{pointer-events:auto}
+a.back,.snd{color:inherit;text-decoration:none;display:inline-flex;gap:5px;align-items:center;background:none;border:0;font:inherit;cursor:pointer;padding:8px 4px}
+h1{font-weight:400;font-size:clamp(20px,3.6vh,30px);text-align:center;margin-top:clamp(8px,3vh,30px);min-height:2.6em;line-height:1.3;transition:opacity .3s,transform .3s}
+h1.swap{opacity:0;transform:translateY(8px)}
+.mid{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.stage{position:relative;width:min(100%,68vh,660px);aspect-ratio:600/420;container-type:inline-size}
+#cookie{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;cursor:grab;touch-action:none;z-index:2}
+#cookie:active{cursor:grabbing}
+.paper{position:absolute;left:11%;width:78%;top:35%;height:27%;z-index:1;background:#fff;border-top:2px dashed #0AA5E4;border-bottom:2px dashed #0AA5E4;clip-path:inset(0 50% 0 50%);display:flex;align-items:center;justify-content:center;padding:0 19%;text-align:center;color:#14357A;font-size:clamp(11px,3.300cqw,18px);line-height:1.28;transform:rotate(-1deg)}
+.stats{display:flex;justify-content:center;gap:16px;font-size:13px;flex-wrap:wrap;min-height:22px;margin-top:4px;opacity:0;background:rgba(255,255,255,.92);border-radius:99px;padding:8px 18px;box-shadow:0 4px 16px rgba(20,53,122,.1);transform:translateY(8px);transition:.5s}
+.stats.show{opacity:1;transform:none}
+.stats b{font-weight:400;display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}
+.stats i{width:7px;height:7px;border-radius:50%;background:#EADFC6;transition:background .2s,transform .3s cubic-bezier(.3,2.500,.5,1)}
+.stats i.on{background:#E0A04E;transform:scale(1.200)}
+.again{pointer-events:auto;font:inherit;font-size:15px;color:#fff;background:#14357A;border:0;padding:11px 20px;box-shadow:0 5px 0 #0A1D48;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:.35s}
+.again.show{opacity:1;visibility:visible;transform:none}
+.again:active{transform:translateY(4px);box-shadow:0 1px 0 #0A1D48}
+button:focus-visible,a:focus-visible,#cookie:focus-visible{outline:3px dashed #14357A;outline-offset:4px}
+</style>
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div class="app">
+  <header><a class="back" href="../index.html#playground"><svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3.500 5.500 8l4.500 4.500" stroke="currentColor" stroke-width="2.200"/></svg>Back</a><button class="snd" id="snd">Sound on</button></header>
+  <h1 id="head">How will your day go?<br>Tap the cookie.</h1>
+  <div class="mid">
+    <div class="stage">
+      <canvas id="cookie" width="1200" height="840" tabindex="0" role="button" aria-label="Fortune cookie. Tap it, or drag it apart, to open it."></canvas>
+      <div class="paper" id="paper" aria-live="polite"><span id="fortune"></span></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <button class="again" id="again">Crack another</button>
+</div>
+<script>
+(() => {
+/* ---------- sound ---------- */
+let ac,sound=true;
+function tone(f,d=.1,type='sine',vol=.06,to,delay=0){if(!sound)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+document.getElementById('snd').onclick=e=>{sound=!sound;e.currentTarget.textContent=sound?'Sound on':'Sound off'};
+
+/* ---------- the sea of characters, with a sun ---------- */
+const sea=document.getElementById('sea'),s=sea.getContext('2d');
+let W,H,CELL,ripples=[],mouse={x:-999,y:-999},sunUp=0,sunTarget=0,sunPoke=0;
+function size(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;sea.width=W*d;sea.height=H*d;s.setTransform(d,0,0,d,0,0);CELL=W<640?9:11}
+addEventListener('resize',size);size();
+const CH=['·','·','／','／','分','分','術','電','野'];
+const sunPos=t=>({x:W*(W<640?.82:.76),y:H*(.36-sunUp*(W<640?.09:.17))+Math.sin(t*1.2)*4,r:Math.max(16,Math.min(W,H)*.03)*(1+sunUp*.5+sunPoke*.35)});
+function drawSea(t){
+  s.clearRect(0,0,W,H);
+  const sun=sunPos(t);
+  if(sunUp>.02){for(let i=0;i<12;i++){const a=i/12*Math.PI*2+t*.25,r0=sun.r+8,r1=sun.r+8+11*sunUp+Math.sin(t*4+i)*3;s.strokeStyle='#FFE600';s.lineWidth=4;s.beginPath();s.moveTo(sun.x+Math.cos(a)*r0,sun.y+Math.sin(a)*r0);s.lineTo(sun.x+Math.cos(a)*r1,sun.y+Math.sin(a)*r1);s.stroke()}}
+  s.fillStyle='#FFE600';s.beginPath();s.arc(sun.x,sun.y,sun.r,0,Math.PI*2);s.fill();
+  if(sunUp>.5||sunPoke>.1){s.strokeStyle='#7A5A00';s.lineWidth=2;[-1,1].forEach(k=>{s.beginPath();s.arc(sun.x+k*sun.r*.36,sun.y-sun.r*.08,sun.r*.15,Math.PI,0);s.stroke()});s.beginPath();s.arc(sun.x,sun.y+sun.r*.2,sun.r*.28,0,Math.PI);s.stroke()}
+  const g=s.createLinearGradient(0,H*.76,0,H);g.addColorStop(0,'rgba(0,169,232,0)');g.addColorStop(1,'rgba(0,169,232,.92)');s.fillStyle=g;s.fillRect(0,H*.76,W,H*.24);
+  s.font=CELL+'px DotGothic16, monospace';s.textAlign='center';s.textBaseline='middle';
+  ripples=ripples.filter(r=>t-r.t<1.6);
+  for(let x=CELL/2;x<W+CELL;x+=CELL){
+    const u=x/Math.max(W,700);
+    // a tall curling swell on the left, smaller ones rolling across
+    const swell=Math.exp(-(((u-.06-Math.sin(t*.35)*.04)/.14)**2))*H*(W<640?.14:.25);
+    let top=H*.79-swell-Math.sin(u*13-t*1.3)*H*.035-Math.sin(u*31+t*2.1)*H*.015;
+    const dm=Math.abs(x-mouse.x);if(dm<90&&mouse.y>H*.45)top-=(1-dm/90)**2*38;
+    ripples.forEach(r=>{const age=t-r.t,d=Math.abs(Math.abs(x-r.x)-age*260);if(d<50)top-=(1-d/50)*(1-age/1.6)*55});
+    for(let y=Math.floor((top-46)/CELL)*CELL;y<H;y+=CELL){
+      const depth=y-top,n=Math.sin(x*12.9898+Math.floor(y/CELL)*78.233+Math.floor(t*2+x*.01)*.7)*43758.5453,rnd=n-Math.floor(n);
+      let ch;
+      if(depth<0){if(rnd>.13*(1+depth/46))continue;ch='·'}
+      else{const band=(Math.sin(depth*.07-t*2+x*.018)+1)/2;if(band<.22&&depth>14)continue;ch=CH[Math.min(8,Math.floor(Math.min(1,depth/70+rnd*.3)*(.35+band*.65)*9))]}
+      s.fillStyle=y>H*.9?'rgba(255,255,255,.55)':'#0AA5E4';s.fillText(ch,x,y);
+    }
+  }
+}
+
+/* ---------- the cookie ---------- */
+const cv=document.getElementById('cookie'),out=cv.getContext('2d');
+const W0=600,H0=420,Q=2;
+const buf=document.createElement('canvas');buf.width=W0;buf.height=H0;const c=buf.getContext('2d');
+const tiny=document.createElement('canvas'),tc=tiny.getContext('2d',{willReadFrequently:true});
+function layer(paint){const o=document.createElement('canvas');o.width=W0*Q;o.height=H0*Q;const g=o.getContext('2d');g.scale(Q,Q);paint(g);return o}
+let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// blurred stroke or fill: draw the shape far off screen and keep only its shadow
+function soft(g,path,color,blur,width){g.save();g.shadowColor=color;g.shadowBlur=blur*Q;g.shadowOffsetX=4000*Q;g.translate(-4000,0);g.strokeStyle=g.fillStyle='#000';g.lineCap='round';if(width){g.lineWidth=width;g.stroke(path)}else g.fill(path);g.restore()}
+// one piece of baked biscuit: colour, mottling, grain and browned edges
+function biscuit(g,path,from,to,details){
+  g.save();g.clip(path);
+  const lg=g.createLinearGradient(from[0],from[1],to[0],to[1]);lg.addColorStop(0,'#F2C47A');lg.addColorStop(.5,'#EAB365');lg.addColorStop(1,'#D3944A');
+  g.fillStyle=lg;g.fillRect(0,0,700,700);
+  for(let i=0;i<70;i++){const x=100+rand()*540,y=130+rand()*480,r=8+rand()*30,a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,rand()<.5?'rgba(255,226,160,.28)':'rgba(176,104,34,.16)');a.addColorStop(1,'rgba(220,160,80,0)');g.fillStyle=a;g.fillRect(x-r,y-r,r*2,r*2)}
+  for(let i=0;i<4200;i++){g.fillStyle=rand()<.5?'rgba(140,80,24,.16)':'rgba(255,238,196,.22)';const z=.6+rand()*1.5;g.fillRect(100+rand()*540,130+rand()*480,z,z)}
+  if(details)details(g);
+  // toasted rim
+  const frame=new Path2D();frame.rect(-500,-500,1700,1700);frame.addPath(path);
+  g.shadowColor='rgba(160,84,16,.85)';g.shadowBlur=22*Q;g.fillStyle='#000';g.fill(frame,'evenodd');
+  g.restore();
+  g.strokeStyle='rgba(150,88,30,.45)';g.lineWidth=1.2;g.stroke(path);
+}
+const P=d=>new Path2D(d);
+
+/* closed cookie, in the coordinates of the first photo */
+const BODY=P('M140 356C146 300 168 236 214 200C250 167 298 150 348 151C424 154 484 218 491 296C500 372 456 434 392 477C374 490 356 501 345 494C332 462 322 396 324 336C326 296 338 258 353 236C336 276 270 332 214 350C182 361 152 378 140 356Z');
+const closedArt=layer(g=>{
+  g.translate(300,205);g.scale(.95,.95);g.translate(-315,-325);
+  biscuit(g,BODY,[190,170],[470,470],g=>{
+    // light catching the two domes
+    soft(g,P('M200 270C225 215 285 180 350 178'),'rgba(255,224,150,.85)',30,34);
+    soft(g,P('M385 255C420 300 422 370 392 425'),'rgba(255,221,148,.6)',34,36);
+    // the folded underside of the left horn
+    soft(g,P('M142 358C190 340 285 290 350 236C320 285 260 338 205 354C180 364 150 374 142 358Z'),'rgba(168,98,32,.8)',5);
+    soft(g,P('M147 351C210 325 290 276 346 238'),'rgba(255,220,150,.9)',2,2.5);
+    // shadow pooling in the crease
+    soft(g,P('M353 238C330 235 300 245 272 268'),'rgba(150,80,18,.75)',16,9);
+    soft(g,P('M353 238C340 290 330 350 338 440'),'rgba(150,80,18,.55)',12,11);
+    // pressed seam round the outer edge
+    soft(g,P('M476 268C492 356 452 425 362 482'),'rgba(150,86,24,.8)',2,3);
+    soft(g,P('M471 266C486 352 447 420 360 477'),'rgba(255,222,155,.85)',2,2.5);
+  });
+});
+// split it along a jagged break
+const BREAK=[[318,100],[332,170],[316,184],[343,198],[336,218],[353,236],[305,300],[300,520]];
+function half(side){return layer(g=>{g.save();g.translate(300,205);g.scale(.95,.95);g.translate(-315,-325);g.beginPath();BREAK.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineTo(side<0?40:600,520);g.lineTo(side<0?40:600,100);g.closePath();g.restore();g.clip();g.drawImage(closedArt,0,0,W0,H0)})}
+const halfL=half(-1),halfR=half(1);
+
+/* the two open halves, in the coordinates of the second photo */
+const openL=layer(g=>{
+  g.translate(300-235,210-497);
+  const p=P('M133 560C136 540 150 532 164 516C188 488 208 422 232 411C246 405 262 420 277 441C300 474 336 505 338 522C340 534 300 545 252 562C205 578 168 584 147 581C134 579 132 570 133 560Z');
+  biscuit(g,p,[230,420],[200,580],g=>{
+    soft(g,P('M172 535C205 505 225 465 237 432'),'rgba(255,224,154,.8)',22,22);
+    soft(g,P('M150 548C166 542 172 532 178 522'),'rgba(158,90,26,.7)',8,7);
+    soft(g,P('M245 416C262 460 295 497 337 522'),'rgba(255,230,170,.95)',3,5);
+    soft(g,P('M250 428C262 468 296 505 334 524C296 524 262 480 250 428Z'),'rgba(150,82,22,.7)',5);
+  });
+});
+const openR=layer(g=>{
+  g.translate(300-520,210-495);
+  const p=P('M521 406C538 405 548 420 560 442C578 478 598 535 610 562C618 578 603 583 578 579C525 570 455 552 431 531C420 520 424 505 442 489C466 468 480 442 496 424C504 414 511 408 521 406Z');
+  biscuit(g,p,[500,420],[570,590],g=>{
+    soft(g,P('M520 428C545 465 565 510 588 550'),'rgba(255,224,154,.8)',20,20);
+    soft(g,P('M512 411C488 440 465 475 434 502'),'rgba(255,232,172,.95)',3,5);
+    // the hollow where the paper goes in
+    soft(g,P('M505 424C485 458 462 478 442 492C428 505 424 518 434 529C452 515 460 498 474 480C490 462 502 444 505 424Z'),'rgba(132,70,16,.88)',5);
+  });
+});
+
+/* ---------- state ---------- */
+const head=document.getElementById('head'),paper=document.getElementById('paper'),again=document.getElementById('again'),fEl=document.getElementById('fortune'),stats=document.getElementById('stats');
+function title(html){head.classList.add('swap');setTimeout(()=>{head.innerHTML=html;head.classList.remove('swap')},220)}
+const DAYS=[
+ ['Mostly sunny','A small thing you almost skipped will be the best part.',4,3,5],
+ ['Bright and lucky','Say yes to the second coffee. A good idea is hiding in it.',5,4,3],
+ ['Soft and slow','Nothing is as urgent as it looks. Take the long way.',3,2,4],
+ ['High tide energy','Send the message you keep rewriting. It is ready.',4,5,3],
+ ['Warm with surprises','Someone is about to compliment something you made.',5,3,4],
+ ['Cosy overcast','A quiet hour will give you more than a busy afternoon.',3,3,5],
+ ['Clear skies ahead','The bug you fear is a typo. You will find it before lunch.',4,4,4],
+ ['Sparkly','An old friend crosses your mind for a reason. Say hi.',5,4,2],
+ ['Gently windy','Plans will change, and you will like the new ones more.',3,4,3]];
+let bag=[],day;
+const next=()=>{if(!bag.length)bag=[...DAYS].sort(()=>Math.random()-.5);return bag.pop()};
+
+let strain=0,shown=0,openT=0,wob=0,crumbs=[],tilt=0,tiltTo=0,drag=null;
+function crumbBurst(n,sp){for(let i=0;i<n;i++)crumbs.push({x:320+(Math.random()-.5)*50,y:70+Math.random()*150,vx:(Math.random()-.5)*sp,vy:-Math.random()*sp*.8,r:1.2+Math.random()*Math.random()*7,a:Math.random()*6,va:(Math.random()-.5)*12,life:1+Math.random()*.7,c:['#E9B466','#D3944A','#F5CE88','#B9772F'][i%4]})}
+function crackle(loud){for(let i=0;i<(loud?9:3);i++)tone(1400+Math.random()*2200,.025,'square',loud?.05:.03,200,i*.016);tone(180,.09,'triangle',loud?.09:.04,70)}
+function pull(v){
+  if(openT)return;
+  const before=Math.floor(strain*3);strain=Math.max(strain,Math.min(1,v));
+  const step=Math.floor(strain*3+.001);
+  if(step>before&&strain<1){wob=1;crackle(false);crumbBurst(7,120);navigator.vibrate&&navigator.vibrate(15);title(step>=2?'Almost there.<br>One more pull!':'Ooh, a crack.<br>Keep going.')}
+  if(strain>=1)open();
+}
+function open(){
+  openT=.001;day=next();crackle(true);crumbBurst(40,330);navigator.vibrate&&navigator.vibrate([30,30,50]);
+  ripples.push({x:W/2,t:performance.now()/1000});sunTarget=1;
+  [523,659,784,1047,1319].forEach((f,i)=>tone(f,.5,'sine',.045,null,.45+i*.09));
+  fEl.textContent=day[1];
+  setTimeout(()=>{if(!openT)return;title('Today looks<br>'+day[0].toLowerCase()+'.');
+    stats.innerHTML=['Luck','Energy','Snacks'].map(n=>'<span>'+n+'<b>'+'<i></i>'.repeat(5)+'</b></span>').join('');stats.classList.add('show');
+    [...stats.querySelectorAll('b')].forEach((b,k)=>[...b.children].slice(0,day[k+2]).forEach((i,j)=>setTimeout(()=>{i.classList.add('on');tone(700+j*110,.05,'sine',.025)},300+k*200+j*80)));
+  },650);
+  setTimeout(()=>{if(openT)again.classList.add('show')},1900);
+}
+again.onclick=()=>{stats.classList.remove('show');again.classList.remove('show');paper.style.clipPath='inset(0 50% 0 50%)';strain=shown=openT=0;crumbs=[];sunTarget=0;wob=1;title('A fresh one.<br>Pull it apart.');tone(500,.15,'sine',.06,900)};
+
+// tap to crack it a bit at a time, or grab it and pull sideways
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(openT){wob=1;return}cv.setPointerCapture(e.pointerId);drag={x:e.clientX,base:strain,moved:false}});
+cv.addEventListener('pointermove',e=>{if(!drag||openT)return;const d=Math.abs(e.clientX-drag.x);if(d>8)drag.moved=true;if(drag.moved)pull(drag.base+d/(cv.clientWidth*.3))});
+cv.addEventListener('pointerup',()=>{if(drag&&!drag.moved)pull((Math.floor(strain*3+.001)+1)/3);drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull((Math.floor(strain*3+.001)+1)/3)}});
+addEventListener('pointermove',e=>{mouse={x:e.clientX,y:e.clientY};const r=cv.getBoundingClientRect();tiltTo=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/r.width))});
+addEventListener('pointerdown',e=>{if(e.target.closest('button,a,#cookie,.paper'))return;const t=performance.now()/1000,sun=sunPos(t);if(Math.hypot(e.clientX-sun.x,e.clientY-sun.y)<sun.r+16){sunPoke=1;tone(660,.2,'triangle',.07,1320)}else{ripples.push({x:e.clientX,t});tone(240,.25,'sine',.05,90)}});
+
+/* ---------- drawing ---------- */
+// light to dark: glyph and ink
+const GLYPHS=['／','分','術','電','電','野'];
+const INKS=['#F09000','#E68600','#D67600','#BC6200','#9A4E00','#6E3500'];
+function asciify(t){
+  const d=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const cell=innerWidth<640?7:9,cols=Math.round(w/cell),rows=Math.round(h/cell),cw=w/cols,ch=h/rows;
+  if(tiny.width!==cols||tiny.height!==rows){tiny.width=cols;tiny.height=rows}
+  tc.clearRect(0,0,cols,rows);tc.imageSmoothingQuality='high';tc.drawImage(buf,0,0,cols,rows);
+  const px=tc.getImageData(0,0,cols,rows).data;
+  const solid=(x,y)=>x>=0&&y>=0&&x<cols&&y<rows&&px[(y*cols+x)*4+3]>110;
+  out.setTransform(d,0,0,d,0,0);out.clearRect(0,0,w,h);
+  out.font=(cell*1.16).toFixed(1)+'px DotGothic16, monospace';out.textAlign='center';out.textBaseline='middle';
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    const i=(y*cols+x)*4,al=px[i+3];
+    if(al<90)continue;
+    const X=(x+.5)*cw,Y=(y+.5)*ch;
+    if(!solid(x,y)){out.fillStyle='#C9811F';out.fillText('·',X,Y);continue}
+    const lum=px[i]*.3+px[i+1]*.59+px[i+2]*.11;
+    // white means paper showing through the crack
+    if(lum>232){out.fillStyle='#fff';out.fillRect(x*cw,y*ch,cw+.5,ch+.5);continue}
+    const edge=!(solid(x-1,y)&&solid(x+1,y)&&solid(x,y-1)&&solid(x,y+1));
+    const n=Math.sin(x*12.9898+y*78.233+Math.floor(t*1.5+x*.07+y*.11))*43758.5453,flick=(n-Math.floor(n)-.5)*.09;
+    let v=Math.max(0,Math.min(.999,(208-lum)/74+flick));
+    if(edge)v=Math.max(v,.84);
+    const g=Math.floor(v*6);
+    // a pale wash under the characters keeps the shape solid, and hides the paper behind
+    out.fillStyle=v>.66?'#FFE3A6':v>.38?'#FFF1D2':'#FFFBF0';out.fillRect(x*cw,y*ch,cw+.5,ch+.5);
+    out.fillStyle=INKS[g];out.fillText(GLYPHS[g],X,Y);
+  }
+  return w/W0;
+}
+
+// draws a baked layer so that its point (px,py) lands on (x,y)
+function place(img,px,py,x,y,rot,sc,alpha){if(alpha<=0)return;c.save();c.globalAlpha=Math.min(1,alpha);c.translate(x,y);c.rotate(rot);c.scale(sc,sc);c.drawImage(img,-px,-py,W0,H0);c.restore()}
+const lerp=(a,b,k)=>a+(b-a)*k;
+const PIVOT=[336,120],CL=[225,200],CR=[395,225];
+function drawCookie(t,dt){
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W0,H0);
+  shown+=(strain-shown)*Math.min(1,dt*14);tilt+=(tiltTo-tilt)*Math.min(1,dt*6);
+  const bob=Math.sin(t*1.8)*5;
+  if(!openT){
+    const shake=Math.sin(t*42)*wob*.05,sq=1+Math.sin(wob*Math.PI)*.035;
+    c.save();c.translate(300,210+bob);c.rotate(tilt*.07+shake);c.scale(sq,2-sq);c.translate(-300,-210);
+    if(shown<.02)c.drawImage(closedArt,0,0,W0,H0);
+    else{
+      // paper showing through the widening crack
+      c.fillStyle='#fff';c.beginPath();c.moveTo(PIVOT[0]-3,PIVOT[1]+4);c.lineTo(PIVOT[0]-30-shown*16,70);c.lineTo(PIVOT[0]-14+shown*16,62);c.closePath();c.fill();
+      [[halfL,-1],[halfR,1]].forEach(([img,d])=>place(img,PIVOT[0],PIVOT[1],PIVOT[0]+d*shown*9,PIVOT[1],d*shown*.11,1,1));
+    }
+    c.restore();
+  }else{
+    openT+=dt;const k=Math.min(1,openT/.95),e=1-Math.pow(1-k,3),back=1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2);
+    const float=Math.sin(t*1.8)*4*e,fade=Math.min(1,Math.max(0,(k-.08)/.3));
+    [[halfL,openL,CL,[82,208],-1,-.55],[halfR,openR,CR,[518,208],1,.5]].forEach(([from,to,s0,s1,d,turn])=>{
+      const x=lerp(s0[0],s1[0],back),y=lerp(s0[1],s1[1],back)-Math.sin(k*Math.PI)*28+float*d*.6;
+      // each half swings round as it comes away, and its hollow end turns into view
+      place(from,s0[0],s0[1],x,y,d*.11+turn*e,lerp(1,.78,e),1-fade);
+      place(to,300,210,x,y,(1-e)*-turn*.9+Math.sin(t*1.3+d)*.02,lerp(1,.78,e),fade);
+    });
+    const reveal=Math.max(0,50*(1-Math.min(1,back)));
+    paper.style.clipPath='inset(-20px '+reveal+'% -20px '+reveal+'%)';
+    paper.style.transform='translateY('+float*cv.clientWidth/W0+'px) rotate(-1deg)';
+  }
+  crumbs=crumbs.filter(p=>(p.life-=dt)>0);
+  const k=asciify(t);
+  out.textAlign='center';out.textBaseline='middle';
+  crumbs.forEach(p=>{p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;out.globalAlpha=Math.min(1,p.life*2);out.fillStyle=p.c;out.font=Math.round((6+p.r*2.4)*k)+'px DotGothic16, monospace';out.fillText(p.r>5?'分':p.r>3?'／':'·',p.x*k,p.y*k)});
+  out.globalAlpha=1;
+}
+
+let prev=performance.now(),seaAt=0;
+function frame(now){
+  const dt=Math.min(.05,(now-prev)/1000);prev=now;const t=now/1000;
+  wob=Math.max(0,wob-dt*2.6);sunPoke=Math.max(0,sunPoke-dt*1.2);sunUp+=(sunTarget-sunUp)*Math.min(1,dt*2);
+  if(now-seaAt>32){drawSea(t);seaAt=now}
+  drawCookie(t,dt);
+  requestAnimationFrame(frame);
+}
+title('How will your day go?<br>Tap or pull the cookie.');
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
