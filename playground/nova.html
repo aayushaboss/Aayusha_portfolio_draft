@@ -544,28 +544,71 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 }
 </style>
 <style id="__onboard">
-/* standard onboarding: progress on top, title at a fixed height, content centred, actions anchored at the bottom */
-@media (min-height:521px){
-.phone{--btn:46px;--slot:38px}
-.full .phone{--btn:56px;--slot:44px}
+/* onboarding: progress, heading, content, then actions pinned to the bottom */
+.phone{--btn:46px;--slot:36px;--gap:20px;--card:64px;--ic:36px}
+.full .phone{--btn:54px;--slot:44px;--gap:26px;--card:76px;--ic:42px}
+.phone .ob{align-items:stretch;text-align:left}
 .phone .obsteps{flex:none;width:100%;height:24px;justify-content:center;margin:0;gap:0}
 .phone .obsteps>span{width:100%}
 .phone .obsteps i{height:3px}
 .phone .obsteps small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .full .phone .obsteps{padding:0 40px}
-.phone .ob:not(:first-child)>h1{margin:24px 0 8px}
-.full .phone .ob:not(:first-child)>h1{margin:40px 0 10px}
-.phone .ob>.glass.choices,.phone .ob>.glass.note-card{margin-top:auto;margin-bottom:auto}
-.phone .ob>.next,.phone .ob>.slide{margin:0 0 var(--slot)}
+.phone .ob>h1{margin:0;font-weight:300;letter-spacing:-.02em;line-height:1.2}
+.phone .ob>p{margin:6px 0 0;padding:0}
+.phone .ob:not(:first-child)>h1{margin-top:18px;font-size:23px}
+.full .phone .ob:not(:first-child)>h1{margin-top:26px;font-size:28px}
+.phone .ob>.choices,.phone .ob>.notes{flex:none;display:flex;flex-direction:column;gap:10px;width:100%;margin-top:var(--gap)}
+
+/* one card per choice */
+.phone .ob .choices>.line.line:not([data-off]),.phone .ob .notes>.note-card{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:var(--card);width:100%;padding:10px 14px 10px 12px;border:0;border-radius:20px;background:#ffffff09;box-shadow:inset 0 0 0 1px #ffffff17;text-align:left;transition:background var(--move),box-shadow var(--move)}
+.phone .ob .choices>.line[aria-pressed=true].line{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff7a}
+.phone .tileic{width:var(--ic);height:var(--ic);flex:none;border-radius:13px;display:grid;place-items:center;background:#ffffff0f;color:#d9dbe0;transition:color var(--move),background var(--move)}
+.phone .tileic svg{width:52%;height:52%}
+.phone [aria-pressed=true] .tileic{background:linear-gradient(158deg,#fff 0%,#e6e8ec 26%,#c3c7cf 46%,#f7f8fa 60%,#d3d6dd 80%,#eef0f3 100%);color:#0d0e11}
+.phone .ob .what{flex:1;gap:3px;font-size:12.5px}
+.full .phone .ob .what{font-size:14.5px}
+.phone .ob .what small{margin:0;font-size:11px}
+.full .phone .ob .what small{font-size:12.5px}
+.phone .ob .connect{flex:none;min-width:0;font-size:11px;padding:7px 12px}
+.full .phone .ob .connect{font-size:12.5px;padding:9px 15px}
+
+/* notifications: what will actually arrive */
+.phone .note-card time{flex:none;align-self:flex-start;margin-top:6px;font-size:10.5px;color:#6f727b}
+.phone .notes>.note-card:nth-child(2){opacity:.85}
+.phone .notes>.note-card:nth-child(3){opacity:.68}
+
+/* summary: one quiet list */
+.phone .ob>.summary{gap:0;padding:2px 14px 2px 12px;border-radius:20px;background:#ffffff09;box-shadow:inset 0 0 0 1px #ffffff17}
+.phone .ob .summary>.line.line:not([data-off]){background:none;box-shadow:none;padding:10px 0;border-radius:0}
+.phone .ob .summary>.line+.line{border-top:1px solid #ffffff12}
+.phone .summary .line>span:not(.tileic){flex:1;font-size:12.5px}
+.full .phone .summary .line>span:not(.tileic){font-size:14px}
+.phone .summary .line>small{max-width:52%;font-size:12.5px}
+.full .phone .summary .line>small{font-size:14px}
+
+/* actions */
+.phone .ob>.next,.phone .ob>.slide{margin:auto 0 var(--slot)}
+.phone .ob>.next{height:var(--btn)}
+.full .phone .ob>.next{height:var(--btn)}
 .phone .ob>.next:has(+.quiet){margin-bottom:0}
-.phone .ob>.next.ghost{height:var(--slot);margin:var(--btn) 0 0;box-shadow:none;color:#9a9ca4;font-size:13px}
+.phone .ob>.next.ghost{height:var(--slot);margin:auto 0 0;background:none;box-shadow:none;color:#9a9ca4;font-size:13px}
 .phone .ob>.quiet{height:var(--slot)}
-/* welcome: the visual takes the top, words sit just above the button */
-.phone .ob:first-child>.eyebrow{display:none}
-.phone .ob:first-child>canvas.face{order:-1;margin-top:auto!important;margin-bottom:auto!important}
-.phone .ob:first-child>h1{margin:0}
-.phone .ob:first-child>.intro{margin:10px 0 28px;padding:0}
-}
+
+/* welcome */
+.phone .ob:first-child>canvas.face{align-self:center;margin-top:auto!important;margin-bottom:auto!important}
+.phone .ob:first-child>h1{font-size:32px}
+.full .phone .ob:first-child>h1{font-size:40px}
+.phone .ob:first-child>.intro{margin:8px 0 24px;line-height:1.5}
+.full .phone .ob:first-child>.intro{font-size:16px;margin-bottom:28px}
+.phone .ob:first-child>.next{margin-top:0}
+
+/* cards arrive one after another */
+@keyframes obin{from{translate:0 10px;scale:.985}to{translate:0 0;scale:1}}
+.ob.on .choices>.line,.ob.on .notes>.note-card{animation:obin .7s cubic-bezier(.2,.8,.2,1) both}
+.ob.on :is(.choices,.notes)>:nth-child(2){animation-delay:.08s}
+.ob.on :is(.choices,.notes)>:nth-child(3){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.ob.on .choices>.line,.ob.on .notes>.note-card{animation:none}}
+@media (max-height:700px){.full .phone{--gap:20px;--card:68px;--ic:38px}.full .phone .ob:not(:first-child)>h1{margin-top:18px}}
 </style>
 <style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
@@ -601,19 +644,19 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 <figure><div class="phone">
 <div class="obs">
   <div class="ob on">
-    <div class="eyebrow">Work agent</div><h1>Meet Nova</h1>
     <canvas class="face" id="meet" style="width:300px;height:310px;margin:4px 0 0" data-wake="0.9"></canvas>
+    <h1>Meet Nova</h1>
     <p class="intro">Your AI assistant<br>for everyday work.</p>
     <button class="next">Get started</button>
   </div>
   <div class="ob">
     <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span><i class="done"></i><i></i><i></i><i></i></span><small>Step 1 of 4</small></div><h1>Your priorities</h1><p>Tap in order of importance.</p>
-    <div class="glass list choices jobs"><button class="line" data-job="brief" aria-pressed="false"><span class="what">Be ready for meetings<small>Meeting briefs</small></span><span class="rank"></span></button><button class="line" data-job="email" aria-pressed="false"><span class="what">Clear my inbox<small>Email replies</small></span><span class="rank"></span></button><button class="line" data-job="report" aria-pressed="false"><span class="what">Report on time<small>Weekly reports</small></span><span class="rank"></span></button></div>
+    <div class="choices jobs"><button class="line" data-job="brief" aria-pressed="false"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="what">Be ready for meetings<small>Meeting briefs</small></span><span class="rank"></span></button><button class="line" data-job="email" aria-pressed="false"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></span><span class="what">Clear my inbox<small>Email replies</small></span><span class="rank"></span></button><button class="line" data-job="report" aria-pressed="false"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V18a2.5 2.5 0 0 1-2.500 2.500h-8.500A2.5 2.5 0 0 1 4.500 18V6A2.500 2.500 0 0 1 7 3.500Z"/><path d="M8.500 15.500v-2M11.500 15.500v-4.500M14.500 15.500v-3"/></svg></span><span class="what">Report on time<small>Weekly reports</small></span><span class="rank"></span></button></div>
     <button class="next" disabled>Continue</button>
   </div>
   <div class="ob">
     <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2"><span><i class="done"></i><i class="done"></i><i></i><i></i></span><small>Step 2 of 4</small></div><h1>Connect your tools</h1><p class="linked" aria-live="polite">0 connected</p>
-    <div class="glass list choices"><div class="line" data-for="brief" data-tool="Google Calendar" data-note="Finds your meetings" data-scope="View your events" data-count="12 events"><span class="what">Google Calendar<small>Finds your meetings</small></span><button class="connect">Connect</button></div><div class="line" data-for="email" data-tool="Gmail" data-note="Drafts your replies" data-scope="Read mail and save drafts" data-count="4 threads"><span class="what">Gmail<small>Drafts your replies</small></span><button class="connect">Connect</button></div><div class="line" data-for="report" data-tool="Google Drive" data-note="Pulls report data" data-scope="View your files" data-count="8 files"><span class="what">Google Drive<small>Pulls report data</small></span><button class="connect">Connect</button></div></div>
+    <div class="choices tools"><div class="line" data-for="brief" data-tool="Google Calendar" data-note="Finds your meetings" data-scope="View your events" data-count="12 events"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="what">Google Calendar<small>Finds your meetings</small></span><button class="connect">Connect</button></div><div class="line" data-for="email" data-tool="Gmail" data-note="Drafts your replies" data-scope="Read mail and save drafts" data-count="4 threads"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></span><span class="what">Gmail<small>Drafts your replies</small></span><button class="connect">Connect</button></div><div class="line" data-for="report" data-tool="Google Drive" data-note="Pulls report data" data-scope="View your files" data-count="8 files"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg></span><span class="what">Google Drive<small>Pulls report data</small></span><button class="connect">Connect</button></div></div>
     <button class="next ghost">Skip for now</button>
     <div class="scrim"></div>
     <div class="auth" role="dialog" aria-modal="true" aria-label="Connect tool">
@@ -625,13 +668,13 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   </div>
   <div class="ob">
     <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3"><span><i class="done"></i><i class="done"></i><i class="done"></i><i></i></span><small>Step 3 of 4</small></div><h1>Turn on notifications</h1><p>Know when a draft needs you.</p>
-    <div class="glass note-card"><span class="dot">N</span><span class="what">Meeting brief is ready<small>Design review at 10:00. Tap to approve.</small></span></div>
+    <div class="notes"><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span class="what">Meeting brief is ready<small>Design review at 10:00</small></span><time>now</time></div><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg></span><span class="what">4 replies drafted<small>Waiting for your approval</small></span><time>9:12</time></div><div class="note-card"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4 4V18a2.5 2.5 0 0 1-2.500 2.500h-8.500A2.5 2.5 0 0 1 4.500 18V6A2.500 2.500 0 0 1 7 3.500Z"/><path d="M8.500 15.500v-2M11.500 15.500v-4.500M14.500 15.500v-3"/></svg></span><span class="what">Weekly report due<small>Friday at 17:00</small></span><time>Mon</time></div></div>
     <button class="next notify" data-hold>Turn on</button>
     <button class="quiet later">Not now</button>
   </div>
   <div class="ob">
     <div class="obsteps" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4"><span><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></span><small>Step 4 of 4</small></div><h1>Nova is ready</h1><p>Nothing sends until you approve.</p>
-    <div class="glass list choices summary"><div class="line"><span>Top priority</span><small data-sum="top"></small></div><div class="line"><span>Connected</span><small data-sum="tools"></small></div><div class="line"><span>Notifications</span><small data-sum="notify"></small></div></div>
+    <div class="choices summary"><div class="line"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 2.300 4.900 5.200.700-3.800 3.700.900 5.300L12 16l-4.600 2.600.900-5.300-3.800-3.700 5.200-.7Z"/></svg></span><span>Top priority</span><small data-sum="top"></small></div><div class="line"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg></span><span>Connected</span><small data-sum="tools"></small></div><div class="line"><span class="tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 16.500v-5.500a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5Z"/><path d="M10 20.500h4"/></svg></span><span>Notifications</span><small data-sum="notify"></small></div></div>
     <div class="slide" id="slide"><span class="trail"></span><span class="words">Slide to start</span><span class="knob" role="slider" aria-label="Slide to start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div>
   </div>
 </div>
