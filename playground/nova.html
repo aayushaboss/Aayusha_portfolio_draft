@@ -475,11 +475,36 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .phone .summary .line>span{color:#8b8e97;font-weight:300}
 .phone .summary .line>small{color:#f2f3f5!important;font-size:13px}
 </style>
+<style id="__compact">
+.phone h1,.phone header h1{font-size:25px}
+.phone .ob h1{font-size:22px}
+.phone .ob p{font-size:12.5px}
+.phone .ob .next{height:46px;font-size:13px}
+.phone .auth .next{height:44px}
+.phone .ob .quiet{height:38px;font-size:12.5px}
+.phone .ob .choices .line{min-height:56px;font-size:12.5px}
+.phone .ob .rank{width:22px;height:22px;font-size:11px}
+.phone .confirm{height:46px;font-size:11px}
+.phone .slide{height:50px;font-size:11px}
+.phone .slide .knob{width:40px;height:40px;top:5px;left:5px}
+.phone .slide .trail{width:calc(var(--x) + 46px)}
+.phone .count{padding:13px 18px 15px}
+.phone .count b{font-size:42px}
+.phone .dock{height:54px}
+.phone .dock button,.phone .dock button.on,.phone .dock button i{height:40px;min-width:40px}
+.phone .dock button i{width:40px;font-size:15px}
+.full .close,.full .back{width:32px;height:32px}
+.full .close::before,.full .back::before{content:"";position:absolute;inset:-6px}
+</style>
 <style id="__wrap">
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
 :where(h1,h2,h3,h4){text-wrap-style:balance}
 @media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
-</style></head>
+</style><style id="__autonav">
+.topbar{position:sticky;top:0;z-index:30;background:#fff;transition:transform .35s ease}
+.nav-away .topbar{transform:translateY(-102%)}
+@media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
 <body class="case">
 
 <nav class="topbar">
@@ -935,9 +960,9 @@ const fit=()=>{
   const tall=Math.min(844,innerHeight-56);
   stage.style.width=framed?Math.round(tall*390/844)+'px':'';stage.style.height=framed?tall+'px':'';
   const W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
-  const short=H<520&&W>H,s=short?Math.min(1.1,W/380):Math.min(W/300,H/620);
+  const short=H<520&&W>H,s=framed?(short?Math.min(1.1,W/380):Math.min(W/300,H/620)):Math.min(1,W/(short?380:300),short?1:H/620);
   full.classList.toggle('short',short);
-  figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=Math.min(W/s,380)+'px';p.style.height=Math.max(620,H/s)+'px';p.style.transform='translateX(-50%) scale('+s+')'});
+  figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=Math.min(W/s,framed?380:460)+'px';p.style.height=Math.max(620,H/s)+'px';p.style.transform='translateX(-50%) scale('+s+')'});
 };
 function openFull(){
   wasAt=scrollY;

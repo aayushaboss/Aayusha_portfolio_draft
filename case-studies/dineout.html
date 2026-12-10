@@ -116,13 +116,13 @@ setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)
 </script><style id="__pm">
 .pm-hint,.pm-actions,.pm-close,.pm-back,.pm-lead{display:none}
 @media (max-width:700px){
-[data-pm]{padding:16px 14px!important;gap:12px!important;scroll-margin-top:60px!important}
+[data-pm]{padding:16px 14px!important;gap:12px!important;scroll-margin-top:10px!important}
 [data-pm]>*{order:5}
 [data-pm]>[data-pm-head]{order:1;gap:10px!important;justify-content:center!important}
 [data-pm-head]>:first-child{width:100%;align-items:center}
 [data-pm-head]>:first-child>:nth-child(2){display:none!important}
 [data-pm-head]>:last-child{width:100%}
-[data-pm-head]>:last-child>button{flex:1;justify-content:center}
+[data-pm-head]>:last-child>button{flex:1;justify-content:center;white-space:nowrap;font-size:13.5px!important;padding-left:8px!important;padding-right:8px!important;gap:6px!important}
 [data-pm]>.pm-hint{display:block;order:2;margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:#55585e}
 [data-pm]>[data-pm-stage]{order:3;gap:10px!important}
 [data-pm]>.pm-actions{display:flex;order:4;flex-direction:column;align-items:center;gap:2px}
@@ -144,7 +144,7 @@ setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)
 [data-pm]:not([data-pm-open])>[data-pm-stage]>[data-pm-info]:not(:has(button)){display:none!important}
 [data-pm]:not([data-pm-open])>[data-pm-extra]{display:none!important}
 [data-pm-mode=guided]>[data-pm-extra]{display:none!important}
-.pm-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:23px;background:#17181b;color:#fff;font:500 15px/1 inherit;font-family:inherit;cursor:pointer}
+.pm-full{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:0;border-radius:22px;background:#17181b;color:#fff;font:500 14px/1 inherit;font-family:inherit;cursor:pointer}
 .pm-more{height:34px;border:0;background:none;color:#44474d;font-family:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 [data-pm-mode=guided] .pm-more{display:none}
 html.pm-fs,html.pm-fs body{overflow:hidden!important}
@@ -204,11 +204,11 @@ function fit(){
   var phone=card.querySelector('[data-pm-phone]');if(!phone||!phone.offsetHeight)return;
   var ph=phone.offsetHeight,pw=phone.offsetWidth;
   phone.style.setProperty('--ph',ph+'px');
-  phone.style.setProperty('--fs',Math.min((innerWidth-12)/pw,(innerHeight-64)/ph).toFixed(4));
+  phone.style.setProperty('--fs',Math.min(1,(innerWidth-28)/pw,(innerHeight-76)/ph).toFixed(4));
   if(document.documentElement.classList.contains('pm-fs')||card.hasAttribute('data-pm-open'))return;
   var cur=parseFloat(card.style.getPropertyValue('--ps'))||.7;
   var rest=card.offsetHeight-ph*cur;
-  var next=Math.max(.36,Math.min(1,(vh-56-14-rest)/ph));
+  var next=Math.max(.36,Math.min(1,(vh-20-rest)/ph));
   if(Math.abs(next-cur)>.008||!fitted){card.style.setProperty('--ps',next.toFixed(4));fitted='y'}
   lead();
 }
@@ -252,7 +252,7 @@ var LIST=[["problem","Problem"],["research","Research"],["define","Define"],["de
 function set(on){html.classList.toggle('cm-open',on);if(btn)btn.setAttribute('aria-expanded',on);if(on)mark()}
 function mark(){var now=null;LIST.forEach(function(s){var e=document.getElementById(s[0]);if(e&&e.getBoundingClientRect().top<innerHeight*.4)now=s[0]});
   [].forEach.call(sheet.querySelectorAll('a'),function(a){if(a.getAttribute('href')==='#'+now)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
-function jump(id){var e=document.getElementById(id);if(!e)return;var to=function(){scrollTo({top:e.getBoundingClientRect().top+scrollY-60,behavior:'instant'})};to();setTimeout(to,250);setTimeout(to,700)}
+function jump(id){var e=document.getElementById(id);if(!e)return;var to=function(){var card=id==='prototype'&&innerWidth<=700&&document.querySelector('[data-pm]');scrollTo({top:(card||e).getBoundingClientRect().top+scrollY-(card?10:60),behavior:'instant'})};to();setTimeout(to,250);setTimeout(to,700)}
 function build(){
   if(btn&&document.body.contains(btn))return;
   btn=document.createElement('button');btn.type='button';btn.className='cm-btn';btn.setAttribute('aria-label','Sections');btn.setAttribute('aria-expanded','false');
@@ -269,7 +269,13 @@ setInterval(function(){if(document.querySelector('[data-site-bar]'))build()},500
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 addEventListener('resize',function(){if(innerWidth>879)set(false)});
 })();
-</script></head>
+</script><style id="__autonav">
+[data-site-bar]{transition:transform .35s ease}
+.cm-btn{transition:transform .35s ease,background .45s ease!important}
+.nav-away:not(.cm-open) [data-site-bar]{transform:translateY(-102%)}
+.nav-away:not(.cm-open) .cm-btn{transform:translateY(-64px)}
+@media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
@@ -762,13 +768,13 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
-<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I usually spend the whole evening chasing replies on WhatsApp. Here I could see who was coming before I even left home.”</blockquote>
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I usually spend the whole evening chasing replies on WhatsApp. With this, I'd know who's coming before leaving home.”</blockquote>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
-<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I didn't need to download anything to say yes. I tapped the link, picked a dish, and I was in.”</blockquote>
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“I like that I wouldn't need to download anything. Tap the link, pick a dish, and I'm in.”</blockquote>
 </figure>
 <figure style="margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:28px;background:#F4F4F4;border-radius:24px">
-<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Ordering the cake with the table felt obvious. I'd have called the restaurant separately otherwise.”</blockquote>
+<blockquote style="margin:0;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.5;color:#3C3C3C;text-wrap:pretty">“Adding the cake along with the table makes sense. Right now I'd call the restaurant separately.”</blockquote>
 </figure>
 </div>
 </section>

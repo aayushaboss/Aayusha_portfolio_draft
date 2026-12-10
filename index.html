@@ -97,7 +97,12 @@ if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script
 :where(body,p,li,div,span,figcaption,blockquote,dd,small){text-wrap-style:pretty}
 :where(h1,h2,h3,h4){text-wrap-style:balance}
 @media (max-width:640px){.stacklegend{flex-direction:column;align-items:flex-start}}
-</style></head>
+</style><style id="__autonav">
+.sitenav{position:sticky!important;top:0;z-index:20;margin:-14px -16px;padding:14px 16px;border-bottom:1px solid transparent;transition:transform .35s ease,border-color .35s ease}
+.nav-stuck:not(.navopen) .sitenav{background:#fff;border-bottom-color:#EDEDED}
+.nav-away:not(.navopen) .sitenav{transform:translateY(-102%)}
+@media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
 <body>
 <x-dc>
 <helmet>
