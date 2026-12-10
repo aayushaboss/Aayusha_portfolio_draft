@@ -624,7 +624,7 @@ html,body{overflow-anchor:none}
 <section id="scale" data-screen-label="03 Scale" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:18px">
 <span style="font:600 11px/1 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8A6100">02 · THE SCALE</span>
-<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span style="font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1;padding:6px 10px;background:#F9C933;border-radius:8px;flex:none">4 of 5</span><span style="font-size:16px;line-height:1.4;flex:1;min-width:240px">participants had felt unsafe on a ride. None used SOS.</span></div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap"><span style="font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1;padding:6px 10px;background:#F9C933;border-radius:8px;flex:none">5 of 6</span><span style="font-size:16px;line-height:1.4;flex:1;min-width:240px">participants had felt unsafe on a ride. None used SOS.</span></div>
 <p style="font-size:15px;line-height:1.6;color:#3A424C;margin:0;text-wrap:pretty">Every participant relied on workarounds outside the app: checking ratings, photographing number plates, sharing location on WhatsApp, calling a contact mid-ride, or avoiding bikes and late nights.</p>
 </div>
 <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
@@ -885,6 +885,7 @@ class Component extends DCLogic {
         ['P3', 'Fare coercion; captain rated himself on her phone', 'Paid; left a negative review later'],
         ['P4', 'Unknown second passenger at pickup', 'Cancelled, rebooked, contacted support'],
         ['P1', 'Intrusive, inappropriate conversation', 'Avoids rides after 10:30 pm; shares location on WhatsApp'],
+        ['P6', 'Captain took a route that wasn\'t on the map', 'Questioned the shortcut; asked him to follow the map, and he did'],
         ['P5', 'None', 'Confirms a female co-passenger before booking']
       ].map(([id, moment, did]) => ({ id, moment, did, ink: id === 'P5' ? '#5B6470' : '#0E1116', dot: id === 'P5' ? '#BDC1C6' : '#D93025' })),
       today: [
