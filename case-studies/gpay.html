@@ -96,7 +96,7 @@ if(document.body)go();else addEventListener('DOMContentLoaded',go);})();</script
 (function(){function fit(){document.querySelectorAll('[data-pf]').forEach(function(e){var w=e.offsetWidth;if(!w)return;e.style.setProperty('--b',(w<100?3:5)+'px');e.style.setProperty('--r',Math.round(w*.13)+'px')})}
 setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)})();
 </script><style id="__pm">
-.pm-hint,.pm-actions,.pm-close,.pm-back{display:none}
+.pm-hint,.pm-actions,.pm-close,.pm-back,.pm-lead{display:none}
 @media (max-width:700px){
 [data-pm]{padding:16px 14px!important;gap:12px!important;scroll-margin-top:60px!important}
 [data-pm]>*{order:5}
@@ -108,12 +108,14 @@ setInterval(fit,600);addEventListener('resize',fit);addEventListener('load',fit)
 [data-pm]>.pm-hint{display:block;order:2;margin:0;text-align:center;font-size:13.5px;line-height:1.4;color:#55585e}
 [data-pm]>[data-pm-stage]{order:3;gap:10px!important}
 [data-pm]>.pm-actions{display:flex;order:4;flex-direction:column;align-items:center;gap:2px}
-@media (max-height:680px){[data-pm]{padding:12px!important;gap:8px!important}[data-pm]>[data-pm-head]{gap:8px!important}[data-pm]>[data-pm-stage]{gap:8px!important}[data-pm-cap]{min-height:76px!important}.pm-full{height:42px!important}.pm-more{height:28px!important}}
+@media (max-height:680px){[data-pm]{padding:12px!important;gap:8px!important}[data-pm]>[data-pm-head]{gap:8px!important}[data-pm]>[data-pm-stage]{gap:8px!important}[data-pm-cap]{height:112px!important;padding:8px 12px!important}[data-pm-cap]>span:first-child{font-size:13.5px!important}[data-pm-cap]>span:nth-child(2){font-size:12px!important;line-height:1.4!important}.pm-full{height:42px!important}.pm-more{height:28px!important}}
 [data-pm-chips]{flex-wrap:nowrap!important;overflow-x:auto;column-gap:18px!important;scrollbar-width:none;justify-content:safe center}
 [data-pm-chips]>span:first-child{display:none!important}
 [data-pm-chips]>button{flex:none}
 [data-pm-line]{display:none!important}
-[data-pm-cap]{order:0!important;width:100%!important;min-height:88px;text-align:center;align-items:center;justify-content:center;gap:4px!important}
+[data-pm-stage] .pm-lead{position:absolute!important;left:var(--x)!important;top:var(--y)!important;display:block;box-sizing:border-box;border:0 solid var(--lc,#17181b);border-width:0 1.5px 1.5px 0;border-bottom-right-radius:10px;pointer-events:none;z-index:4;transition:left .45s ease,top .45s ease,width .45s ease,height .45s ease,opacity .28s ease}
+.pm-lead>i{position:absolute;left:-5px;bottom:-5.75px;width:10px;height:10px;border-radius:50%;background:var(--lc,#17181b);box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+[data-pm-cap]{order:0!important;width:100%!important;height:126px!important;box-sizing:border-box!important;padding:10px 14px!important;overflow:hidden;text-align:center;align-items:center;justify-content:center;gap:4px!important}
 [data-pm-cap]>span:first-child{font-size:14.5px!important}
 [data-pm-cap]>span:nth-child(2){font-size:13px!important;line-height:1.45!important}
 [data-pm-phone]{order:1!important;flex:none!important;transform:scale(var(--ps,.7))!important;transform-origin:top center;margin:0 auto calc(var(--ph,634px) * (var(--ps,.7) - 1))!important}
@@ -134,7 +136,7 @@ html.pm-fs .pm-close{display:flex;position:fixed;top:10px;right:12px;z-index:214
 }
 </style><script id="__pmjs">
 (function(){
-var small=matchMedia('(max-width:700px)'),card,fitted='';
+var small=matchMedia('(max-width:700px)'),card,fitted='',vw=innerWidth,vh=innerHeight;
 var ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>';
 function byText(t){return [].filter.call(document.querySelectorAll('main button'),function(b){return b.textContent.indexOf(t)>-1&&b.textContent.length<40})[0]}
 function tag(el,name){if(el&&!el.hasAttribute(name))el.setAttribute(name,'')}
@@ -147,7 +149,7 @@ function setup(){
   tag(stage,'data-pm-stage');
   var guided=stage.children.length===1,mode=guided?'guided':'explore';
   var phone;
-  if(guided){var s=stage.firstElementChild,k=s.children;if(k.length<4)return false;tag(k[0],'data-pm-chips');phone=k[1];tag(k[2],'data-pm-line');tag(k[k.length-1],'data-pm-cap')}
+  if(guided){var s=stage.firstElementChild,k=s.children;if(k.length<4)return false;tag(k[0],'data-pm-chips');phone=k[1];tag(k[2],'data-pm-line');tag(k[3],'data-pm-cap')}
   else{phone=stage.children[0];tag(stage.children[1],'data-pm-info')}
   tag(phone,'data-pm-phone');
   [].forEach.call(card.children,function(c){if(c!==head&&c!==stage&&!/^pm-/.test(c.className||''))tag(c,'data-pm-extra')});
@@ -164,6 +166,21 @@ function setup(){
   if(!document.querySelector('body>.pm-back')){var back=make('div','pm-back'),x=make('button','pm-close','Close &#10005;');x.onclick=closeFull;document.body.appendChild(back);document.body.appendChild(x)}
   return true;
 }
+function lead(){
+  if(!small.matches||!card)return;
+  var line=card.querySelector('[data-pm-line]'),cap=card.querySelector('[data-pm-cap]'),phone=card.querySelector('[data-pm-phone]');
+  var old=card.querySelector('.pm-lead');
+  if(!line||!cap||!phone||card.getAttribute('data-pm-mode')!=='guided'){if(old)old.remove();return}
+  var stage=line.parentElement,el=old;
+  if(!el){el=make('div','pm-lead','<i></i>');stage.appendChild(el)}
+  var k=parseFloat(card.style.getPropertyValue('--ps'))||.7,w=phone.offsetWidth;
+  var left=phone.offsetLeft+w*(1-k)/2,x=left+parseFloat(line.style.left)*k,y=phone.offsetTop+parseFloat(line.style.top)*k;
+  var edge=Math.min(left+w*k+18,stage.clientWidth-3),from=cap.offsetTop+cap.offsetHeight;
+  if(!(y>from))return;
+  var css='--x:'+x.toFixed(1)+'px;--y:'+from+'px;width:'+(edge-x).toFixed(1)+'px;height:'+(y-from).toFixed(1)+'px;opacity:'+(line.style.opacity||1)+';--lc:'+line.style.borderTopColor;
+  if(el.getAttribute('data-css')!==css){el.setAttribute('data-css',css);el.style.cssText=css}
+  if(!line.__pm){line.__pm=new MutationObserver(function(){lead()});line.__pm.observe(line,{attributes:true,attributeFilter:['style']})}
+}
 function fit(){
   if(!small.matches||!setup())return;
   var phone=card.querySelector('[data-pm-phone]');if(!phone||!phone.offsetHeight)return;
@@ -173,8 +190,9 @@ function fit(){
   if(document.documentElement.classList.contains('pm-fs')||card.hasAttribute('data-pm-open'))return;
   var cur=parseFloat(card.style.getPropertyValue('--ps'))||.7;
   var rest=card.offsetHeight-ph*cur;
-  var next=Math.max(.36,Math.min(1,(innerHeight-56-14-rest)/ph));
+  var next=Math.max(.36,Math.min(1,(vh-56-14-rest)/ph));
   if(Math.abs(next-cur)>.008||!fitted){card.style.setProperty('--ps',next.toFixed(4));fitted='y'}
+  lead();
 }
 function openFull(){
   var explore=byText('Explore yourself');
@@ -185,7 +203,7 @@ function hide(){document.documentElement.classList.remove('pm-fs')}
 function closeFull(){if(history.state&&history.state.pmfs)history.back();else hide()}
 addEventListener('popstate',hide);
 addEventListener('keydown',function(e){if(e.key==='Escape'&&document.documentElement.classList.contains('pm-fs'))closeFull()});
-addEventListener('resize',function(){if(!small.matches)hide();fitted='';fit()});
+addEventListener('resize',function(){if(!small.matches)hide();if(innerWidth!==vw){vw=innerWidth;vh=innerHeight;fitted=''}fit()});
 document.addEventListener('click',function(){setTimeout(fit,80);setTimeout(fit,500)});
 setInterval(fit,500);
 })();
@@ -1291,15 +1309,15 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="display:flex;flex-direction:column;gap:16px">
 <span style="font:500 11px/1 'Google Sans',sans-serif;letter-spacing:.12em;color:#0B57D0">REFLECTION</span>
 <h2 style="font-size:24px;font-weight:500;letter-spacing:-.015em;line-height:1.2;margin:0;text-wrap:balance">What this project taught me</h2>
-<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>The right question reveals more than the right answer.</b> Asking users to estimate their spend before checking it turned a vague feeling into a measurable gap. That single question surfaced more insight than the rest of the interview put together.</p>
-<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>Design for the least engaged user.</b> The financially conscious users were already in control and needed little help. The real need sat with users like P1, who had stopped looking altogether. A design that works for them will work for everyone.</p>
-<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>The problem is visibility, not willpower.</b> Users in their 50s and 60s used the same app and stayed in control, because they tracked their spending by habit. The design gives everyone that visibility automatically, without the effort.</p>
-<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b style="color:#0B57D0">Still open:</b> Awareness alone rarely changed behaviour, since most users did nothing after realising they'd overspent. The next question to test is whether a nudge at the moment of payment can change a decision without adding friction to the payment flow.</p>
+<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>Ask users to guess first.</b> It turned a vague feeling into a measurable gap.</p>
+<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>Design for the least engaged.</b> Users like P1 had stopped looking altogether.</p>
+<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b>Visibility beats willpower.</b> Users who tracked by habit stayed in control.</p>
+<p style="font-size:15px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty"><b style="color:#0B57D0">Still open:</b> Can a nudge at payment change a decision without adding friction?</p>
 </div>
 <div style="background:#F6F7F9;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px">
 <span style="font:500 12px/1 'JetBrains Mono',monospace;letter-spacing:.1em;color:#0B57D0">BACK TO P1</span>
-<p style="font-size:17px;line-height:1.45;margin:0;text-wrap:pretty">He stopped checking because one big number felt scary. Here, he wouldn't need to check. The month adds itself up as he pays, one sorted payment at a time.</p>
-<p style="font-size:14px;line-height:1.6;color:#5E5E5E;margin:0;text-wrap:pretty">If GPay becomes where people see their money clearly, it becomes a habit, not just a way to pay. The expected impact: higher weekly engagement, better retention of users like P1, and the user trust GPay needs to drive adoption of savings and credit products.</p>
+<p style="font-size:17px;line-height:1.45;margin:0;text-wrap:pretty">He stopped checking because one big number felt scary. Now the month adds itself up as he pays.</p>
+<p style="font-size:14px;line-height:1.6;color:#5E5E5E;margin:0;text-wrap:pretty">Expected impact: more weekly engagement, better retention and greater trust in GPay.</p>
 </div>
 </section>
 
