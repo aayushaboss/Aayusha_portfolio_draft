@@ -305,35 +305,35 @@ a:hover{color:#141414}
 <style>.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media (max-width:640px){.pg-grid{grid-template-columns:minmax(0,1fr)!important;gap:32px}}</style>
 <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
 <h2 style="margin:0;font-size:15px;font-weight:500">Gen AI Playground</h2>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Tiny interactive experiments, designed and coded with AI. Go on, poke them.</p>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Interaction, game and visual design, built end to end with Claude Code.</p>
 </div>
 <div class="pg-grid">
 <a href="playground/nova.html" class="pg-card" data-reveal="" style="display:flex;flex-direction:column;gap:10px;color:#3C3C3C">
 <div style="border-radius:16px;overflow:hidden;background:#F4F4F4;transform:translateZ(0);aspect-ratio:4/5">
 <div style="width:100%;height:100%;transition:transform 1.2s cubic-bezier(.33,.0,.15,1)" style-hover="transform:scale(1.05)">
-<img src="playground/thumb-nova.jpg" alt="Meet Nova, a face drawn in white dots" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
+<img src="playground/thumb-nova.jpg" alt="Nova on a phone, a face drawn in white dots, on violet" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
 </div>
 </div>
 <span style="font-size:15px;font-weight:500">Nova</span>
-<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">A speculative interface for the future of AI.</span>
+<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">UI and motion concept for an agentic app.</span>
 </a>
 <a href="playground/ramen.html" class="pg-card" data-reveal="" style="display:flex;flex-direction:column;gap:10px;color:#3C3C3C">
 <div style="border-radius:16px;overflow:hidden;background:#F4F4F4;transform:translateZ(0);aspect-ratio:4/5">
 <div style="width:100%;height:100%;transition:transform 1.2s cubic-bezier(.33,.0,.15,1)" style-hover="transform:scale(1.05)">
-<img src="playground/thumb-ramen.jpg" alt="Pixel cooking game on a pink handheld screen" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
+<img src="playground/thumb-ramen.jpg" alt="Order Up! on a pink handheld console, on yellow" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
 </div>
 </div>
-<span style="font-size:15px;font-weight:500">Pixel Kitchen</span>
-<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">Pick a recipe and cook for a hungry duck.</span>
+<span style="font-size:15px;font-weight:500">Order Up!</span>
+<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">Pixel-art game and interaction design.</span>
 </a>
-<a href="playground/fortune.html" class="pg-card" data-reveal="" style="display:flex;flex-direction:column;gap:10px;color:#3C3C3C">
+<a href="playground/sketchbook.html" class="pg-card" data-reveal="" style="display:flex;flex-direction:column;gap:10px;color:#3C3C3C">
 <div style="border-radius:16px;overflow:hidden;background:#F4F4F4;transform:translateZ(0);aspect-ratio:4/5">
 <div style="width:100%;height:100%;transition:transform 1.2s cubic-bezier(.33,.0,.15,1)" style-hover="transform:scale(1.05)">
-<img src="playground/thumb-fortune.jpg" alt="ASCII fortune cookie floating over a blue sea of characters" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
+<img src="playground/thumb-sketchbook.jpg" alt="An open ring-bound journal with paintings on its pages, on crimson" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">
 </div>
 </div>
-<span style="font-size:15px;font-weight:500">Fortune Tide</span>
-<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">Crack a cookie to see how your day will go.</span>
+<span style="font-size:15px;font-weight:500">Digital Journal</span>
+<span style="font-size:14px;line-height:1.5;color:#5E5E5E;margin-top:-6px">An archive of my previous work in Photoshop and Blender.</span>
 </a>
 </div>
 </section>
@@ -766,5 +766,5 @@ frame();return function(){cancelAnimationFrame(raf)}})(rg);
 </script>
 
 
-<script id="__pghash">(function(){if(location.hash!=='#playground')return;var n=0,t=setInterval(function(){var el=document.getElementById('playground');if(el&&el.offsetHeight){clearInterval(t);var go=function(){el.scrollIntoView({behavior:'instant',block:'start'});window.dispatchEvent(new Event('scroll'))};go();setTimeout(go,350)}else if(++n>100)clearInterval(t)},60)})();</script>
+<script id="__pghash">(function(){var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var clean=function(){history.replaceState(history.state,'',location.pathname+location.search)};if(nav.type==='reload'){history.scrollRestoration='manual';if(location.hash)clean();var top=function(){scrollTo({top:0,behavior:'instant'})};top();addEventListener('load',function(){top();setTimeout(function(){top();history.scrollRestoration='auto'},350)});return}if(location.hash!=='#playground')return;var n=0,t=setInterval(function(){var el=document.getElementById('playground');if(el&&el.offsetHeight){clearInterval(t);var go=function(){el.scrollIntoView({behavior:'instant',block:'start'});window.dispatchEvent(new Event('scroll'))};go();setTimeout(function(){go();clean()},350)}else if(++n>100)clearInterval(t)},60)})();</script>
 </body></html>

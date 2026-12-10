@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes shine{to{background-position:-50% 0}}
 .knob{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:#f3f2ee;color:#0b0b0c;display:grid;place-items:center;cursor:grab;transform:translateX(var(--x));box-shadow:0 0 0 1px #fff,0 0 22px #ffffff40;touch-action:none}
 .knob:active{cursor:grabbing}
-.slide.back .knob,.slide.back .trail{transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.slide.settling .knob,.slide.settling .trail{transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
 .pills .on{color:#0b0b0c;font-weight:400;background:#f3f2ee;box-shadow:none}
 .sw{background:#f3f2ee}.sw::after{background:#0b0b0c}.sw.off{filter:none;background:#ffffff1c}.sw.off::after{background:#8a8c92}
 .glass::before{opacity:.55}
@@ -184,8 +184,8 @@ button,.phone,.tile{-webkit-tap-highlight-color:transparent;user-select:none;-we
 .slide .knob::before{inset:0;border-radius:50%;transition:opacity var(--move)}
 .slide.pulling .knob{color:#0b0b0c}
 .slide.pulling .knob::before{opacity:0}
-.slide.back .knob{transition:transform var(--move),color var(--move)}
-.slide.back .words{transition:opacity var(--move)}
+.slide.settling .knob{transition:transform var(--move),color var(--move)}
+.slide.settling .words{transition:opacity var(--move)}
 .confirm{display:block;flex:none;height:54px;position:relative;overflow:hidden}
 .confirm b{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;color:#fff;z-index:1}
 .confirm b.ink{color:#000;font-weight:700;z-index:2;clip-path:inset(0 100% 0 0)}
@@ -370,6 +370,13 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   body.case .tile{height:auto}
 }
 
+.full .stage{position:absolute;inset:0;overflow:hidden}
+.full.framed{background:#f4f4f4f2;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.full.framed .stage{inset:auto;left:50%;top:50%;translate:-50% -50%;border-radius:46px;background:#070708;box-shadow:0 0 0 7px #161617,0 40px 80px -30px #000a;isolation:isolate}
+.full.framed .close{top:16px;right:18px}
+.full.framed .back{top:16px;left:18px}
+.slide .words.done{transition:opacity var(--move)}
+
 @media (prefers-reduced-motion:reduce){.full.show{animation:none}}
 </style>
 </head>
@@ -377,7 +384,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 
 <nav class="topbar">
   <a href="../index.html#playground"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>Back</a>
-  <a href="ramen.html">Next: Pixel Kitchen<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
+  <a href="ramen.html">Next: Order Up!<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>
 </nav>
 
 <header class="intro">
@@ -495,7 +502,7 @@ const watcher=new IntersectionObserver(list=>list.forEach(e=>visible.set(e.targe
 function onScreen(el){
   if(!visible.has(el)){visible.set(el,true);watcher.observe(el)}
   const f=el.closest('.full');
-  if(f){const fig=el.closest('figure');return !fig||fig.classList.contains('here')}
+  if(f){const fig=el.closest('figure');return !fig||fig.classList.contains('here')||fig.classList.contains('leaving')}
   return visible.get(el)&&!document.body.classList.contains('locked');
 }
 /* ---------- the particle human: a sculpted head, sampled in scan lines ---------- */
@@ -665,21 +672,26 @@ document.querySelectorAll('.slide').forEach(slide=>{
   let start=null,x=0;
   const max=()=>slide.clientWidth-60;
   const set=v=>{x=v;slide.style.setProperty('--x',v+'px');const k=v/max();words.style.opacity=Math.max(0,1-k*3.2);if(face)face.wake=.9+k*.1};
-  const reset=()=>{slide.classList.add('back');set(0);if(face)face.wake=1;words.textContent='Slide to start';words.classList.remove('done');words.style.padding=''};
-  knob.onpointerdown=e=>{knob.setPointerCapture(e.pointerId);start=e.clientX;slide.classList.remove('back')};
+  let busy=false,timers=[];
+  const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+  const reset=()=>{timers.forEach(clearTimeout);timers=[];busy=false;slide.classList.add('settling');set(0);if(face)face.wake=1;words.textContent='Slide to start';words.classList.remove('done');words.style.padding=''};
+  knob.onpointerdown=e=>{if(busy)return;knob.setPointerCapture(e.pointerId);start=e.clientX-x*(slide.getBoundingClientRect().width/slide.offsetWidth);slide.classList.remove('settling')};
   knob.onpointermove=e=>{if(start===null)return;const scale=slide.getBoundingClientRect().width/slide.offsetWidth;set(Math.max(0,Math.min(max(),(e.clientX-start)/scale)))};
   knob.onpointerup=knob.onpointercancel=()=>{
-    if(start===null)return;start=null;slide.classList.add('back');
-    if(x>max()*.85){
-      set(max());words.style.opacity=1;words.textContent='Ready';words.classList.add('done');words.style.padding='0 0 0 .34em';
-      setTimeout(()=>slide.dispatchEvent(new CustomEvent('started',{bubbles:true})),900);
-      setTimeout(reset,2200);
-    }else reset();
+    if(start===null)return;start=null;slide.classList.add('settling');
+    if(x<max()*.6){reset();return}
+    /* glide home, let the metal fill, then say Ready and move on while it is still full */
+    busy=true;set(max());
+    later(()=>{words.textContent='Ready';words.classList.add('done');words.style.padding='0 0 0 .34em';words.style.opacity=1},420);
+    later(()=>slide.dispatchEvent(new CustomEvent('started',{bubbles:true})),1250);
+    /* tidy up only after the next screen has covered this one */
+    later(reset,slide.closest('.phone')?3200:2600);
   };
   liquidMetal(cv,()=>{
     const at=30+new DOMMatrix(getComputedStyle(knob).transform).m41,p=Math.max(0,Math.min(1,(at-30)/max())),grow=Math.min(1,p*4);
-    slide.classList.toggle('pulling',p>.05);
-    if(p<=.01)return null;
+    slide.classList.toggle('pulling',p>.12);
+    cv.style.opacity=Math.min(1,p*5);
+    if(p<=.004)return null;
     return {x1:30,x2:at,y:30,r:24+5.5*grow,stir:.07*grow,liq:1};
   });
 });
@@ -733,7 +745,10 @@ document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('of
 /* ---------- full screen app ---------- */
 const full=document.getElementById('full'),row=document.querySelector('.screens'),figures=[...row.children];
 let step=0,wasAt=0;
-const wave=full.appendChild(document.createElement('canvas'));wave.className='wave';
+const stage=full.appendChild(document.createElement('div'));stage.className='stage';
+stage.append(full.querySelector('.back'),full.querySelector('.close'));
+const wave=stage.appendChild(document.createElement('canvas'));wave.className='wave';
+const bigScreen=matchMedia('(min-width:600px) and (min-height:560px)');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let running=null;
 const glide=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -753,7 +768,7 @@ function settle(){
   running=null;
 }
 function sweep(from,to,forward){
-  const k=Math.min(devicePixelRatio||1,2),W=full.clientWidth,H=full.clientHeight,g=wave.getContext('2d');
+  const k=Math.min(devicePixelRatio||1,2),W=stage.clientWidth,H=stage.clientHeight,g=wave.getContext('2d');
   wave.width=W*k;wave.height=H*k;g.setTransform(k,0,0,k,0,0);
   from.classList.add('leaving');
   /* the new screen's pieces rise into place one after another */
@@ -798,17 +813,21 @@ const show=(n,instant)=>{
   if(!instant&&!still.matches)sweep(figures[was],figures[n],n>was);
 };
 const fit=()=>{
-  const W=full.clientWidth,H=full.clientHeight;if(!W)return;
+  if(!full.classList.contains('show'))return;
+  const framed=bigScreen.matches;full.classList.toggle('framed',framed);
+  const tall=Math.min(844,innerHeight-56);
+  stage.style.width=framed?Math.round(tall*390/844)+'px':'';stage.style.height=framed?tall+'px':'';
+  const W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
   const short=H<520&&W>H,s=short?Math.min(1.1,W/380):Math.min(W/300,H/620);
   full.classList.toggle('short',short);
   figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=Math.min(W/s,380)+'px';p.style.height=Math.max(620,H/s)+'px';p.style.transform='translateX(-50%) scale('+s+')'});
 };
 function openFull(){
   wasAt=scrollY;
-  figures.forEach(f=>full.appendChild(f));
+  figures.forEach(f=>stage.appendChild(f));
   full.classList.add('show');document.body.classList.add('locked');
   show(0,true);fit();
-  full.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{});
+  if(!bigScreen.matches)full.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{});
 }
 function closeFull(){
   if(!full.classList.contains('show'))return;
@@ -819,6 +838,7 @@ function closeFull(){
   scrollTo({top:wasAt,behavior:'instant'});
 }
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=openFull);
+full.addEventListener('click',e=>{if(e.target===full)closeFull()});
 full.querySelector('.close').onclick=closeFull;
 full.querySelector('.back').onclick=()=>show(step-1);
 addEventListener('resize',fit);
@@ -861,7 +881,11 @@ function goTo(n){
   if(row.scrollWidth>row.clientWidth){const f=figures[n];row.scrollTo({left:f.offsetLeft-(row.clientWidth-f.offsetWidth)/2,behavior:'smooth'})}
 }
 const clearPick=()=>home.querySelector('.cards .on')?.classList.remove('on');
-document.addEventListener('started',e=>{if(e.target.closest('.phone'))goTo(1)});
+document.addEventListener('started',e=>{
+  if(!e.target.closest('.phone'))return;
+  if(full.classList.contains('show')||row.scrollWidth>row.clientWidth){goTo(1);return}
+  openFull();setTimeout(()=>show(1),650);
+});
 document.addEventListener('task',e=>{if(!e.target.closest('.phone.home'))return;openTask(e.detail);goTo(2);setTimeout(clearPick,900)});
 document.addEventListener('approved',e=>{if(!e.target.closest('.phone.task'))return;markDone(current);goTo(1)});
 if(location.hash==='#app')openFull();
