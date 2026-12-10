@@ -54,7 +54,7 @@ addEventListener("click", function (e) {
 [data-r=thp]{position:relative!important;left:auto!important;top:auto!important;width:auto!important;padding:3px!important;border-radius:15px!important;margin-bottom:-56px}
 [data-r=thp] img{border-radius:12px!important}
 [data-r=th]>:nth-child(2),[data-r=th]>:nth-child(4){margin-top:20px}
-}</style><style id="__navmenu">
+}</style><style id="__prereveal">html.pre [data-reveal]{opacity:0}</style><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},4000)}</script><style id="__navmenu">
 .navbtn{display:none}
 @media (max-width:640px){
 .sitenav{position:relative;z-index:20}
@@ -405,7 +405,7 @@ a:hover{color:#141414}
 </main>
 <sc-if value="{{ leaving }}" hint-placeholder-val="{{ false }}">
 <div data-loader="1" ref="{{ overlayRef }}" style="position:fixed;inset:0;z-index:100;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
-<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><canvas ref="{{ ringRef }}" style="width:150px;height:150px"></canvas><span style="font:400 13px/1 'Outfit',system-ui,sans-serif;color:#9E9E9E;letter-spacing:.01em">Loading case study…</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><canvas ref="{{ ringRef }}" style="width:150px;height:150px"></canvas><span style="font:400 13px/1 system-ui,sans-serif;color:#9E9E9E;letter-spacing:.01em">Loading case study…</span></div>
 </div>
 </sc-if>
 </x-dc>
@@ -423,8 +423,8 @@ class Component extends DCLogic {
     window.addEventListener('pageshow', this.onShow);
     this.initPond();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && (this.props.revealOnScroll ?? true) && 'IntersectionObserver' in window) {
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => this.reveal())));
-    }
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => { this.reveal(); document.documentElement.classList.remove('pre'); })));
+    } else document.documentElement.classList.remove('pre');
     this.failsafe = setTimeout(() => document.querySelectorAll('[data-reveal]').forEach(el => { if (el.style.opacity === '0' && el.getBoundingClientRect().top < window.innerHeight) el.style.opacity = ''; }), 1500);
   }
   componentWillUnmount() {
@@ -790,7 +790,7 @@ var C=S/2,R=42,N=15,st=4.6,cs=3.7,TAU=Math.PI*2,reds=['#D9452B','#CC3A22','#E258
 function h(a,b){var v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)}
 function hw(i){var t=i/(N-1);return t<.2?.75+t/.2*1.25:2*(1-(t-.2)/.8*.78)}
 function chip(px,py,a,s,c,al){x.save();x.globalAlpha=al;x.translate(px,py);x.rotate(a);x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(-s/2,-s/2,s,s,s*.3);else x.rect(-s/2,-s/2,s,s);x.fill();x.restore()}
-var raf;function frame(){var t=(Date.now()%1e8)/1000;x.clearRect(0,0,S,S);
+function frame(){var t=.4;x.clearRect(0,0,S,S);
 for(var f=0;f<2;f++){var head=t*1.35+f*Math.PI,ph=t*6.2+f*1.7,rr=R+Math.sin(t*.9+f*2.1)*3.5,P=[],A=[];
 for(var i=0;i<N+5;i++){var th=head-i*st/rr,w=Math.sin(ph-i*.5)*1.6*Math.pow(Math.min(i,N)/N,1.2),r=rr+w;P.push([C+Math.cos(th)*r,C+Math.sin(th)*r]);}
 for(var i=0;i<N+5;i++){var q=i?P[i-1]:[2*P[0][0]-P[1][0],2*P[0][1]-P[1][1]];A.push(Math.atan2(q[1]-P[i][1],q[0]-P[i][0]));}
@@ -800,8 +800,8 @@ var L=P[N-1],la=A[N-1],sw=Math.sin(ph-N*.5)*.42;
 for(var r=1;r<=4;r++){var ta=la+sw*(r/4),cnt=r+1,bx=L[0]-Math.cos(ta)*r*st*.78,by=L[1]-Math.sin(ta)*r*st*.78,nx=-Math.sin(ta),ny=Math.cos(ta);for(var k=0;k<cnt;k++){var o=(k-(cnt-1)/2)*st*(.62+r*.1);chip(bx+nx*o,by+ny*o,ta,cs*.9,reds[Math.floor(h(r+f*9,k)*3)],.5-r*.08)}}
 for(var i=N-1;i>=0;i--){var cnt=Math.max(1,Math.round(hw(i)*2)),nx=-Math.sin(A[i]),ny=Math.cos(A[i]);for(var k=0;k<cnt;k++){var o=k-(cnt-1)/2;chip(P[i][0]+nx*o*st,P[i][1]+ny*o*st,A[i],cs,reds[Math.floor(h(i*3.1+f*7,o*7.7+3)*3)],.96)}}
 x.globalAlpha=.75;x.fillStyle='#3C3C3C';var ex=-Math.sin(A[1]),ey=Math.cos(A[1]);[-1,1].forEach(function(s){x.beginPath();x.arc(P[1][0]+ex*s*st*.55,P[1][1]+ey*s*st*.55,st*.16,0,TAU);x.fill()});x.globalAlpha=1;}
-if(cv.isConnected)raf=requestAnimationFrame(frame)}
-frame();return function(){cancelAnimationFrame(raf)}})(rg);
+}
+frame();var turn=4654,spin=cv.animate&&cv.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:turn,iterations:Infinity});if(spin)spin.currentTime=Date.now()%turn;return function(){spin&&spin.cancel()}})(rg);
     }
   }
   openCase = c => e => {
