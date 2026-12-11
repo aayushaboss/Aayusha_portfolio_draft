@@ -313,7 +313,7 @@ a:hover{color:#141414}
 </nav>
 
 <header id="top" data-screen-label="01 Intro" style="display:flex;flex-direction:column;gap:20px">
-<img data-reveal="" src="assets/0dbd9b55dc694fad.webp" alt="Aayusha" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#F4F4F4">
+<button type="button" data-photo="" aria-label="View photo larger" style="align-self:flex-start;display:flex;padding:0;border:0;background:none;border-radius:50%;cursor:zoom-in"><img data-reveal="" src="assets/0dbd9b55dc694fad.webp" alt="Aayusha" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#F4F4F4"></button>
 <p data-reveal="" style="margin:0;font-size:15px;color:#5E5E5E">Hi, I'm Aayusha</p>
 <h1 data-reveal="" style="margin:0;font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.15;text-wrap:balance">I craft products, AI&nbsp;experiences &amp;&nbsp;the motion that brings them to life</h1>
 <p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#5E5E5E;text-wrap:pretty">A Product Designer, previously at Aerostar, who blends visual storytelling, product thinking and AI to turn complex problems into simple, working experiences.</p>
@@ -839,4 +839,40 @@ frame();var turn=4654,spin=cv.animate&&cv.animate([{transform:'rotate(0deg)'},{t
 
 
 <script id="__pghash">(function(){var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};var clean=function(){history.replaceState(history.state,'',location.pathname+location.search)};if(nav.type==='reload'){history.scrollRestoration='manual';if(location.hash)clean();var top=function(){scrollTo({top:0,behavior:'instant'})};top();addEventListener('load',function(){top();setTimeout(function(){top();history.scrollRestoration='auto'},350)});return}if(location.hash!=='#playground')return;var n=0,t=setInterval(function(){var el=document.getElementById('playground');if(el&&el.offsetHeight){clearInterval(t);var go=function(){el.scrollIntoView({behavior:'instant',block:'start'});window.dispatchEvent(new Event('scroll'))};go();setTimeout(function(){go();clean()},350)}else if(++n>100)clearInterval(t)},60)})();</script>
+<style id="__photocss">
+.photo-view{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:zoom-out;opacity:0;transition:opacity .35s ease;outline:none}
+.photo-view[open]{display:grid;place-items:center}
+.photo-view.in{opacity:1}
+.photo-view::backdrop{background:transparent}
+.photo-view img{width:min(360px,78vw,78vh);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 24px 60px -24px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.photo-view,.photo-view img{transition:none}}
+</style>
+<script id="__photo">
+/* click the profile photo to see it large, in the centre; click anywhere or press Esc to close */
+(()=>{
+let view,big,from;
+const toSmall=()=>{const a=from.getBoundingClientRect(),b=big.getBoundingClientRect();return 'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+(a.width/b.width)+')'};
+function close(){
+  if(!view.open||!view.classList.contains('in'))return;
+  view.classList.remove('in');big.style.transform=toSmall();
+  setTimeout(()=>{view.close();big.style.transform=''},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);
+}
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-photo]');
+  if(!btn)return;
+  from=btn.querySelector('img');
+  if(!view){
+    view=document.createElement('dialog');view.className='photo-view';view.setAttribute('aria-label','Photo of Aayusha. Click to close.');
+    big=document.createElement('img');big.alt='Aayusha';view.appendChild(big);document.body.appendChild(view);
+    view.addEventListener('click',close);
+    view.addEventListener('cancel',ev=>{ev.preventDefault();close()});
+  }
+  big.src=from.currentSrc||from.src;
+  big.style.transition='none';big.style.transform='';
+  view.showModal();
+  big.style.transform=toSmall();big.getBoundingClientRect();
+  big.style.transition='';big.style.transform='';view.classList.add('in');
+});
+})();
+</script>
 </body></html>
