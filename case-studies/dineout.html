@@ -326,9 +326,9 @@ for(var i=N-1;i>=0;i--){var cnt=Math.max(1,Math.round(hw(i)*2)),nx=-Math.sin(A[i
 x.globalAlpha=.75;x.fillStyle='#3C3C3C';var ex=-Math.sin(A[1]),ey=Math.cos(A[1]);[-1,1].forEach(function(s){x.beginPath();x.arc(P[1][0]+ex*s*st*.55,P[1][1]+ey*s*st*.55,st*.16,0,TAU);x.fill()});x.globalAlpha=1;}
 }
 frame();var turn=4654,spin=cv.animate&&cv.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:turn,iterations:Infinity});if(spin)spin.currentTime=Date.now()%turn;return function(){spin&&spin.cancel()}})(document.getElementById('__koiCv2'));var t0=Date.now(),lastH=-1,stableSince=Date.now(),done=false;
-function ready(){if(!document.fonts||document.fonts.status==='loaded'){}else return false;var imgs=document.images;for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();if(r.top<innerHeight*2&&!imgs[i].complete)return false}var h=document.documentElement.scrollHeight;if(h!==lastH){lastH=h;stableSince=Date.now();return false}return Date.now()-stableSince>700&&Date.now()-t0>500}
+function ready(){if(document.fonts&&document.fonts.status!=='loaded'&&Date.now()-t0<1200)return false;var imgs=document.images;for(var i=0;i<imgs.length;i++){var r=imgs[i].getBoundingClientRect();if(r.top<innerHeight&&!imgs[i].complete)return false}var h=document.documentElement.scrollHeight;if(h!==lastH){lastH=h;stableSince=Date.now();return false}return Date.now()-stableSince>250&&Date.now()-t0>300}
 function finish(){if(done)return;done=true;var c=document.getElementById('__koiCover');if(!c)return;c.style.opacity='0';c.style.pointerEvents='none';setTimeout(function(){stop&&stop();c.remove()},550)}
-function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready()||Date.now()-t0>9000)finish();else setTimeout(poll,120)})();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
+function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready()||Date.now()-t0>3500)finish();else setTimeout(poll,120)})();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script>
 
 
 <x-dc>
@@ -541,12 +541,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 }
 </style>
 <style>/* fallback */
-@font-face {
-  font-family: 'Material Symbols Rounded';
-  font-style: normal;
-  font-weight: 400;
-  src: url("../assets/c74ecc9d7ba60976.woff2") format('woff2');
-}
+
 
 .material-symbols-rounded {
   font-family: 'Material Symbols Rounded';
@@ -729,7 +724,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="background:#F4F4F4;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 13px/1.4 'Outfit',sans-serif;color:#3C3C3C">{{ headLabel }}</span><span style="font-size:16px;font-weight:500">{{ headTitle }}</span></div>
-<div style="display:flex;padding:3px;border-radius:20px;background:#E6E6E6;gap:2px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button sc-camel-on-click="{{ m.pick }}" style="height:34px;padding:0 14px;border-radius:17px;border:none;display:flex;align-items:center;gap:6px;font:500 13px 'Outfit',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.ink }};box-shadow:{{ m.sh }}"><span style="font-family:'Material Symbols Rounded';font-size:18px;line-height:1">{{ m.icon }}</span>{{ m.label }}</button></sc-for></div>
+<div style="display:flex;padding:3px;border-radius:20px;background:#E6E6E6;gap:2px"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="2"><button sc-camel-on-click="{{ m.pick }}" style="height:34px;padding:0 14px;border-radius:17px;border:none;display:flex;align-items:center;gap:6px;font:500 13px 'Outfit',sans-serif;cursor:pointer;background:{{ m.bg }};color:{{ m.ink }};box-shadow:{{ m.sh }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.d }}"></path></svg>{{ m.label }}</button></sc-for></div>
 </div>
 <sc-if value="{{ guided }}" hint-placeholder-val="{{ true }}"><div style="overflow-x:auto"><div style="position:relative;width:100%;min-width:640px;height:634px">
 <div style="position:absolute;right:0;top:0;width:140px;display:flex;flex-direction:column;gap:2px"><span style="font:500 10px/1 'Outfit',sans-serif;letter-spacing:.12em;color:#5E5E5E;margin-bottom:6px">CHOOSE A FLOW</span><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button sc-camel-on-click="{{ c.pick }}" style="display:flex;align-items:center;gap:8px;height:26px;padding:0;background:transparent;border:none;color:{{ c.ink }};font:{{ c.weight }} 12.5px 'Outfit',sans-serif;cursor:pointer;text-align:left;white-space:nowrap"><span style="width:2px;height:12px;border-radius:1px;flex:none;background:{{ c.bar }}"></span>{{ c.label }}</button></sc-for></div>
@@ -930,7 +925,7 @@ class Component extends DCLogic {
     const flowName={host:'Host · new booking',returning:'Host · returning',guest:'Guest · invite'};
     const chips=this.FLOWS.map(([id,label])=>{const on=id===fl;return {label,ink:on?'#3C3C3C':'#5E5E5E',weight:on?500:400,bar:on?'#3C3C3C':'transparent',pick:()=>this.setState({flow:id,k:0,vis:true,m:null},()=>setTimeout(()=>this.measure(),150))};});
     const ex=!!s.explore;
-    const modes=[['Guided tour','play_circle',false],['Explore yourself','touch_app',true]].map(([label,icon,v])=>{const on=ex===v;return {label,icon,bg:on?'#fff':'transparent',ink:on?'#3C3C3C':'#5E5E5E',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',pick:()=>this.setState({explore:v,vis:true},()=>{ if(!v) setTimeout(()=>this.measure(),150); })};});
+    const modes=[['Guided tour','play_circle',false],['Explore yourself','touch_app',true]].map(([label,icon,v])=>{const on=ex===v;return {label,d:icon==='play_circle'?'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM10 8.6v6.8l5.4-3.4Z':'M9 14.5V5.7a1.5 1.5 0 0 1 3 0v5.8-1.4a1.5 1.5 0 0 1 3 0v1.4-.7a1.5 1.5 0 0 1 3 0v4.4c0 3.3-2.2 5.8-5.4 5.8-2.2 0-3.6-.9-4.9-2.800l-2.200-3.3a1.4 1.4 0 0 1 2.2-1.7Z',bg:on?'#fff':'transparent',ink:on?'#3C3C3C':'#5E5E5E',sh:on?'0 1px 2px rgba(0,0,0,.12)':'none',pick:()=>this.setState({explore:v,vis:true},()=>{ if(!v) setTimeout(()=>this.measure(),150); })};});
     const exFlows=['host','returning','guest'].map(id=>{const on=s.exFlow===id;return {label:flowName[id],bg:on?'#3C3C3C':'#fff',ink:on?'#fff':'#3C3C3C',bd:on?'#3C3C3C':'#E3E3E3',pick:()=>this.setState({exFlow:id})};});
     const wide=s.w>=880, mainPad=wide&&s.w<1300?'196px':'24px';
     const cw=Math.min(800,s.w-(wide&&s.w<1300?220:48));
