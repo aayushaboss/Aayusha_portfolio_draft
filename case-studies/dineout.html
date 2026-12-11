@@ -654,14 +654,14 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 <div style="display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:10px"><span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">COMPETITIVE AUDIT</span><h3 style="font-size:24px;font-weight:500;letter-spacing:-.015em;margin:0">Other apps solve part of the problem</h3></div>
-<div style="display:grid;grid-template-columns:{{ g4 }};gap:28px 24px">
-<sc-for list="{{ comp }}" as="r" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid #E3E3E3"><b style="font-size:15px">{{ r.0 }}</b><span style="font-size:13.5px;line-height:1.45;color:#5E5E5E">+ {{ r.1 }}</span><span style="font-size:13.5px;line-height:1.45;color:#3C3C3C">− {{ r.2 }}</span></div></sc-for>
+<div style="display:grid;grid-template-columns:{{ g2 }};gap:16px">
+<sc-for list="{{ comp }}" as="r" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:18px;padding:22px;background:#F4F4F4;border-radius:20px"><div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:{{ r.4 }};color:#fff;font-size:17px;font-weight:600">{{ r.3 }}</span><b style="font-size:17px;font-weight:500">{{ r.0 }}</b></div><div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5E5E5E">DOES WELL</span><span style="font-size:15px;line-height:1.45;color:#3C3C3C">{{ r.1 }}</span></div><div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #E0E0E0"><span style="font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#B4461A">OPPORTUNITY</span><span style="font-size:15px;line-height:1.45;color:#3C3C3C">{{ r.2 }}</span></div></div></sc-for>
 </div>
 </div>
 </section>
 
 <section id="define" data-screen-label="06 How might we" style="width:100%;max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:48px;align-items:center;text-align:center">
-<p style="font-size:clamp(24px,3.2vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.22;margin:0;max-width:700px;text-wrap:balance"><span style="color:#3C3C3C">How might we</span> bring the group plan into the booking, so hosts do less and every guest meets Swiggy?</p>
+<p style="font-size:clamp(24px,3.2vw,32px);font-weight:500;letter-spacing:-.025em;line-height:1.22;margin:0;max-width:700px;text-wrap:balance"><span style="color:#3C3C3C">How might we</span> streamline group booking for hosts and help onboard new users onto&nbsp;Swiggy?</p>
 <div style="width:100%;display:grid;grid-template-columns:{{ g4 }};gap:24px;text-align:left">
 <sc-for list="{{ goals }}" as="g" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:8px;padding:20px;background:#F4F4F4;border-radius:18px"><b style="font-size:15px;line-height:1.3">{{ g.0 }}</b><span style="font-size:13.5px;line-height:1.45;color:#5E5E5E">{{ g.1 }}</span></div></sc-for>
 </div>
@@ -674,13 +674,16 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">{{ v.title }}</h2>
 <p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">{{ v.desc }}</p>
 </div>
-<div data-dec="{{ v.i }}" style="position:relative;background:#F4F4F4;border-radius:28px;padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:32px 56px;align-items:flex-start">
-<div style="display:flex;flex-direction:column;gap:12px;align-items:center;flex:none"><div data-shot="1" data-pf style="padding:5px;background:#141414;border-radius:20px"><div style="width:200px;height:444px;border-radius:15px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div data-ps style="width:100%;height:100%"><img src="../assets/screens/dineout-dec{{ v.i }}.jpg" alt="" draggable="false"></div></div></div><div style="display:flex;flex-direction:column;gap:2px;text-align:center;max-width:200px"><b style="font-size:13px">Redesign</b><span style="font-size:12px;color:#5E5E5E">{{ v.capB }}</span></div></div>
-<div data-cards="1" style="flex:1;min-width:220px;max-width:300px;position:relative;align-self:stretch;min-height:{{ v.colH }}">
-<sc-for list="{{ v.changes }}" as="c" hint-placeholder-count="3"><div data-card="1" style="position:absolute;left:{{ v.cardLeft }};right:0;top:{{ c.top }};display:flex;flex-direction:column;gap:6px;padding:2px 0 2px 14px;border-left:1.5px solid #9E9E9E;transition:top .3s ease"><b style="font-size:16px;font-weight:500;line-height:1.3;color:#3C3C3C">{{ c.what }}</b><span style="font-size:14px;line-height:1.5;color:#5E5E5E;text-wrap:pretty">{{ c.why }}</span></div></sc-for>
+<div data-dec="{{ v.i }}" style="background:#F4F4F4;border-radius:28px;padding:{{ v.pad }};display:flex;flex-direction:{{ v.dir }};justify-content:center;align-items:{{ v.align }};gap:{{ v.gap }}">
+<div style="order:{{ v.shotOrder }};position:relative;flex:none;display:flex;flex-direction:column;gap:12px;align-items:center;width:210px"><div data-shot="1" data-pf style="padding:5px;background:#141414;border-radius:20px"><div style="width:200px;height:444px;border-radius:15px;overflow:hidden;background:#F4F4F4;pointer-events:none"><div data-ps style="width:100%;height:100%"><img src="../assets/screens/dineout-dec{{ v.i }}.jpg" alt="" draggable="false"></div></div></div><div style="display:flex;flex-direction:column;gap:2px;text-align:center;max-width:200px"><b style="font-size:13px">Redesign</b><span style="font-size:12px;color:#5E5E5E">{{ v.capB }}</span></div>
+<div style="position:absolute;left:{{ v.lx }};top:{{ v.ly }};width:{{ v.lw }};height:{{ v.lh }};box-sizing:border-box;border-style:solid;border-color:#3C3C3C;border-width:{{ v.lb }};border-bottom-right-radius:{{ v.lr }};pointer-events:none;transition:left .45s ease,top .45s ease,width .45s ease,height .45s ease"></div>
+<span style="position:absolute;left:{{ v.dx }};top:{{ v.dy }};width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#3C3C3C;box-shadow:0 0 0 4px rgba(20,20,20,.15);pointer-events:none;transition:left .45s ease,top .45s ease"></span>
 </div>
-<svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:{{ v.lineOp }}"><sc-for list="{{ v.paths }}" as="p" hint-placeholder-count="0"><path d="{{ p.d }}" fill="none" stroke="#9E9E9E" stroke-width="1.25" stroke-dasharray="4 3"></path></sc-for></svg>
-<sc-for list="{{ v.dots }}" as="d" hint-placeholder-count="0"><span style="position:absolute;left:{{ d.mx }};top:{{ d.my }};width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#9E9E9E;box-shadow:0 0 0 2px #fff;opacity:{{ v.lineOp }}"></span></sc-for>
+<div style="order:{{ v.cardOrder }};width:{{ v.cardW }};height:{{ v.cardH }};margin-top:{{ v.cardMt }};box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:{{ v.cardAlign }};text-align:{{ v.cardText }};gap:6px;padding:14px 18px 8px;background:#fff;border-radius:20px;box-shadow:0 8px 24px -12px rgba(20,20,20,.18);transition:margin-top .45s ease">
+<b style="font-size:15px;font-weight:500;line-height:1.3;color:#3C3C3C">{{ v.noteWhat }}</b>
+<span style="font-size:13.5px;line-height:1.45;color:#5E5E5E;text-wrap:balance">{{ v.noteWhy }}</span>
+<div style="display:flex;gap:0;margin-left:{{ v.pagerShift }}"><sc-for list="{{ v.pager }}" as="p" hint-placeholder-count="3"><button type="button" sc-camel-on-click="{{ p.pick }}" aria-label="{{ p.label }}" style="display:grid;place-items:center;min-width:26px;height:28px;padding:0 3px;border:0;background:none;cursor:pointer"><span style="display:block;width:{{ p.w }};height:6px;border-radius:6px;background:{{ p.bg }};transition:width .3s ease"></span></button></sc-for></div>
+</div>
 </div>
 
 <div style="display:grid;grid-template-columns:{{ g2 }};gap:24px 40px">
@@ -808,7 +811,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 class Component extends DCLogic {
   state={flow:'all',k:0,vis:true,m:null,active:'overview',exFlow:'host',showP:false,w:typeof window!=='undefined'?window.innerWidth:1400};
   NAV=[['problem','Problem'],['research','Research'],['design','Design'],['prototype','Prototype'],['impact','Impact'],['testing','Testimonials']];
-  DEC_AT=[[[0.6612,0.7164],[0.429,0.7695],[0.6087,0.8434]],[[0.9556,0.5303],[0.2388,0.5935]],[[0.4396,0.3616],[0.3848,0.4386],[0.233,0.9535]]];
+  DEC_AT=[[[0.6612,0.7164],[0.429,0.7695],[0.6087,0.8434]],[[0.9556,0.5303],[0.385,0.5935]],[[0.4396,0.3616],[0.3848,0.4386],[0.9,0.9535]]];
   DEC_FIND=[['NEW ON DINEOUT','Invite your guests','Add guests'],['Edit','Occasion'],['Maybe','Select guests to remind','selected']];
   screenRef=React.createRef(); lbRef=React.createRef(); lbImgRef=React.createRef();
   componentDidUpdate(){const i=this.lbImgRef.current; if(i&&this.state.lbSrc&&i.getAttribute('src')!==this.state.lbSrc) i.setAttribute('src',this.state.lbSrc);}
@@ -844,9 +847,22 @@ class Component extends DCLogic {
     this.timer=setInterval(()=>{ if(this.state.explore) return; this.setState({vis:false}); this.ft=setTimeout(()=>this.setState(s=>({k:s.k+1,vis:true}),()=>setTimeout(()=>this.measure(),80)),280); },7500);
     this.mt=setTimeout(()=>this.measure(),900); this.mi=setInterval(()=>this.measure(),1500);
     this.onScroll=()=>{let a=null;for(const [id] of this.NAV){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight*0.35)a=id;}if(a!==this.state.active)this.setState({active:a});};
-    this.di=setInterval(()=>this.measureDec(),1200);
+    this.di=setInterval(()=>this.setState(p=>{if(p.decHold)return null;return {decT:(p.decT||0)+1}}),4500);
     this.onResize=()=>this.setState({w:window.innerWidth});
     window.addEventListener('scroll',this.onScroll,{passive:true});window.addEventListener('resize',this.onResize);this.onScroll();
+  }
+  decNote(i,changes){
+    const s=this.state, small=s.w<=700, n=changes.length;
+    const at=(s.decPick||{})[i], j=(at===undefined?(s.decT||0):at)%n;
+    const p=this.DEC_AT[i][j], x=Math.min(5+p[0]*200+8,196), y=Math.max(14,Math.min(440,5+p[1]*444));
+    const line=small
+      ?{lx:x+'px',ly:'-20px',lw:(228-x)+'px',lh:(y+20)+'px',lb:'0 1.5px 1.5px 0',lr:'10px'}
+      :{lx:x+'px',ly:y+'px',lw:(266-x)+'px',lh:'0px',lb:'1.5px 0 0 0',lr:'0px'};
+    const box=small
+      ?{dir:'column',align:'center',gap:'20px',pad:'16px 14px 28px',shotOrder:2,cardOrder:1,cardW:'100%',cardH:'150px',cardMt:'0px',cardAlign:'center',cardText:'center',pagerShift:'0px'}
+      :{dir:'row',align:'flex-start',gap:'56px',pad:'40px 24px',shotOrder:1,cardOrder:2,cardW:'300px',cardH:'160px',cardMt:Math.max(0,Math.min(454-160,y-44))+'px',cardAlign:'flex-start',cardText:'left',pagerShift:'-6px'};
+    const pager=changes.map((_,k)=>({label:'Show change '+(k+1)+' of '+n,w:k===j?'18px':'6px',bg:k===j?'#3C3C3C':'#CFCFCF',pick:()=>this.setState(q=>({decPick:{...(q.decPick||{}),[i]:k}}))}));
+    return {...line,...box,dx:x+'px',dy:y+'px',noteWhat:changes[j][0],noteWhy:changes[j][1],pager};
   }
   decVis(i){const a=(this.state.dec||{})[i];const side=!!(a&&a.side);return {paths:side?a.paths:[],dots:a?a.dots:[],lineOp:side?1:0,cardLeft:'0px',colH:a?a.colH:'330px',tops:a?a.tops:null};}
   measureDec(){
@@ -869,7 +885,7 @@ class Component extends DCLogic {
       const lastJ=pts.length-1; const colH=Math.max(0,...pts.map(p=>tops[p.j]+hs[p.j]))+'px';
       pts.forEach(p=>{
         dots.push({mx:p.x+'px',my:p.y+'px'});
-        if(side){const ty=(cr0.top-br.top)+tops[p.j]+12, ex=cr0.left-br.left-6; paths.push({d: Math.abs(ty-p.y)<1?'M'+p.x+' '+p.y+' H'+ex : 'M'+p.x+' '+p.y+' H'+(ex-28)+' L'+(ex-12)+' '+ty+' H'+ex});}
+        if(side){const ty=(cr0.top-br.top)+tops[p.j]+12, ex=cr0.left-br.left-6; const k=cr0.left-sr.right<30?.5:1;paths.push({d: Math.abs(ty-p.y)<1?'M'+p.x+' '+p.y+' H'+ex : 'M'+p.x+' '+p.y+' H'+(ex-28*k)+' L'+(ex-12*k)+' '+ty+' H'+ex});}
       });
       out[i]={dots,paths,side,tops:tops.map(t=>t+'px'),colH};
 
@@ -914,7 +930,7 @@ class Component extends DCLogic {
       {id:'reply',src:'../assets/9c5ee3de9366b5de.jpg',ph:'Dineout booking confirmed today',changes:[['“New on Dineout” label and NEW pill','Signals a new feature so hosts don\'t scroll past it.','NEW ON DINEOUT'],['Invite card below the booking','Puts the next step where the flow used to dead-end, at peak intent.','Invite your guests'],['Add guests button','One clear action to start inviting, right where the booking ends.','Add guests']],capA:'Nothing to share',capB:'Invite card after booking',init:{screen:'booked'},title:'Reply first, download later',desc:'Guests RSVP from a WhatsApp link, with no app needed. Only after replying do we invite them to get the app, to follow group updates.',why:'Asking for a download first would stop most guests from replying.',ins:1,rej:'App-only invites.'},
       {id:'occasion',src:'../assets/3aa646409db02950.jpg',ph:'Dineout review screen today',changes:[['Edit link on add-ons','Keeps changes one tap away without restarting the booking.','Edit'],['Occasion and add-ons on the bill','Hosts see exactly what they\'re paying for before they pay.','Occasion']],capA:'No room for requests',capB:'Add-ons itemised on the bill',init:{screen:'review',reqAdded:true},title:'Occasion and add-ons in one tap',desc:'Hosts pick the occasion and add a cake or decor while booking. The restaurant hears in advance, and add-ons show on the bill.',why:'Restaurants can prepare, and Swiggy learns the occasion.',ins:2,rej:'A free-text note, which can\'t be tracked or priced.'},
       {id:'list2',src:'../assets/9c5ee3de9366b5de.jpg',ph:'Dineout booking today',changes:[['Yes / Maybe / No filters','Separates who\'s sorted from who isn\'t, cutting scan time.','Maybe'],['Undecided guests listed first','Hosts see who needs a nudge without scrolling.','Select guests to remind'],['Select and remind in one tap','Turns chasing into a single action instead of one message per guest.','selected']],capA:'No sign of who\'s coming',capB:'Undecided guests first',init:{flow:'returning',screen:'returning',sheet:'list'},title:'A guest list that shows who to nudge',desc:'Guests who haven\'t replied sit at the top. Hosts remind them in one tap.',why:'Chasing replies is what makes hosts give up.',ins:3,rej:'Automatic reminders to everyone, which feel like spam.'}
-    ].map((d,i)=>({...d,n:i+1,zoom:this.zoom,i,...this.decVis(i),changes:(d.changes||[]).map(([what,why],j)=>{const dv=this.decVis(i);return {n:j+1,what,why,top:dv.tops&&dv.tops[j]?dv.tops[j]:(j*110)+'px'};})}));
+    ].map((d,i)=>({...d,n:i+1,zoom:this.zoom,i,...this.decNote(i,d.changes),changes:(d.changes||[]).map(([what,why],j)=>{const dv=this.decVis(i);return {n:j+1,what,why,top:dv.tops&&dv.tops[j]?dv.tops[j]:(j*110)+'px'};})}));
     const hero=this.HERO.map(([alt,init],i)=>({alt,init,y:i%2?'18px':'-18px'}));
     return {
       nav, wide, mainPad, g4, g3, g2, gIns, gOv,
@@ -927,7 +943,7 @@ class Component extends DCLogic {
       costs:[{k:'Missed new users',v:'Ten guests sit at a Swiggy table without ever opening Swiggy.'},{k:'Untapped occasion data',v:'Knowing the occasion would help Swiggy tailor offers to each booking.'},{k:'Tired hosts',v:'Hosts spend time and energy chasing replies by hand.'}],
       quotes:[{t:'I don\'t like having to double text and call multiple times, only for that person to bail at the last minute.',by:'P1, 27, plans most of her group\'s dinners'},{t:'Even if Swiggy had an in-app chat, I\'d still prefer WhatsApp, because everyone is already used to it.',by:'P3, 30, product manager'},{t:'I worry that I\'ll send a request and the restaurant won\'t follow through, or even tell me it isn\'t available.',by:'P1, on special requests'}],
       stats:[{n:'+51%',l:'Dineout GOV growth in FY26, to ₹4,600 Cr',src:'Swiggy, Capital Markets Day 2026',href:'https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr.-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/'},{n:'+24.8%',l:'Rise in 5+ guest bookings over the IPL 2026 opening weekend',src:'Media India',href:'https://mediaindia.eu/?p=152183'},{n:'5 of 5',l:'Hosts we interviewed planned on WhatsApp, not Swiggy',src:'Our interviews',noLink:true}],
-      comp:[['Swiggy Dineout','Offers, area filters','No guests or occasion'],['Zomato / District','Discovery, map view','Planning stays on WhatsApp'],['EasyDiner','Simple booking','Dated design'],['Magicpin','Deals','Drop-off before booking']],
+      comp:[['Swiggy Dineout','Offers and area filters','Add guests and the occasion to a booking','S','#E8710A'],['Zomato / District','Discovery and a map view','Bring group planning in from WhatsApp','Z','#D32F3F'],['EasyDiner','Simple booking','Refresh the design to feel current','E','#1F7A5A'],['Magicpin','Strong deals','Keep people moving through to booking','M','#7A3FB5']],
       goals:[['New users','Guests who install after an invite'],['Occasion data','Bookings tagged with an occasion'],['Repeat hosts','Hosts who book a group table again'],['Fast booking','No added time if skipped']],
       scope:[['Host · new booking','Book table › Special request › Review › Booked › Add guests'],['Host · returning','“6 of 11 confirmed” › Guest list › Remind'],['Guest · invite','WhatsApp invite › RSVP › You\'re in › Get the app']],
       edgeShots:[{title:'Booking in the next 2 hours',d:'Hosts share a quick link',init:{screen:'booked',lastMinute:true}},{title:'Cake unavailable',d:'Greyed out, or refunded',init:{sheet:'special',moreCakes:true}},{title:'Guest not on WhatsApp',d:'Invite goes by SMS',init:{screen:'booked',sheet:'add'}}].map((x,i)=>({...x,shot:i})),
