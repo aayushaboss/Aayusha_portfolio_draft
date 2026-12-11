@@ -259,7 +259,7 @@ class Component extends DCLogic {
   init() {
     return { flow:'host', screen:'book', sheet:null, guests:11, date:18, meal:'lunch', slot:'01:00', occasion:'Birthday', cakes:{'Chocolate truffle':true},
       decor:{Balloons:true,Candles:false,Banner:false}, reqAdded:false, contacts:{'Ananya Dutta':true,'Vedant Bhalerao':false,'Aryan Chowdhary':true},
-      q:'', rq:'', filter:'All', remind:{'Rutwik Tambat':true}, more:false, rsvp:'yes', note:'', toast:null };
+      q:'', rq:'', filter:'All', remind:{'Dev Patel':true}, more:false, rsvp:'yes', note:'', toast:null };
   }
   flash(t){ clearTimeout(this._t); this.setState({toast:null}); this._t=setTimeout(()=>{ this.setState({toast:t}); this._t=setTimeout(()=>this.setState({toast:null}),1800); },30); }
   sendMsg(){ const t=(this.state.msg||'').trim(); if(!t) return; this.setState(p=>({sent:[...(p.sent||[]),{t}],msg:''})); }
@@ -282,10 +282,10 @@ class Component extends DCLogic {
     const addonRows=[...cakeList.map(c=>({l:c+' · 500 gm',p:500})),...decorList.map(d=>({l:d,p:90}))];
     const contactsAll=[['Ananya Dutta','82082 93876'],['Vedant Bhalerao','82082 93877'],['Aryan Chowdhary','82082 93878'],...(s.extra?[['Kabir Mehta','82082 93879']]:[])];
     const ql=s.q.toLowerCase();
-    const chips=[s.contacts['Ananya Dutta']&&'Ananya','Aditya',s.contacts['Aryan Chowdhary']&&'Aryan','Rutwik','Neha','Gargi',s.contacts['Vedant Bhalerao']&&'Vedant',s.contacts['Kabir Mehta']&&'Kabir'].filter(Boolean);
+    const chips=[s.contacts['Ananya Dutta']&&'Ananya','Aditya',s.contacts['Aryan Chowdhary']&&'Aryan','Dev','Neha','Gargi',s.contacts['Vedant Bhalerao']&&'Vedant',s.contacts['Kabir Mehta']&&'Kabir'].filter(Boolean);
     const hiddenChips=['Ishaan','Meera','Karan','Sana','Riya'];
     const chipsShown=s.moreChips?[...chips,...hiddenChips]:chips;
-    const glAll=[['Ananya Dutta','Coming'],['Aditya Pagare','Coming'],['Aryan Chowdhary','Maybe'],['Rutwik Tambat','Maybe'],['Gargi Dixit','Not coming'],
+    const glAll=[['Ananya Dutta','Coming'],['Aditya Pagare','Coming'],['Aryan Chowdhary','Maybe'],['Dev Patel','Maybe'],['Gargi Dixit','Not coming'],
       ...(s.more?[['Neha Joshi','Coming'],['Vedant Bhalerao','Coming'],['Kabir Mehta','Coming'],['Sana Shaikh','Coming'],['Ishaan Kulkarni','No reply'],['Meera Iyer','No reply']]:[])];
     const gnotes={'Ananya Dutta':"Can't wait! Bringing the candles 🙂".replace(' 🙂',''),'Aryan Chowdhary':'Might be running late, will confirm by Monday','Gargi Dixit':"So sorry, I'm out of town that weekend. Have a great one!"};
     const fmap={All:null,Maybe:'Maybe',Yes:'Coming',No:'Not coming'};

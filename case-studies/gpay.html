@@ -1300,7 +1300,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 </div>
 <div style="position:absolute;left:{{ ann.lineLeft }};top:{{ ann.lineTop }};width:{{ ann.lineWidth }};opacity:{{ ann.op }};height:0;border-top:1.5px solid #0B57D0;transition:opacity .28s ease,top .45s ease,left .45s ease,width .45s ease;pointer-events:none"><span style="position:absolute;left:-6px;top:-6.75px;width:12px;height:12px;border-radius:50%;background:#0B57D0;box-shadow:0 0 0 4px rgba(11,87,208,.2)"></span></div>
-<div style="position:absolute;left:318px;right:132px;top:{{ ann.cardTop }};opacity:{{ ann.op }};transition:top .45s ease,opacity .28s ease;background:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)">
+<div style="position:absolute;left:318px;right:132px;top:{{ ann.cardTop }};opacity:{{ ann.op }};visibility:{{ ann.show }};transition:top .45s ease,opacity .28s ease;background:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)">
 <span style="font-size:15px;font-weight:500;line-height:1.35">{{ ann.what }}</span>
 <span style="font-size:14px;line-height:1.55;color:#5E5E5E;text-wrap:pretty"><b style="font-weight:500;color:#0842A0">Why:</b> {{ ann.why }}</span>
 </div>
@@ -1385,13 +1385,28 @@ class Component extends DCLogic {
   componentDidUpdate(){const i=this.lbImgRef.current, s=this.state.lbSrc||'../assets/a5fec7bcede3076d-r.webp'; if(i&&i.getAttribute('src')!==s) i.setAttribute('src',s);}
   lbDown=e=>{const el=this.lbRef.current;if(!el)return;const sx=e.clientX,sy=e.clientY,l=el.scrollLeft,t=el.scrollTop;el.style.cursor='grabbing';const mv=ev=>{el.scrollLeft=l-(ev.clientX-sx);el.scrollTop=t-(ev.clientY-sy);};const up=()=>{el.style.cursor='grab';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);};
   WALK=(()=>{const pay={payee:'sara',amt:'420',payCat:'food',payCatSrc:'auto'};return [
-    ['Pay',{screen:'amount',...pay},[["Food & dining","Automatic categorisation","Research: users had given up on manual tracking. Recognising the merchant removes the effort entirely."]]],
-    ['Change after paying',{screen:'txn',selTxn:3,sheet:'cat',catMode:null,pick:'food',always:true},[["Change category","Category picker (error recovery)","Insight 2: P7 stopped trusting Paytm when he couldn't fix a category, so any payment can be corrected."],["Always use this","Rule for a payee","Insight 2: P7 splits food costs with roommates. One fix applies to every payment to that person."]]],
-    ['Overview',{screen:'spend'},[["Major expenses","Outlier separation","Insight 1: one big payment caused most surprises. P5's dental bill turned a ₹50k month into ₹65k."]]]
+    ['Pay',{},[['Scan any', 'Familiar entry point', 'Paying starts from Home exactly as today (Jakob\'s law), so the habit stays intact.']]],
+    ['Pay',{screen:'amount',...pay},[['Food & dining', 'Automatic categorisation', 'Research: users had given up on manual tracking. Recognising the merchant removes the effort entirely.']]],
+    ['Paid',{screen:'txn',selTxn:3,justPaid:true},[['Category ·', 'Category source on the receipt (transparency)', 'Insight 2: users trust a category more when they can see where it came from.'],['Change', 'Inline error recovery', 'Insight 2: P7 stopped trusting Paytm when he couldn\'t fix a wrong category. A one-tap correction keeps insights accurate.'],['Where you paid', 'Location as a recall cue', 'Research: users remembered payments by place, not by date.']]],
+    ['Open a payment',{screen:'txn',selTxn:3},[['Change', 'Edit from any transaction', 'Insight 2: corrections must be possible later too, not only right after paying.']]],
+    ['Change after paying',{screen:'txn',selTxn:3,sheet:'cat',catMode:null,pick:'food',always:true},[['Change category', 'Category picker (error recovery)', 'Insight 2: P7 stopped trusting Paytm when he couldn\'t fix a category, so any payment can be corrected.'],['Always use this', 'Rule for a payee', 'Insight 2: P7 splits food costs with roommates. One fix applies to every payment to that person.']]],
+    ['New category after paying',{screen:'txn',selTxn:3,sheet:'newcat',catMode:null,ncName:'Pets',ncCol:0},[['Name', 'Custom categories (personalisation)', 'Research: users grouped spending their own way, like cafés or travel.']]],
+    ['Open Money',{},[['Money', 'Existing navigation', 'Spending lives in the Money tab, where users already go to manage money.']]],
+    ['Money tab',{screen:'money'},[['See all', 'Progressive disclosure', 'The Money tab stays as users know it. One tap opens the full history, with spending on top.']]],
+    ['Transaction history',{screen:'hub'},[['Spent', 'Information hierarchy: spend first', 'Research: 6 of 9 users underestimated their monthly spend by 25% or more.'],['Still in', 'Summary card', 'Research: users scrolled through their history to work out totals. Spent, budget and balance now sit together.']]],
+    ['Overview',{screen:'spend'},[['than October', 'Reference point (anchoring)', 'Research: without a comparison, no month felt like overspending.'],['Major expenses', 'Outlier separation', 'Insight 1: one big payment caused most surprises. P5\'s dental bill turned a ₹50k month into ₹65k.']]],
+    ['Start a budget',{screen:'hub',budget:null},[['Set monthly budget', 'Contextual call to action', 'Research: without a budget, nothing felt like overspending, so the prompt sits next to the totals.']]],
+    ['Budget',{screen:'hub',budget:null,sheet:'budget',budDraft:'40000'},[['You usually spend', 'Smart default', 'Research: blank budget fields get skipped. A suggestion based on past spending gives users a starting point.'],['₹30,000', 'Preset amounts (recognition over recall)', 'Research: every manual step made users drop off. Presets set a budget in one tap.']]],
+    ['Open card spends',{screen:'list',card:true,sheet:'pm'},[['Payment method', 'Filter by payment method', 'Insight 3: big buys go on credit cards, so card spends sit next to UPI.']]],
+    ['Cards',{screen:'list',filter:'card',card:true},[['HDFC', 'Unified spending view', 'Insight 3: without large card purchases, the GPay total felt incomplete.']]],
+    ['Open the map',{screen:'list'},[['Map', 'View switcher: list to map', 'Research: users recalled payments by place, not date.']]],
+    ['Map',{screen:'map',locOn:true,selPlace:'sara'},[['Sara', 'Spatial browsing', 'Research: users recalled payments by place, not date, so the map finds a payment by where it happened.']]]
   ];})();
-  SF=['pay','fix','track'];
-  FLOWS=[['all','All flows'],['pay','Pay'],['fix','Fix a category'],['track','Track spending']];
-  seq(){const f=this.state.flow||'all',q=[];this.WALK.forEach((w,i)=>{if((f==='all'&&this.SF[i].slice(-1)!=='*')||this.SF[i].replace('*','')===f)w[2].forEach((_,j)=>q.push([i,j]));});return q;}
+  SF=['pay','pay','pay','fix*','fix','fix','track*','track','track','track','budget*','budget','cards*','cards','map*','map'];
+  KEY=['Pay|Food & dining','Change after paying|Change category','Change after paying|Always use this','Overview|Major expenses'];
+  notes(w){const k=w[2].map((n,j)=>j).filter(j=>this.KEY.includes(w[0]+'|'+w[2][j][0]));return k.length?k:[0];}
+  FLOWS=[['all','All flows'],['pay','Pay'],['fix','Fix a category'],['track','Track spending'],['budget','Set a budget'],['cards','Cards'],['map','Spending map']];
+  seq(){const f=this.state.flow||'all',q=[];this.WALK.forEach((w,i)=>{if((f==='all'&&this.SF[i].slice(-1)!=='*')||this.SF[i].replace('*','')===f)this.notes(w).forEach(j=>q.push([i,j]));});return q;}
   measure(){
     const root=this.screenRef.current; if(!root) return;
     const seq=this.seq(), cur=seq[this.state.k%seq.length], layer=root.querySelectorAll('[data-wstep]')[cur[0]]; if(!layer) return;
@@ -1416,7 +1431,7 @@ class Component extends DCLogic {
     const walk=W.map((w,i)=>({init:w[1],op:i===st?1:0}));
     const m=this.state.m||{x:.5,y:.5};
     const xPx=6+m.x*280, yPx=6+m.y*622;
-    const ann={title:step[0]+(step[2].length>1?' · '+(cur[1]+1)+' of '+step[2].length:''),what:a[1],why:a[2],lineLeft:xPx+'px',lineTop:yPx+'px',lineWidth:Math.max(0,318-xPx)+'px',cardTop:Math.max(0,Math.min(634-200,yPx-36))+'px',op:this.state.vis?1:0};
+    const ann={title:step[0]+(this.notes(step).length>1?' · '+(this.notes(step).indexOf(cur[1])+1)+' of '+this.notes(step).length:''),what:a[1],why:a[2],lineLeft:xPx+'px',lineTop:yPx+'px',lineWidth:Math.max(0,318-xPx)+'px',show:this.KEY.includes(step[0]+'|'+a[0])?'visible':'hidden',cardTop:Math.max(0,Math.min(634-200,yPx-36))+'px',op:this.state.vis&&this.KEY.includes(step[0]+'|'+a[0])?1:0};
     const fIdx=W.map((_,i)=>i).filter(inF);
     const dots=fIdx.map(i=>({title:W[i][0],w:i===st?'10px' : '3px',bg:i===st?'#0B57D0':'#C4C7C5'}));
     const chips=this.FLOWS.map(([id,label])=>{const on=id===fl;return {label,ink:on?'#1F1F1F':'#5E5E5E',weight:on?500:400,bar:on?'#0B57D0':'transparent',pick:()=>this.setState({flow:id,k:0,vis:true},()=>setTimeout(()=>this.measure(),120))};});
