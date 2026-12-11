@@ -299,7 +299,7 @@ a:hover{color:#141414}
 </helmet>
 
 <canvas ref="{{ pondRef }}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
-<main style="position:relative;z-index:1;max-width:640px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-direction:column;gap:96px">
+<main style="position:relative;z-index:1;max-width:640px;margin:0 auto;padding:40px 24px 96px;display:flex;flex-direction:column;gap:96px">
 
 <nav class="sitenav" style="display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px">
 <a href="#top" style="font-weight:500">Portfolio</a>
@@ -404,11 +404,35 @@ a:hover{color:#141414}
 </ol>
 </section>
 
-<footer data-screen-label="05 Footer" style="display:flex;flex-direction:column;gap:32px;padding-top:24px">
-<div data-reveal="" style="display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Want to work together?<br><span style="color:#9E9E9E">Just want to chat?</span></p><p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Email me at: <a href="mailto:aayusha71102@gmail.com" style="color:#3C3C3C;border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a></p></div>
-</footer>
 
 </main>
+<style>
+#top{scroll-margin-top:200px}
+.endfoot{position:relative;z-index:1;background:#0E0E0E;color:#F2F2F2}
+.endfoot>div{max-width:640px;margin:0 auto;padding:72px 24px 32px}
+.endfoot a{color:inherit;text-decoration:none}
+.endfoot .row{display:flex;align-items:center;gap:12px;padding:19px 0;border-top:1px solid #262626;font-size:15px}
+.endfoot .row:last-of-type{border-bottom:1px solid #262626}
+.endfoot .row>span:first-child{flex:none}
+.endfoot .row>span:nth-child(2){margin-left:auto;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:14px;color:#8C8C8C;transition:color .35s ease}
+.endfoot .row svg{flex:none;color:#8C8C8C;transition:color .35s ease,translate .35s ease}
+.endfoot .row:hover>span:nth-child(2),.endfoot .row:hover svg{color:#fff}
+.endfoot .row:hover svg{translate:3px 0}
+.endfoot .end{display:flex;justify-content:space-between;margin-top:40px;font-size:13px;color:#8C8C8C}
+.endfoot .end a{padding:8px 0;margin:-8px 0;transition:color .35s ease}
+.endfoot .end a:hover{color:#fff}
+.endfoot a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.endfoot *{transition:none!important}}
+</style>
+<footer class="endfoot" data-screen-label="05 Footer">
+<div>
+<p data-reveal="" style="margin:0 0 32px;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Want to work together?<br><span style="color:#7A7A7A">Just want to chat?</span></p>
+<a class="row" href="mailto:aayusha71102@gmail.com"><span>Email</span><span>aayusha71102@gmail.com</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></a>
+<a class="row" href="https://www.instagram.com/artandmeee/" target="_blank" rel="noopener"><span>Instagram</span><span>@artandmeee</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"></path></svg></a>
+<div class="end"><span>© 2026 Aayusha</span><a href="#top">Back to top</a></div>
+</div>
+</footer>
+
 <sc-if value="{{ leaving }}" hint-placeholder-val="{{ false }}">
 <div data-loader="1" ref="{{ overlayRef }}" style="position:fixed;inset:0;z-index:100;background:#FFFFFF;display:flex;align-items:center;justify-content:center">
 <div style="display:flex;flex-direction:column;align-items:center;gap:16px"><canvas ref="{{ ringRef }}" style="width:150px;height:150px"></canvas><span style="font:400 13px/1 system-ui,sans-serif;color:#9E9E9E;letter-spacing:.01em">Loading case study…</span></div>
@@ -474,7 +498,8 @@ class Component extends DCLogic {
       if (f.th == null) { f.th = -1.2; f.pts = Array.from({ length: N }, (_, i) => onOrbit(f.th - i * ST / ((orb.rx + orb.ry) / 2))); }
       f.phase += (reduce ? .025 : .07) * dt;
       f.al = Math.min(1, f.al + .025 * dt);
-      if (!reduce) f.th += BASE * dt / Math.hypot(orb.rx * Math.sin(f.th), orb.ry * Math.cos(f.th));
+      f.boost = (f.boost || 0) * Math.pow(.97, dt);
+      if (!reduce) f.th += BASE * (1 + (f.boost || 0) * 7) * dt / Math.hypot(orb.rx * Math.sin(f.th), orb.ry * Math.cos(f.th));
       [f.x, f.y] = onOrbit(f.th);
       f.a = Math.atan2(orb.ry * Math.cos(f.th), -orb.rx * Math.sin(f.th));
       f.pts[0] = [f.x, f.y];
@@ -589,7 +614,30 @@ class Component extends DCLogic {
       if (best) { best.mode = 'eat'; best.ate = 0; best.target = nearestPellet(best); }
     };
 
+    // ---- hover and click ----
+    const POKES = ['blub!', 'hey!', 'that tickles', 'snack?', 'wheee!'];
+    let poked = 0, hovered = null;
+    const hit = (x, y) => fish.find(f => f.al > .5 && !f.hidden && f.pts.some(p => Math.hypot(p[0] - x, p[1] - y) < Math.max(18, ST * 3.2)));
+    const say = (f, text, ms) => { const now = performance.now(); f.say = { text, born: now, until: now + ms }; };
+    const poke = (f, x, y) => {
+      const now = performance.now();
+      f.flick = 1; f.spin = now; say(f, POKES[poked++ % POKES.length], 1500);
+      ripples.push({ x, y, born: now, max: 40 }, { x, y, born: now + 180, max: 26 });
+      if (W < 700) f.boost = 1;
+      else { mouse.x = x; mouse.y = y - window.scrollY; f.mode = 'dart'; f.dartUntil = now + 1100; }
+    };
+    const setHover = f => {
+      if (f === hovered) return;
+      hovered = f;
+      document.body.style.cursor = f ? 'pointer' : '';
+      if (f) { f.flick = 1; if (!f.say || performance.now() > f.say.until) say(f, 'hi!', 1100); }
+    };
+
     const onClick = e => {
+      if (!reduce && !e.defaultPrevented && !(e.target.closest && e.target.closest('a,button,input,textarea,select,label,img,dialog'))) {
+        const x = e.clientX, y = e.clientY + window.scrollY, f = hit(x, y);
+        if (f) { poke(f, x, y); return; }
+      }
       if (reduce || W < 700 || e.defaultPrevented || !fish.length) return;
       if (e.target.closest && e.target.closest('a,button,input,textarea,select,label,[data-reveal],nav,img,p,h1,h2,h3,li')) return;
       const sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return;
@@ -599,15 +647,16 @@ class Component extends DCLogic {
       const now = performance.now(), dtm = Math.max(1, now - mouse.last), v = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y) / dtm;
       mouse.x = e.clientX; mouse.y = e.clientY; mouse.inside = true; mouse.last = now;
       const [px, py] = mp();
+      setHover(hit(px, py) || null);
       fish.forEach(f => {
         if (f.mode === 'curious') {
-          if (v > .7) { f.mode = 'dart'; f.dartUntil = now + 1100; }
+          if (v > .7 && f !== hovered) { f.mode = 'dart'; f.dartUntil = now + 1100; }
           else if (Math.hypot(px - mouse.idleX, py - mouse.idleY) > 18) f.mode = 'wander';
         }
         if (now - f.lastFlick > 1600 && f.al > .5) for (let i = 0; i < N; i += 2) { const p = f.pts[i]; if (Math.hypot(p[0] - px, p[1] - py) < ST * 2.6) { f.flick = 1; f.lastFlick = now; f.sp += BASE * .5; break; } }
       });
     };
-    const onLeave = () => { mouse.inside = false; fish.forEach(f => { if (f.mode === 'curious') f.mode = 'wander'; }); };
+    const onLeave = () => { setHover(null); mouse.inside = false; fish.forEach(f => { if (f.mode === 'curious') f.mode = 'wander'; }); };
     let bt = 0; const rebuild = () => { clearTimeout(bt); bt = setTimeout(() => { fit(); build(); sync(); }, 150); };
     document.addEventListener('click', onClick);
     if (!coarse && !reduce) { window.addEventListener('mousemove', onMove, { passive: true }); document.addEventListener('mouseleave', onLeave); }
@@ -665,6 +714,7 @@ class Component extends DCLogic {
         const top = sy + 40, bot = sy + H - 40;
         if (f.y < top) sy2 += Math.min(1, (top - f.y) / 200) * .8; else if (f.y > bot) sy2 -= Math.min(1, (f.y - bot) / 200) * .8;
       }
+      if (f === hovered && f.mode !== 'dart') want = BASE * .2;
       // early, smooth avoidance from the clearance field
       const R = 60, ca = Math.cos(f.a), sa = Math.sin(f.a);
       const d30 = Dat(f.x + ca * 30, f.y + sa * 30), d60 = Dat(f.x + ca * 60, f.y + sa * 60), dh = Dat(f.x, f.y);
@@ -700,6 +750,9 @@ class Component extends DCLogic {
         const off = Math.sin(f.phase - i * .45) * amp * Math.pow(i / N, 1.3);
         P.push([p[0] + nx * off, p[1] + ny * off]); A.push(ang);
       }
+      const turn = f.spin ? (performance.now() - f.spin) / 700 : 1;
+      ctx.save();
+      if (turn < 1) { const c = P[6]; ctx.translate(c[0], c[1]); ctx.rotate((1 - Math.pow(1 - turn, 3)) * TAU); ctx.translate(-c[0], -c[1]); }
       ctx.globalAlpha = .36 * al;
       const fi = 3, fa = A[fi], flap = Math.sin(f.phase * .7) * .3;
       [-1, 1].forEach(s => {
@@ -722,7 +775,22 @@ class Component extends DCLogic {
       ctx.globalAlpha = .75 * al; ctx.fillStyle = '#3C3C3C';
       const nx = -Math.sin(A[1]), ny = Math.cos(A[1]);
       [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(P[1][0] + nx * s * ST * .55, P[1][1] + ny * s * ST * .55, ST * .16, 0, TAU); ctx.fill(); });
+      ctx.restore();
       ctx.globalAlpha = 1;
+    };
+
+    // little speech bubble above the koi's head
+    const drawSay = (f, now) => {
+      if (!f.say || now > f.say.until || f.al <= 0) return;
+      const a = Math.min(1, (now - f.say.born) / 180, (f.say.until - now) / 250);
+      ctx.save(); ctx.globalAlpha = Math.max(0, a) * f.al;
+      ctx.font = "13px Outfit, system-ui, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const w = ctx.measureText(f.say.text).width + 22, h = 27;
+      const x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, f.pts[0][0])), y = f.pts[0][1] - 32 - (1 - a) * 4;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : ctx.rect(x - w / 2, y - h / 2, w, h);
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#F0C4BC'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = '#B8351F'; ctx.fillText(f.say.text, x, y + .5);
+      ctx.restore();
     };
 
     let last = performance.now(), frame = 0;
@@ -753,12 +821,13 @@ class Component extends DCLogic {
       }
       ctx.globalAlpha = 1;
       fish.forEach(f => { update(f, dt, now); const y = f.y - sy; if (y > -160 && y < H + 160) drawFish(f); });
+      fish.forEach(f => drawSay(f, now));
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
 
     this.offPond = () => {
-      cancelAnimationFrame(this.raf); clearTimeout(bt); clearTimeout(st); ro.disconnect();
+      setHover(null); cancelAnimationFrame(this.raf); clearTimeout(bt); clearTimeout(st); ro.disconnect();
       document.removeEventListener('click', onClick);
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
