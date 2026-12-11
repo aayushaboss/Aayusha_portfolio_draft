@@ -898,10 +898,10 @@ class Component extends DCLogic {
     const gIns=cw>=640?'minmax(0,.8fr) minmax(0,1.2fr)':'minmax(0,1fr)';
     const gOv=cw>=640?'200px minmax(0,1fr)':'minmax(0,1fr)';
     const journey=[
-      ['book','Book table','Guests are only a number','../assets/c1ba0c3ed29fb7e5.jpg','Book table'],
-      ['review','Review','No way to add an occasion or a cake','../assets/3aa646409db02950.jpg','Review'],
-      ['confirmed','Confirmed','The flow ends at confirmation','../assets/9c5ee3de9366b5de.jpg','Confirmed'],
-      ['after','After','The host shares a screenshot on WhatsApp','../assets/f80d1841d907c14b.jpg','Screenshot shared on WhatsApp']
+      ['book','Book table','A chance to ask about the occasion','../assets/c1ba0c3ed29fb7e5.jpg','Book table'],
+      ['review','Review','Room to show a cake or decor on the bill','../assets/3aa646409db02950.jpg','Review'],
+      ['confirmed','Confirmed','A natural moment to invite guests','../assets/9c5ee3de9366b5de.jpg','Confirmed'],
+      ['after','After','WhatsApp sharing could also collect replies','../assets/f80d1841d907c14b.jpg','Screenshot shared on WhatsApp']
     ].map(([id,h,d,src,ph],i)=>({n:i+1,id,h,d,src,ph,zoom:this.zoom}));
     const P=[['P1','27, UX designer','Texts, tags, calls each guest','Churns from planning when guests go quiet',1],['P2','Diner','WhatsApp, plus a call for the cake','Add-on handled off-platform, done wrong',1],['P3','30, product manager','WhatsApp group, a week ahead','Prefers WhatsApp over a new app',1],['P4','Diner, frequent','Called 25 guests for one birthday','High-value group, zero platform support',1],['P5','Diner, casual','Drops guests who don\'t confirm','Low pain: outside the target segment',0],['R1','Manager, Curry Leaves','Decorates only when told','Occasion context missing from bookings',2],['R2','GM, River Dine','Needs 1 day\'s notice for add-ons','Swiggy bookings don\'t always reach the venue',2]]
       .map(([id,who,how,sig,t])=>({id,who,how,sig,r:id[0]==='R',bg:t===1?'#3C3C3C':t===2?'#3C3C3C':'#E3E3E3',fg:t===0?'#5E5E5E':'#fff',sigInk:t===1?'#3C3C3C':t===2?'#3C3C3C':'#5E5E5E',sigW:t===0?400:500}));
@@ -924,8 +924,8 @@ class Component extends DCLogic {
       people:P.map(x=>({...x,idInk:x.r?'#3C3C3C':x.bg==='#E3E3E3'?'#9E9E9E':'#3C3C3C'})),
       showP:!!s.showP, toggleP:()=>this.setState(p=>({showP:!p.showP})), pLabel:s.showP?'Hide':'Show all 7', pIcon:s.showP?'expand_less':'expand_more',
       overview:[['Team','Aayusha (Product design) + Tirtha (Product)'],['Timeline','1 month'],['Platform','Mobile · Swiggy Dineout India'],['Tools','Figma, Claude Design']].map(([k,v],i)=>({n:i+1,k,v})),
-      costs:[{k:'Missed new users',v:'Ten guests sit at a Swiggy table without ever opening Swiggy.'},{k:'No occasion data',v:'Swiggy can\'t tell a birthday from a work dinner.'},{k:'Tired hosts',v:'Hosts chase replies by hand, and plan less often.'}],
-      quotes:[{t:'How to make unresponsive friends responsive is the pain point.',by:'P1, 27, plans most of her group\'s dinners'},{t:'I\'d prefer WhatsApp over some other app.',by:'P3, 30, product manager'},{t:'I don\'t want an \'oh, we forgot\' moment from the restaurant.',by:'P1, on ordering a cake'}],
+      costs:[{k:'Missed new users',v:'Ten guests sit at a Swiggy table without ever opening Swiggy.'},{k:'Untapped occasion data',v:'Knowing the occasion would help Swiggy tailor offers to each booking.'},{k:'Tired hosts',v:'Hosts spend time and energy chasing replies by hand.'}],
+      quotes:[{t:'I don\'t like having to double text and call multiple times, only for that person to bail at the last minute.',by:'P1, 27, plans most of her group\'s dinners'},{t:'Even if Swiggy had an in-app chat, I\'d still prefer WhatsApp, because everyone is already used to it.',by:'P3, 30, product manager'},{t:'I worry that I\'ll send a request and the restaurant won\'t follow through, or even tell me it isn\'t available.',by:'P1, on special requests'}],
       stats:[{n:'+51%',l:'Dineout GOV growth in FY26, to ₹4,600 Cr',src:'Swiggy, Capital Markets Day 2026',href:'https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr.-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/'},{n:'+24.8%',l:'Rise in 5+ guest bookings over the IPL 2026 opening weekend',src:'Media India',href:'https://mediaindia.eu/?p=152183'},{n:'5 of 5',l:'Hosts we interviewed planned on WhatsApp, not Swiggy',src:'Our interviews',noLink:true}],
       comp:[['Swiggy Dineout','Offers, area filters','No guests or occasion'],['Zomato / District','Discovery, map view','Planning stays on WhatsApp'],['EasyDiner','Simple booking','Dated design'],['Magicpin','Deals','Drop-off before booking']],
       goals:[['New users','Guests who install after an invite'],['Occasion data','Bookings tagged with an occasion'],['Repeat hosts','Hosts who book a group table again'],['Fast booking','No added time if skipped']],
