@@ -314,9 +314,9 @@ a:hover{color:#141414}
 
 <header id="top" data-screen-label="01 Intro" style="display:flex;flex-direction:column;gap:20px">
 <button type="button" data-photo="" aria-label="View photo larger" style="align-self:flex-start;display:flex;padding:0;border:0;background:none;border-radius:50%;cursor:zoom-in"><img data-reveal="" src="assets/0dbd9b55dc694fad.webp" alt="Aayusha" style="width:56px;height:56px;border-radius:50%;object-fit:cover;background:#F4F4F4"></button>
-<p data-reveal="" style="margin:0;font-size:15px;color:#5E5E5E">Hi, I'm Aayusha</p>
-<h1 data-reveal="" style="margin:0;font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.15;text-wrap:balance">I craft products, AI&nbsp;experiences &amp;&nbsp;the motion that brings them to life</h1>
-<p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#5E5E5E;text-wrap:pretty">A Product Designer, previously at Aerostar, who blends visual storytelling, product thinking and AI to turn complex problems into simple, working experiences.</p>
+<h1 data-reveal="" style="margin:0;font-size:clamp(30px,5vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.1">Hi, I'm Aayusha</h1>
+<p data-reveal="" style="margin:0;font-size:15px;color:#5E5E5E">Product Designer</p>
+<p data-reveal="" style="margin:0;font-size:17px;line-height:1.6;color:#444746;text-wrap:wrap">I started out in 2D animation and <span style="white-space:nowrap">pre-production</span> for film, working on the IPL opening titles two years running. Now I design products, and build them in code so I can prototype fast, test early and hand off work that’s ready to build.</p>
 <div data-reveal="" style="display:flex;gap:8px;font-size:15px;flex-wrap:wrap">
 <a href="mailto:aayusha71102@gmail.com" style="border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a>
 </div>
@@ -481,19 +481,16 @@ class Component extends DCLogic {
     };
     fit();
 
-    // phones have no room to wander: one koi circles the open space beside the photo and greeting
-    // (above the headline, so it is there however the headline wraps)
+    // phones have no room to wander: one koi circles the open space beside the name
     let orb = null;
     const findOrbit = () => {
       orb = null;
-      const h = document.querySelector('h1'), pic = document.querySelector('#top img'); if (W >= 700 || !h || !pic) return;
-      const textRight = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().right; };
-      const p = pic.getBoundingClientRect(), t = h.getBoundingClientRect(); if (!p.width || !t.width) return;
-      const sy = window.scrollY, hello = h.previousElementSibling;
-      const left = Math.max(p.right, hello ? textRight(hello) : 0) + 16, right = W - 10;
-      const top = Math.max(66, p.top + sy - 62), bottom = t.top + sy - 6;
-      const rx = Math.min(66, (right - left) / 2 - 12), ry = Math.min(70, (bottom - top) / 2 - 12);
-      if (rx >= 30 && ry >= 36) orb = { x: (left + right) / 2, y: (top + bottom) / 2, rx, ry };
+      const h = document.querySelector('h1'); if (W >= 700 || !h) return;
+      const range = document.createRange(); range.selectNodeContents(h);
+      const t = range.getBoundingClientRect(); if (!t.width) return;
+      const sy = window.scrollY, left = t.right + 14, right = W - 12, top = Math.max(70, t.top + sy - 130), bottom = t.bottom + sy + 42;
+      const rx = Math.min(62, (right - left) / 2 - 12), ry = Math.min(76, (bottom - top) / 2 - 12);
+      if (rx >= 30 && ry >= 40) orb = { x: (left + right) / 2, y: (top + bottom) / 2, rx, ry };
     };
     const onOrbit = th => [orb.x + Math.cos(th) * orb.rx, orb.y + Math.sin(th) * orb.ry];
     const glide = (f, dt) => {
