@@ -1448,12 +1448,12 @@ class Component extends DCLogic {
     let k=0;
     const flows=F.map(([title,sc],i)=>({num:'0'+(i+1),title,screens:sc.map(([label,init])=>({code:String(++k).padStart(2,'0'),label,init}))}));
     const today=[
-      ['money','Money tab','../assets/95ff2263e32f69df-r.jpg','Money tab: spending starts at “See all”','Balance and credit are easy to find. Past payments sit behind “See all”, so that’s where a spending view belongs.'],
-      ['history','Transaction history','../assets/c7c81df5075584a2-r.jpg','Transaction history: filters, but no total','Users can filter by date or amount, but can’t see what they spent this month or where it went.'],
-      ['pay','Pay screen','../assets/132df2a5bad340d8-r.jpg','Pay screen: only an optional note','A typed note is the only way to label a payment, and most users skip it. A pre-filled category takes no effort.'],
-      ['details','Payment details','../assets/eae061b74a34ff10-r.jpg','Payment details: no category to check or fix','Everything is here except what the payment was for, so there’s nowhere to correct it later.'],
-      ['paid','Paid screen','../assets/e332b77ebcb9e876.jpg','Paid screen: no record of what it was for','Users remember the purchase best right now, so it’s the moment to show its category.'],
-      ['you','You tab','../assets/1ed46f14d029a96e-r.jpg','You tab: cards are for paying, not tracking','A card can be added to pay bills, but its spends never reach the history, so big purchases go missing.']
+      ['money','Money tab','../assets/95ff2263e32f69df-r.jpg','Money tab: spending could be easier to check','“See all” opens a list of payments. A monthly total there would save adding them up.'],
+      ['history','Transaction history','../assets/c7c81df5075584a2-r.jpg','Transaction history: room for a breakdown','Filters help find a payment. A monthly view could also show where the money went.'],
+      ['pay','Pay screen','../assets/132df2a5bad340d8-r.jpg','Pay screen: labelling could be quicker','A typed note is the only label today. Picking a category would take less effort.'],
+      ['details','Payment details','../assets/eae061b74a34ff10-r.jpg','Payment details: a category would help recall','Alongside the name and amount, it would remind users what the payment was for.'],
+      ['paid','Paid screen','../assets/e332b77ebcb9e876.jpg','Paid screen: a chance to capture context','Users know exactly what they bought at this moment, so it’s a natural place to show a category.'],
+      ['you','You tab','../assets/1ed46f14d029a96e-r.jpg','You tab: card spends could be included','Cards can already be added to pay bills. Showing those spends in the history would complete the picture.']
     ].map(([id,label,src,h,d],i)=>({n:i+1,id,label,src,h,d,cur:src?'zoom-in':'default',zoom:()=>{ if(src) this.setState({lb:true,lbZ:1,lbSrc:src}); }}));
     const insights=[
       {n:1,short:"P4's gap was one flight. P5's dental bill turned a ₹50k month into ₹65k.",h:'One big payment caused the surprise, not daily spending',assumed:'Frequent small payments were adding up without users noticing.',found:"The gap usually came from a single large payment. P4's ₹12k gap was one flight. P5's ₹15k dental bill turned a ₹50k month into a ₹65k one.",impl:'Show major expenses separately from everyday spending.'},
