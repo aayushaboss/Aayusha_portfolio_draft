@@ -324,7 +324,7 @@ a:hover{color:#141414}
 
 
 <section id="work" data-screen-label="02 Work" style="display:flex;flex-direction:column;gap:32px;scroll-margin-top:32px">
-<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Selected work</h2>
+<h2 data-reveal="" style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Selected work</h2>
 <div style="display:flex;flex-direction:column;gap:48px">
 <sc-for list="{{ cases }}" as="c" hint-placeholder-count="3">
 <a href="{{ c.href }}" sc-camel-on-click="{{ c.open }}" data-reveal="" style="display:flex;flex-direction:column;gap:14px;color:#3C3C3C">
@@ -341,7 +341,7 @@ a:hover{color:#141414}
 <section id="playground" data-screen-label="Playground" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:32px">
 <style>.pg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}@media (max-width:640px){.pg-grid{grid-template-columns:minmax(0,1fr)!important;gap:32px}}</style>
 <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
-<h2 style="margin:0;font-size:15px;font-weight:500">Gen AI Playground</h2>
+<h2 style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Gen AI Playground</h2>
 <p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Interaction, game and visual design, built end to end with Claude Code.</p>
 </div>
 <div class="pg-grid">
@@ -376,7 +376,7 @@ a:hover{color:#141414}
 </section>
 
 <section id="experience" data-screen-label="03 Experience" style="display:flex;flex-direction:column;gap:20px;scroll-margin-top:32px">
-<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Experience</h2>
+<h2 data-reveal="" style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Experience</h2>
 <ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
 <sc-for list="{{ exp }}" as="e" hint-placeholder-count="2"><li sc-camel-on-mouse-enter="{{ e.enter }}" sc-camel-on-mouse-leave="{{ e.leave }}" sc-camel-on-click="{{ e.toggle }}" style="display:flex;flex-direction:column;padding:14px 0;border-top:1px solid #EDEDED;cursor:default">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><span style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px"><span>{{ e.role }}</span><span style="font-size:14px;color:#9E9E9E">{{ e.org }}</span></span><span style="display:flex;align-items:center;gap:6px;color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px;height:22px">{{ e.date }}<svg sc-camel-view-box="0 0 16 16" fill="none" aria-hidden="true" style="display:block;width:12px;height:12px;flex:none;transition:transform .6s cubic-bezier(.33,.0,.15,1);transform:{{ e.chev }}"><path d="M3.5 6 8 10.5 12.5 6" stroke="#9E9E9E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
@@ -390,14 +390,14 @@ a:hover{color:#141414}
 </section>
 
 <section data-screen-label="04 Education" style="display:flex;flex-direction:column;gap:20px">
-<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Education</h2>
+<h2 data-reveal="" style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Education</h2>
 <ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
 <li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>B.Des, Animation and Filmmaking</span><span style="font-size:14px;color:#9E9E9E">Faculty of Fine Arts, MSU Baroda</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">2021 – 2025</span></li>
 </ol>
 </section>
 
 <section data-screen-label="05 Certifications" style="display:flex;flex-direction:column;gap:20px">
-<h2 data-reveal="" style="margin:0;font-size:15px;font-weight:500">Certifications</h2>
+<h2 data-reveal="" style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Certifications</h2>
 <ol data-reveal="" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;font-size:15px;border-bottom:1px solid #EDEDED">
 <li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>UI/UX Design</span><span style="font-size:14px;color:#9E9E9E">IIT Roorkee × Intellipaat</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">Dec 2025 – Aug 2026</span></li>
 <li style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EDEDED"><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span>2D Character Animation</span><span style="font-size:14px;color:#9E9E9E">Your Workshop, mentored by Alejandra Guevara</span></span><span style="color:#9E9E9E;white-space:nowrap;font-size:14px;line-height:22px">Jun 2025 – Jul 2025</span></li>
@@ -405,7 +405,7 @@ a:hover{color:#141414}
 </section>
 
 <footer data-screen-label="05 Footer" style="display:flex;flex-direction:column;gap:32px;padding-top:24px">
-<div data-reveal="" style="display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:clamp(22px,3.4vw,28px);font-weight:500;letter-spacing:-.02em;line-height:1.25">Want to work together?<br><span style="color:#9E9E9E">Just want to chat?</span></p><p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Email me at: <a href="mailto:aayusha71102@gmail.com" style="color:#3C3C3C;border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a></p></div>
+<div data-reveal="" style="display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:28px;font-weight:500;letter-spacing:-.025em;line-height:1.2">Want to work together?<br><span style="color:#9E9E9E">Just want to chat?</span></p><p style="margin:0;font-size:15px;line-height:1.6;color:#5E5E5E">Email me at: <a href="mailto:aayusha71102@gmail.com" style="color:#3C3C3C;border-bottom:1px solid #D9DBDE;transition:border-color .35s ease" style-hover="border-color:#3C3C3C">aayusha71102@gmail.com</a></p></div>
 </footer>
 
 </main>

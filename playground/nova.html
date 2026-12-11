@@ -629,7 +629,40 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 .topbar{position:sticky;top:0;z-index:30;background:#fff;transition:transform .35s ease}
 .nav-away .topbar{transform:translateY(-102%)}
 @media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
-</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script><style id="__pulse">
+.pulse-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.full figure.pulse-top{z-index:3!important;background:#070708;isolation:isolate}
+</style>
+<style id="__framed">
+/* desktop frame: same spacing as a 360 x 800 phone whatever the window height */
+.full.framed .phone{--gap:26px;--card:76px;--ic:42px}
+.full.framed .phone .ob:not(:first-child)>h1{margin-top:26px}
+/* progress sits level with the back and close buttons */
+.full.framed .phone .obsteps{margin-top:6px;margin-bottom:-6px}
+</style>
+<style id="__motion">
+.library .tile.motion{position:relative;overflow:hidden;min-height:230px}
+.mt-body{position:absolute;inset:48px 20px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.mt-body canvas{width:100%;flex:1;min-height:0}
+.mt-note{font-size:12px;color:#9a9ca4;transition:opacity .35s ease}
+.mt-pill{flex:none;font:inherit;font-size:12px;color:#f2f3f5;background:#ffffff0d;border:1px solid #ffffff2b;border-radius:99px;padding:9px 18px;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.mt-pill:hover{background:#ffffff17}
+.mt-pill[aria-pressed=true]{background:#f2f3f5;border-color:#f2f3f5;color:#0d0e11}
+.mt-warp{position:absolute;inset:48px 20px 18px;padding:0;border:1px solid #ffffff1f;border-radius:18px;overflow:hidden;background:#070708;color:#f2f3f5;font:inherit;text-align:left;cursor:pointer}
+.mt-warp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.mt-page{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#070708;visibility:hidden}
+.mt-page+.mt-page{background:#101114}
+.mt-page.on{visibility:visible;z-index:1}
+.mt-page.under{visibility:visible;z-index:1}
+.mt-page.top{visibility:visible;z-index:2}
+.mt-page small{font-size:9px;letter-spacing:.2em;color:#8b8e97}
+.mt-page b{font-size:19px;font-weight:300;letter-spacing:-.02em;margin-bottom:2px}
+.mt-page i{font-style:normal;font-size:11.5px;color:#d9dbe0;padding:7px 10px;border-radius:10px;background:#ffffff0f}
+.mt-page i.mt-card{color:#0d0e11;background:linear-gradient(158deg,#fff 0%,#e6e8ec 26%,#c3c7cf 46%,#f7f8fa 60%,#d3d6dd 80%,#eef0f3 100%);padding:14px 12px}
+.mt-page em{margin-top:auto;align-self:center;font-style:normal;font-size:10.5px;color:#6f727a}
+.mt-warp:focus-visible,.mt-pill:focus-visible{outline:2px solid #cdd6ff;outline-offset:2px}
+</style>
+</head>
 <body class="case">
 
 <nav class="topbar">
@@ -650,7 +683,7 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
 </header>
 
 <section class="page part" id="screens">
-  <div class="title"><h2>Key screens</h2><span>Set up Nova, open a task, hold to approve.</span></div>
+  <div class="title"><h2>Key screens</h2><span>Welcome, today’s tasks and approval.</span></div>
   <div class="screens">
 <figure><div class="phone">
 <div class="obs">
@@ -736,11 +769,10 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
   <button class="glass confirm">Hold to approve</button>
 </div></figure>
   </div>
-  <button class="open" data-open>View full screen <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
 </section>
 
 <section class="page part">
-  <div class="title"><h2>Micro-interactions</h2><span>Six components that share one calm motion.</span></div>
+  <div class="title"><h2>Micro-interactions</h2><span>Ten components that share one calm motion.</span></div>
   <div class="library">
     <div class="tile"><label><span>Slide to start</span><span>01</span></label><div class="demo">
       <div class="slide"><span class="words">Slide to start</span><span class="knob" role="slider" aria-label="Slide to start"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></div>
@@ -767,6 +799,14 @@ body.case .tile{height:230px;border-radius:16px;font-family:Inter,system-ui,sans
         <div class="step"><b>Remind me</b><span class="sw off"></span></div>
       </div>
     </div></div>
+    <div class="tile tall motion"><label><span>Screen transition</span><span>07</span></label><button type="button" class="mt-warp" aria-label="Play the screen transition">
+      <span class="mt-page on"><small>THURSDAY</small><b>Today</b><i class="mt-card">3 tasks to approve</i><em>Tap anywhere</em></span>
+      <span class="mt-page"><small>MEETING BRIEF</small><b>Design review</b><i>Finalise onboarding flow</i><i>Confirm launch date</i><em>Tap to go back</em></span>
+      <canvas aria-hidden="true"></canvas>
+    </button></div>
+    <div class="tile tall motion"><label><span>Thinking</span><span>08</span></label><div class="mt-body"><canvas class="mt-orb" aria-hidden="true"></canvas><span class="mt-note" aria-live="off">Reading your calendar</span></div></div>
+    <div class="tile tall motion"><label><span>Voice input</span><span>09</span></label><div class="mt-body"><canvas class="mt-wave" aria-hidden="true"></canvas><button type="button" class="mt-pill mt-mic" aria-pressed="false">Tap to speak</button></div></div>
+    <div class="tile tall motion"><label><span>Task complete</span><span>10</span></label><div class="mt-body"><canvas class="mt-tick" aria-hidden="true"></canvas><button type="button" class="mt-pill mt-done">Mark as done</button></div></div>
   </div>
   <div class="credit"><span>3D head: "<a href="https://sketchfab.com/3d-models/female-head-sculpt-19a3001d053948d982126692396115c3">Female head sculpt</a>" by riceart, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, redrawn as dots.</span><a href="ramen.html">Next: Order Up!</a></div>
 </section>
@@ -1056,21 +1096,49 @@ const still=matchMedia('(prefers-reduced-motion:reduce)');
 let running=null;
 function settle(){
   if(!running)return;
-  clearTimeout(running.timer);
+  clearTimeout(running.timer);cancelAnimationFrame(running.frame);
   running.moves.forEach(a=>a.cancel());
+  running.top.classList.remove('pulse-top');running.top.style.maskImage=running.top.style.webkitMaskImage='';
   figures.forEach(f=>f.classList.remove('leaving'));
+  fx.getContext('2d').clearRect(0,0,fx.width,fx.height);
   running=null;
 }
-/* the old screen fades away, then the new one fades in with a small lift */
+/* Nova pulse: the next screen opens from the spot that was tapped, and going back folds into it */
+const fx=stage.appendChild(document.createElement('canvas'));fx.className='pulse-fx';fx.setAttribute('aria-hidden','true');
+let tap=null;
+stage.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,at:performance.now()}},true);
+/* fixed scatter, so the ring looks the same every time */
+const motes=Array.from({length:150},(_,i)=>({a:i*2.39996,off:((i*37)%46)-30,size:.6+((i*13)%10)/7,glow:.35+((i*29)%65)/100}));
 function change(from,to,forward){
-  from.classList.add('leaving');
-  const ease='cubic-bezier(.4,0,.2,1)';
-  const moves=[
-    from.querySelector('.phone').animate([{opacity:1},{opacity:0}],{duration:280,easing:ease,fill:'forwards'}),
-    to.animate([{opacity:0},{opacity:1}],{duration:560,delay:220,easing:ease,fill:'backwards'}),
-    to.querySelector('.phone').animate([{translate:'0 '+(forward?10:-10)+'px'},{translate:'0 0'}],{duration:700,delay:220,easing:ease,fill:'backwards'})
+  const box=stage.getBoundingClientRect(),W=box.width,H=box.height;
+  /* a hold gesture can finish a couple of seconds after the finger went down */
+  const near=tap&&performance.now()-tap.at<4000;
+  const x=near?Math.max(0,Math.min(W,tap.x-box.left)):forward?W/2:36, y=near?Math.max(0,Math.min(H,tap.y-box.top)):forward?H*.8:36;
+  const R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))+8;
+  const top=forward?to:from,under=forward?from:to;
+  from.classList.add('leaving');top.classList.add('pulse-top');
+  const time=forward?760:600,ease='cubic-bezier(.62,.02,.22,1)';
+  const hole=r=>'radial-gradient(circle at '+x+'px '+y+'px,#000 '+r+'px,transparent '+(r+1)+'px)';
+  /* a clock for the circle; the clip itself is set frame by frame, which renders cleanly in both directions */
+  const reveal=fx.animate([{opacity:1},{opacity:1}],{duration:time,easing:ease,fill:'both'});
+  const moves=[reveal,
+    under.querySelector('.phone').animate(forward?[{scale:1,opacity:1},{scale:.93,opacity:.3}]:[{scale:.93,opacity:.3},{scale:1,opacity:1}],{duration:time,easing:ease,fill:'both'}),
+    top.querySelector('.phone').animate(forward?[{scale:1.06},{scale:1}]:[{scale:1},{scale:1.04}],{duration:time,easing:ease,fill:'both'})
   ];
-  running={moves,timer:setTimeout(settle,940)};
+  const dpr=Math.min(2,devicePixelRatio||1);fx.width=W*dpr;fx.height=H*dpr;
+  const g=fx.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  running={moves,top,timer:setTimeout(settle,time+40),frame:0};
+  const draw=()=>{
+    if(!running)return;
+    const p=reveal.effect.getComputedTiming().progress??1,r=forward?R*p:R*(1-p),life=Math.sin(Math.PI*Math.min(1,Math.max(0,p)));
+    top.style.maskImage=top.style.webkitMaskImage=hole(Math.max(0,r));
+    g.clearRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';
+    [[26,.06],[10,.14],[1.5,.9]].forEach(([width,alpha])=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.lineWidth=width;g.strokeStyle='rgba(205,214,255,'+alpha*life+')';g.stroke()});
+    motes.forEach(m=>{const d=Math.max(0,r+m.off*life),an=m.a+p*.35;g.fillStyle='rgba(235,240,255,'+m.glow*life+')';g.fillRect(x+Math.cos(an)*d,y+Math.sin(an)*d,m.size,m.size)});
+    running.frame=requestAnimationFrame(draw);
+  };
+  draw();
 }
 const show=(n,instant)=>{
   const was=step;
@@ -1083,12 +1151,14 @@ const show=(n,instant)=>{
 const fit=()=>{
   if(!full.classList.contains('show'))return;
   const framed=bigScreen.matches;full.classList.toggle('framed',framed);
-  const tall=Math.min(844,innerHeight-56);
-  stage.style.width=framed?Math.round(tall*390/844)+'px':'';stage.style.height=framed?tall+'px':'';
+  /* the desktop frame is a 360 x 800 phone, scaled as a whole to fit the window */
+  const tall=Math.min(800,innerHeight-56);
+  stage.style.width=framed?Math.round(tall*360/800)+'px':'';stage.style.height=framed?tall+'px':'';
   const W=stage.clientWidth,H=stage.clientHeight;if(!W)return;
-  const short=H<520&&W>H,s=Math.min(1,W/(short?380:300),short?1:H/620);
+  const short=!framed&&H<520&&W>H,s=framed?W/360:Math.min(1,W/(short?380:300),short?1:H/620);
+  full.querySelectorAll('.back,.close').forEach(b=>b.style.zoom=framed?s:'');
   full.classList.toggle('short',short);full.classList.toggle('tight',H/s<740);
-  figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=Math.min(W/s,framed?380:460)+'px';p.style.height=Math.max(620,H/s)+'px';p.style.transform='translateX(-50%) scale('+s+')'});
+  figures.forEach(f=>{const p=f.querySelector('.phone');p.style.width=(framed?360:Math.min(W/s,460))+'px';p.style.height=(framed?H/s:Math.max(620,H/s))+'px';p.style.transform='translateX(-50%) scale('+s+')'});
 };
 function openFull(){
   wasAt=scrollY;
@@ -1278,8 +1348,117 @@ document.addEventListener('started',e=>{
 });
 document.addEventListener('task',e=>{if(!e.target.closest('.phone.home'))return;openTask(e.detail);goTo(2);setTimeout(clearPick,900)});
 document.addEventListener('approved',e=>{if(!e.target.closest('.phone.task'))return;markDone(current);goTo(1)});
-if(location.hash==='#app')openFull();
+/* the key screens are previews, not a working prototype */
+document.querySelectorAll('.screens .phone').forEach(p=>p.inert=true);
 
+</script>
+<script id="__motionjs">
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const seen=new WeakSet();
+const io=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target)));
+/* a canvas that matches its own size on screen, redrawn only while visible */
+function surface(c,draw){
+  const g=c.getContext('2d');io.observe(c);
+  const frame=t=>{
+    requestAnimationFrame(frame);
+    if(!seen.has(c))return;
+    const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;
+    if(!w||!h)return;
+    if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+    g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);draw(g,w,h,t/1000);
+  };
+  requestAnimationFrame(frame);
+}
+const dot=(g,x,y,r,a)=>{g.fillStyle='rgba(235,240,255,'+Math.max(0,Math.min(1,a))+')';g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const rnd=(i,k)=>{const v=Math.sin(i*127.1+k*311.7)*43758.5453;return v-Math.floor(v)};
+
+/* 07 screen transition: the next screen opens from the tap, with a ring of light */
+const warp=document.querySelector('.mt-warp'),pages=[...warp.querySelectorAll('.mt-page')],ring=warp.querySelector('canvas');
+let now=0,busy=null,touched=false;
+function go(x,y){
+  if(busy)return;
+  const from=pages[now],to=pages[1-now],back=now===1;
+  now=1-now;
+  if(calm.matches){from.classList.remove('on');to.classList.add('on');return}
+  busy={from,to,back,x,y,start:performance.now()};
+  from.classList.remove('on');
+  (back?from:to).classList.add('top');(back?to:from).classList.add('under');
+}
+surface(ring,(g,w,h)=>{
+  if(!busy)return;
+  const {from,to,back,x,y,start}=busy;
+  const t=Math.min(1,(performance.now()-start)/(back?600:760)),p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const R=Math.hypot(Math.max(x,w-x),Math.max(y,h-y))+8,r=back?R*(1-p):R*p,life=Math.sin(Math.PI*p),top=back?from:to;
+  top.style.maskImage=top.style.webkitMaskImage='radial-gradient(circle at '+x+'px '+y+'px,#000 '+r+'px,transparent '+(r+1)+'px)';
+  [[20,.07],[8,.15],[1.4,.9]].forEach(([lw,a])=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.lineWidth=lw;g.strokeStyle='rgba(205,214,255,'+a*life+')';g.stroke()});
+  for(let i=0;i<90;i++){const an=i*2.39996+p*.35,d=Math.max(0,r+(rnd(i,1)*40-26)*life);dot(g,x+Math.cos(an)*d,y+Math.sin(an)*d,.4+rnd(i,2),life*(.35+rnd(i,3)*.65))}
+  if(t===1){
+    top.style.maskImage=top.style.webkitMaskImage='';
+    from.classList.remove('top','under');to.classList.remove('top','under');to.classList.add('on');busy=null;
+  }
+});
+warp.addEventListener('click',e=>{
+  touched=true;
+  const b=ring.getBoundingClientRect();
+  go(e.detail?e.clientX-b.left:b.width/2,e.detail?e.clientY-b.top:b.height/2);
+});
+/* plays by itself until someone tries it */
+setInterval(()=>{if(!touched&&!calm.matches&&seen.has(ring))go(ring.clientWidth*(now?.1:.5),ring.clientHeight*(now?.12:.55))},3200);
+
+/* 08 thinking: a slowly turning sphere of dots that breathes while Nova works */
+const note=document.querySelector('.mt-note'),lines=['Reading your calendar','Finding the agenda','Writing the brief'];
+let line=0;
+setInterval(()=>{note.style.opacity=0;setTimeout(()=>{line=(line+1)%lines.length;note.textContent=lines[line];note.style.opacity=1},360)},2600);
+surface(document.querySelector('.mt-orb'),(g,w,h,time)=>{
+  const t=calm.matches?0:time,N=420,base=Math.min(w,h)*.4;
+  for(let i=0;i<N;i++){
+    const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),a=i*2.39996+t*.55;
+    const swell=1+.13*Math.sin(t*2.1+y*5+Math.cos(a)*2);
+    const x=Math.cos(a)*q,z=Math.sin(a)*q;
+    dot(g,w/2+x*base*swell,h/2+y*base*swell,.55+(z+1)*.55,.12+(z+1)*.4);
+  }
+});
+
+/* 09 voice input: a flat line of dots that comes alive while listening */
+const mic=document.querySelector('.mt-mic');
+let listening=false,level=0;
+mic.onclick=()=>{listening=!listening;mic.setAttribute('aria-pressed',listening);mic.textContent=listening?'Listening… tap to stop':'Tap to speak'};
+surface(document.querySelector('.mt-wave'),(g,w,h,t)=>{
+  level+=((listening?1:0)-level)*.08;
+  const N=34,gap=w/N;
+  for(let i=0;i<N;i++){
+    const middle=Math.sin(Math.PI*(i+.5)/N);
+    const voice=calm.matches?.6:.25+.75*Math.abs(Math.sin(t*5.3+i*.55)*Math.sin(t*2.1+i*.23));
+    const tall=level*middle*voice*h*.46,n=Math.floor(tall/6);
+    for(let k=-n;k<=n;k++)dot(g,gap*(i+.5),h/2+k*6,1.7,k===0?.35+.6*level:.9-Math.abs(k)/(n+1)*.6);
+  }
+});
+
+/* 10 task complete: scattered dots gather into a tick */
+const doneBtn=document.querySelector('.mt-done');
+let done=false,mix=0;
+doneBtn.onclick=()=>{done=!done;doneBtn.textContent=done?'Undo':'Mark as done'};
+surface(document.querySelector('.mt-tick'),(g,w,h,t)=>{
+  mix=calm.matches?(done?1:0):mix+((done?1:0)-mix)*.07;
+  const u=Math.min(w,h*1.6),cx=w/2,cy=h/2,R=Math.min(w,h)*.42,N=190;
+  for(let i=0;i<N;i++){
+    /* loose cloud */
+    const a=rnd(i,4)*6.28+(calm.matches?0:t*(.15+rnd(i,5)*.25)),d=Math.sqrt(rnd(i,6));
+    const x0=cx+Math.cos(a)*d*u*.45,y0=cy+Math.sin(a)*d*h*.42;
+    /* a ring with a tick inside */
+    let x1,y1;
+    if(i<110){const an=i/110*6.283-1.5708;x1=cx+Math.cos(an)*R;y1=cy+Math.sin(an)*R}
+    else{
+      const k=(i-110)/(N-111),first=k<.34;
+      const m=first?k/.34:(k-.34)/.66;
+      const from=first?[-.48,.02]:[-.14,.34],to=first?[-.14,.34]:[.48,-.3];
+      x1=cx+(from[0]+(to[0]-from[0])*m)*R;y1=cy+(from[1]+(to[1]-from[1])*m)*R;
+    }
+    dot(g,x0+(x1-x0)*mix,y0+(y1-y0)*mix,.8+rnd(i,7)*.8+mix*.3,.3+rnd(i,8)*.35+mix*.35);
+  }
+});
+})();
 </script>
 </body>
 </html>
