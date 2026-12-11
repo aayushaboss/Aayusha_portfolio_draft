@@ -275,7 +275,20 @@ addEventListener('resize',function(){if(innerWidth>879)set(false)});
 .nav-away:not(.cm-open) [data-site-bar]{transform:translateY(-102%)}
 .nav-away:not(.cm-open) .cm-btn{transform:translateY(-64px)}
 @media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
-</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script><style id="__ivtable">
+.ivrow{display:grid;grid-template-columns:86px minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:14px;align-items:baseline}
+/* phones: just who and their main friction, no box or legend */
+@media (max-width:700px){
+.ivlegend,.ivhead,.ivhow,.ivid>span{display:none!important}
+.ivbox{background:none!important;border-radius:0!important;overflow:visible!important}
+.ivrow{grid-template-columns:28px minmax(0,1fr);gap:4px 14px;padding:18px 0!important;border-color:#EBEBEB!important}
+.ivid{grid-column:1;grid-row:1}
+.ivid b{font:500 12px/1 'JetBrains Mono',monospace;color:#767676!important}
+.ivsig{grid-column:2;grid-row:1;font-size:15px;line-height:1.45;text-wrap:pretty}
+.ivwho{grid-column:2;grid-row:2;font-size:13px;color:#767676!important}
+}
+</style>
+</head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
@@ -603,7 +616,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="display:grid;grid-template-columns:{{ g3 }};gap:16px">
 <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3"><figure style="margin:0;background:#F4F4F4;border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px"><blockquote style="margin:0;font-size:17px;line-height:1.45;font-style:italic;letter-spacing:-.005em;text-wrap:pretty">“{{ q.t }}”</blockquote><figcaption style="font-size:13px;color:#5E5E5E">{{ q.by }}</figcaption></figure></sc-for>
 </div>
-<span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5E5E5E;text-align:center">USER INTERVIEWS • 5 HOSTS</span>
+<span style="font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5E5E5E;text-align:center">USER INTERVIEWS • 4 DINERS</span>
 </div>
 </section>
 
@@ -634,7 +647,7 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
 <span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">RESEARCH</span>
 <h2 style="font-size:clamp(28px,3.4vw,36px);font-weight:500;letter-spacing:-.025em;line-height:1.12;margin:0;text-wrap:balance">Research shifted the focus from invites to the host</h2>
-<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">We interviewed 5 hosts and 2 restaurant managers, and audited 4 booking apps. Three findings changed our assumptions.</p>
+<p style="font-size:17px;line-height:1.6;color:#444746;margin:0;text-wrap:pretty">We interviewed 4 diners and 2 restaurant managers, and audited 4 booking apps. Three findings changed our assumptions.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
 <sc-for list="{{ insights }}" as="s" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:{{ gIns }};gap:24px 48px;padding:32px;background:#F4F4F4;border-radius:24px">
@@ -646,12 +659,18 @@ function go(){t0=stableSince=Date.now();(function poll(){if(done)return;if(ready
 </div>
 </div></sc-for>
 </div>
-<div style="display:flex;flex-direction:column;gap:12px">
+<figure style="margin:0;display:flex;flex-direction:column;gap:12px">
 <span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">WHO WE SPOKE TO</span>
-<div style="display:flex;flex-direction:column">
-<sc-for list="{{ people }}" as="r" hint-placeholder-count="7"><div style="display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #EBEBEB;font-size:14.5px;line-height:1.4"><span style="font:500 12px/1 'JetBrains Mono',monospace;color:{{ r.idInk }}">{{ r.id }}</span><span style="color:#5E5E5E">{{ r.who }}</span><span style="color:{{ r.sigInk }}">{{ r.sig }}</span></div></sc-for>
+<div class="ivlegend" style="display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:#444746">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#E8710A"></span>Diner</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#3C3C3C"></span>Restaurant manager</span>
 </div>
+<div class="ivbox" style="background:#F4F4F4;border-radius:20px;overflow:hidden;font-size:14px;line-height:1.45">
+<div class="ivrow ivhead" style="padding:12px 18px;font-size:11.5px;font-weight:500;color:#5E5E5E"><span>Participant</span><span>Who</span><span>How they plan or take bookings</span><span>What gets in the way</span></div>
+<sc-for list="{{ people }}" as="r" hint-placeholder-count="6"><div class="ivrow" style="padding:12px 18px;border-top:1px solid #E3E3E3"><span class="ivid" style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;flex:none;background:{{ r.dot }}"></span><b style="font-weight:500;color:#3C3C3C">{{ r.id }}</b></span><span class="ivwho" style="color:#5E5E5E">{{ r.who }}</span><span class="ivhow" style="color:#5E5E5E">{{ r.how }}</span><span class="ivsig" style="color:#3C3C3C">{{ r.sig }}</span></div></sc-for>
 </div>
+<figcaption style="font-size:13px;color:#5E5E5E;line-height:1.5">All 4 diners planned over WhatsApp or phone calls.</figcaption>
+</figure>
 <div style="display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:10px"><span style="font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:#3C3C3C">COMPETITIVE AUDIT</span><h3 style="font-size:24px;font-weight:500;letter-spacing:-.015em;margin:0">Other apps solve part of the problem</h3></div>
 <div style="display:grid;grid-template-columns:{{ g2 }};gap:16px">
@@ -818,14 +837,9 @@ class Component extends DCLogic {
   lbDown=e=>{const el=this.lbRef.current;if(!el)return;const sx=e.clientX,sy=e.clientY,l=el.scrollLeft,t=el.scrollTop;el.style.cursor='grabbing';const mv=ev=>{el.scrollLeft=l-(ev.clientX-sx);el.scrollTop=t-(ev.clientY-sy);};const up=()=>{el.style.cursor='grab';window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);};
   zoom=e=>{const sl=e.currentTarget.querySelector('image-slot');let src=null;if(sl){const img=(sl.shadowRoot&&sl.shadowRoot.querySelector('img'))||sl.querySelector('img');src=(img&&img.getAttribute('src'))?img.src:(sl.getAttribute('src')||null);}if(src){e.preventDefault();this.setState({lb:true,lbZ:1,lbSrc:src});}};
   WALK=[
-    ['Book table',{},'Number of guest(s)','Familiar entry point','Booking starts exactly as it does today, so hosts have nothing new to learn (Jakob\'s law).','host'],
     ['Special request',{sheet:'special'},'Occasion','Progressive disclosure','Insight 2: no one mentioned diets; cakes and decor caused the friction. The occasion is captured in one optional sheet.','host'],
     ['Review',{screen:'review',reqAdded:true},'Add ons','Itemised add-ons (transparency)','Insight 2: hosts arranged cakes and decor separately. Itemising them on the bill shows exactly what they\'re paying for.','host'],
-    ['Booked',{screen:'booked',reqAdded:true},'Invite your guests','Next-step prompt at task completion','Insight 3: one host carries the whole plan, so inviting guests starts right where the booking ends, while intent is high.','host'],
-    ['Add guests',{screen:'booked',sheet:'add'},'Guests get the invite','Channel fallback','Insight 1: every host planned on WhatsApp, so invites go there first, with SMS as a fallback.','host'],
-    ['Booking',{flow:'returning',screen:'returning'},'6 out of 11','Status summary (visibility of system status)','Insight 3: hosts chased replies one by one. A live count shows who\'s coming without opening the chat.','returning'],
-    ['Guest list',{flow:'returning',screen:'returning',sheet:'list'},'Select guests to remind','Filter and bulk action','Insight 3: P5 simply drops guests who don\'t reply. Filtering by Maybe lets hosts nudge only the undecided, in one tap.','returning'],
-    ['WhatsApp invite',{flow:'guest',screen:'wa'},'Confirm here','Trust signal: verified sender','Insight 1: guests stay on WhatsApp. A verified Swiggy sender and short link make the invite feel safe to open.','guest'],
+    ['Guest list',{flow:'returning',screen:'returning',sheet:'list'},'Select guests to remind','Filter and bulk action','Insight 3: P1 said half their guests never reply. Filtering by Maybe lets hosts nudge only the undecided, in one tap.','returning'],
     ['RSVP',{flow:'guest',screen:'invite'},'Are you coming?','Zero-install response','Insight 1: guests won\'t download an app just to reply, so they answer in the browser first.','guest'],
     ["You're in",{flow:'guest',screen:'in'},'Get Swiggy','Post-value install prompt','Insight 1: asking after the guest has replied, not before, turns every invite into a soft onboarding moment for Swiggy.','guest']
   ];
@@ -919,12 +933,18 @@ class Component extends DCLogic {
       ['confirmed','Confirmed','A natural moment to invite guests','../assets/9c5ee3de9366b5de.jpg','Confirmed'],
       ['after','After','WhatsApp sharing could also collect replies','../assets/f80d1841d907c14b.jpg','Screenshot shared on WhatsApp']
     ].map(([id,h,d,src,ph],i)=>({n:i+1,id,h,d,src,ph,zoom:this.zoom}));
-    const P=[['P1','27, UX designer','Texts, tags, calls each guest','Churns from planning when guests go quiet',1],['P2','Diner','WhatsApp, plus a call for the cake','Add-on handled off-platform, done wrong',1],['P3','30, product manager','WhatsApp group, a week ahead','Prefers WhatsApp over a new app',1],['P4','Diner, frequent','Called 25 guests for one birthday','High-value group, zero platform support',1],['P5','Diner, casual','Drops guests who don\'t confirm','Low pain: outside the target segment',0],['R1','Manager, Curry Leaves','Decorates only when told','Occasion context missing from bookings',2],['R2','GM, River Dine','Needs 1 day\'s notice for add-ons','Swiggy bookings don\'t always reach the venue',2]]
-      .map(([id,who,how,sig,t])=>({id,who,how,sig,r:id[0]==='R',bg:t===1?'#3C3C3C':t===2?'#3C3C3C':'#E3E3E3',fg:t===0?'#5E5E5E':'#fff',sigInk:t===1?'#3C3C3C':t===2?'#3C3C3C':'#5E5E5E',sigW:t===0?400:500}));
+    const P=[
+      ['P1','27, UX designer','Calls and texts everyone 3 to 4 days ahead','Half don\'t reply, so planning loses steam'],
+      ['P2','Diner','WhatsApps friends, calls the restaurant on weekends','Chasing confirmations and settling budgets'],
+      ['P3','30, product manager','WhatsApp group, a week ahead','Cake and decor rules differ by restaurant'],
+      ['P4','Frequent diner','Called 25+ guests for a parent\'s birthday','Matching everyone\'s timings was hard'],
+      ['R1','Manager, Curry Leaves','Decorates when guests call ahead','Needs to be told the occasion'],
+      ['R2','General manager, River Dine','Takes cake and decor requests a day ahead','Swiggy bookings don\'t always reach them']
+    ].map(([id,who,how,sig])=>({id,who,how,sig,dot:id[0]==='R'?'#3C3C3C':'#E8710A'}));
     const insights=[
       {n:1,h:'Guests won\'t download an app just to reply',exp:'Guests would install Swiggy to RSVP.',found:'Every host planned on WhatsApp, and guests wanted to stay there.',so:'Send invites on WhatsApp, and let guests reply without the app.'},
       {n:2,h:'The occasion mattered more than diets',exp:'Dietary preferences would matter most.',found:'No one mentioned diets. Cakes and decor caused the friction.',so:'Let hosts add the occasion and add-ons while booking.'},
-      {n:3,h:'One host carries the whole plan',exp:'Everyone who plans a group outing feels the pain.',found:'Only invested hosts did. P5 simply drops guests who don\'t reply.',so:'Design for the host, and take the follow-ups off their plate.'}
+      {n:3,h:'One host carries the whole plan',exp:'Everyone who plans a group outing feels the pain.',found:'It depended on the guests. P1 chases every reply, while P3 lets quiet colleagues drop off.',so:'Design for the host, and take the follow-ups off their plate.'}
     ];
     const decisions=[
       {id:'reply',src:'../assets/9c5ee3de9366b5de.jpg',ph:'Dineout booking confirmed today',changes:[['“New on Dineout” label and NEW pill','Signals a new feature so hosts don\'t scroll past it.','NEW ON DINEOUT'],['Invite card below the booking','Puts the next step where the flow used to dead-end, at peak intent.','Invite your guests'],['Add guests button','One clear action to start inviting, right where the booking ends.','Add guests']],capA:'Nothing to share',capB:'Invite card after booking',init:{screen:'booked'},title:'Reply first, download later',desc:'Guests RSVP from a WhatsApp link, with no app needed. Only after replying do we invite them to get the app, to follow group updates.',why:'Asking for a download first would stop most guests from replying.',ins:1,rej:'App-only invites.'},
@@ -939,10 +959,10 @@ class Component extends DCLogic {
       heroShots:[...hero,...hero].map((h,i)=>({...h,shot:'hero'+(i%hero.length)})), journey, insights, decisions,
       people:P.map(x=>({...x,idInk:x.r?'#3C3C3C':x.bg==='#E3E3E3'?'#9E9E9E':'#3C3C3C'})),
       showP:!!s.showP, toggleP:()=>this.setState(p=>({showP:!p.showP})), pLabel:s.showP?'Hide':'Show all 7', pIcon:s.showP?'expand_less':'expand_more',
-      overview:[['Team','Aayusha (Product design) + Tirtha (Product)'],['Timeline','1 month'],['Platform','Mobile · Swiggy Dineout India'],['Tools','Figma, Claude Design']].map(([k,v],i)=>({n:i+1,k,v})),
-      costs:[{k:'Missed new users',v:'Ten guests sit at a Swiggy table without ever opening Swiggy.'},{k:'Untapped occasion data',v:'Knowing the occasion would help Swiggy tailor offers to each booking.'},{k:'Tired hosts',v:'Hosts spend time and energy chasing replies by hand.'}],
+      overview:[['Team','Aayusha (Product design) + Tirtha (Product Manager)'],['Timeline','1 month'],['Platform','Mobile · Swiggy Dineout India'],['Tools','Figma, Claude Design']].map(([k,v],i)=>({n:i+1,k,v})),
+      costs:[{k:'Missed new users',v:'Every group booking brings guests who could become new Swiggy users.'},{k:'Untapped occasion data',v:'Knowing the occasion would help Swiggy tailor offers to each booking.'},{k:'Tired hosts',v:'Hosts spend time and energy chasing replies by hand.'}],
       quotes:[{t:'I don\'t like having to double text and call multiple times, only for that person to bail at the last minute.',by:'P1, 27, plans most of her group\'s dinners'},{t:'Even if Swiggy had an in-app chat, I\'d still prefer WhatsApp, because everyone is already used to it.',by:'P3, 30, product manager'},{t:'I worry that I\'ll send a request and the restaurant won\'t follow through, or even tell me it isn\'t available.',by:'P1, on special requests'}],
-      stats:[{n:'+51%',l:'Dineout GOV growth in FY26, to ₹4,600 Cr',src:'Swiggy, Capital Markets Day 2026',href:'https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr.-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/'},{n:'+24.8%',l:'Rise in 5+ guest bookings over the IPL 2026 opening weekend',src:'Media India',href:'https://mediaindia.eu/?p=152183'},{n:'5 of 5',l:'Hosts we interviewed planned on WhatsApp, not Swiggy',src:'Our interviews',noLink:true}],
+      stats:[{n:'+51%',l:'Dineout GOV growth in FY26, to ₹4,600 Cr',src:'Swiggy, Capital Markets Day 2026',href:'https://www.swiggy.com/corporate/press-release/swiggy-eyes-%E2%82%B910000-cr.-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/'},{n:'+24.8%',l:'Rise in 5+ guest bookings over the IPL 2026 opening weekend',src:'Media India',href:'https://mediaindia.eu/?p=152183'},{n:'4 of 4',l:'Diners we interviewed planned on WhatsApp or by phone, not Swiggy',src:'Our interviews',noLink:true}],
       comp:[['Swiggy Dineout','Offers and area filters','Add guests and the occasion to a booking','S','#E8710A'],['Zomato / District','Discovery and a map view','Bring group planning in from WhatsApp','Z','#D32F3F'],['EasyDiner','Simple booking','Refresh the design to feel current','E','#1F7A5A'],['Magicpin','Strong deals','Keep people moving through to booking','M','#7A3FB5']],
       goals:[['New users','Guests who install after an invite'],['Occasion data','Bookings tagged with an occasion'],['Repeat hosts','Hosts who book a group table again'],['Fast booking','No added time if skipped']],
       scope:[['Host · new booking','Book table › Special request › Review › Booked › Add guests'],['Host · returning','“6 of 11 confirmed” › Guest list › Remind'],['Guest · invite','WhatsApp invite › RSVP › You\'re in › Get the app']],
