@@ -239,7 +239,8 @@ addEventListener('resize',function(){if(innerWidth>879)set(false)});
 .nav-away:not(.cm-open) [data-site-bar]{transform:translateY(-102%)}
 .nav-away:not(.cm-open) .cm-btn{transform:translateY(-64px)}
 @media (prefers-reduced-motion:reduce){[data-site-bar],.cm-btn,.sitenav,.topbar{transition:none!important}}
-</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script></head>
+</style><script id="__autonavjs">(function(){var h=document.documentElement,last=0,run=0;addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),d=y-last;last=y;h.classList.toggle('nav-stuck',y>40);if(h.classList.contains('cm-open')||h.classList.contains('navopen'))return;if((d>0)!==(run>0))run=0;run+=d;if(y<80||run<-12)h.classList.remove('nav-away');else if(run>12)h.classList.add('nav-away')},{passive:true})})();</script><meta property="og:image" content="https://aayushaboss.github.io/Aayusha_portfolio_draft/assets/og-preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+</head>
 <body>
 <script>(function(){var BAR=56,PAD=16;
 function card(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return /Explore yourself/.test(x.textContent)})[0];if(!b)return null;var c=b.parentElement;while(c&&c!==document.body){var cs=getComputedStyle(c);if(parseFloat(cs.borderTopLeftRadius)>=20&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.offsetWidth>500)return c;c=c.parentElement}return null}
