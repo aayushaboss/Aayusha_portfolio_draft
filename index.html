@@ -481,16 +481,19 @@ class Component extends DCLogic {
     };
     fit();
 
-    // phones have no room to wander: one koi circles the open space beside the name
+    // phones have no room to wander: one koi circles the open space beside the photo and greeting
+    // (above the headline, so it is there however the headline wraps)
     let orb = null;
     const findOrbit = () => {
       orb = null;
-      const h = document.querySelector('h1'); if (W >= 700 || !h) return;
-      const range = document.createRange(); range.selectNodeContents(h);
-      const t = range.getBoundingClientRect(); if (!t.width) return;
-      const sy = window.scrollY, left = t.right + 14, right = W - 12, top = Math.max(70, t.top + sy - 130), bottom = t.bottom + sy + 42;
-      const rx = Math.min(62, (right - left) / 2 - 12), ry = Math.min(76, (bottom - top) / 2 - 12);
-      if (rx >= 30 && ry >= 40) orb = { x: (left + right) / 2, y: (top + bottom) / 2, rx, ry };
+      const h = document.querySelector('h1'), pic = document.querySelector('#top img'); if (W >= 700 || !h || !pic) return;
+      const textRight = el => { const range = document.createRange(); range.selectNodeContents(el); return range.getBoundingClientRect().right; };
+      const p = pic.getBoundingClientRect(), t = h.getBoundingClientRect(); if (!p.width || !t.width) return;
+      const sy = window.scrollY, hello = h.previousElementSibling;
+      const left = Math.max(p.right, hello ? textRight(hello) : 0) + 16, right = W - 10;
+      const top = Math.max(66, p.top + sy - 62), bottom = t.top + sy - 6;
+      const rx = Math.min(66, (right - left) / 2 - 12), ry = Math.min(70, (bottom - top) / 2 - 12);
+      if (rx >= 30 && ry >= 36) orb = { x: (left + right) / 2, y: (top + bottom) / 2, rx, ry };
     };
     const onOrbit = th => [orb.x + Math.cos(th) * orb.rx, orb.y + Math.sin(th) * orb.ry];
     const glide = (f, dt) => {
